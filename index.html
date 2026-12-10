@@ -1,111 +1,688 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080a10">
-<title>IPTV EAGLES | Premium Entertainment</title>
-<meta name="description" content="IPTV Eagles - Premium television, sports, movies and entertainment.">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#080a10;color:#fff;font-family:Arial,sans-serif}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #24242b}
-.logo{font-size:25px;font-weight:900;letter-spacing:2px}
-.logo span{color:#e7b84c}
-nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px}
-.hero{text-align:center;padding:100px 20px 85px;background:radial-gradient(ellipse at center,#30200e 0%,#111019 45%,#080a10 80%)}
-.tag{color:#e7b84c;letter-spacing:4px;font-size:12px;font-weight:bold}
-h1{font-size:clamp(42px,8vw,78px);margin:22px 0;font-weight:900}
-h1 span{color:#e7b84c}
-.hero p{color:#bbb;line-height:1.8;max-width:600px;margin:0 auto 30px}
-.btn{display:inline-block;background:#e7b84c;color:#111;padding:16px 30px;border-radius:7px;text-decoration:none;font-weight:bold}
-section{padding:65px 7%;text-align:center}
-h2{font-size:32px;margin-bottom:15px}
-.subtitle{color:#999;margin-bottom:35px}
-.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
-.feature,.price{background:#13151d;border:1px solid #292a33;border-radius:12px;padding:28px 20px}
-.feature h3{margin:15px 0;color:#e7b84c}
-.feature p{color:#aaa;font-size:14px;line-height:1.7}
-.price{max-width:420px;margin:auto;border-color:#b88b35}
-.price h3{font-size:25px;margin-bottom:15px}
-.amount{font-size:55px;font-weight:900;color:#e7b84c;margin:20px}
-.price p{color:#bbb;line-height:2}
-footer{text-align:center;padding:30px 15px;border-top:1px solid #292a33;color:#888;font-size:13px}
-.whatsapp{position:fixed;bottom:22px;right:20px;background:#20c66a;color:white;padding:15px 20px;border-radius:35px;text-decoration:none;font-weight:bold;box-shadow:0 5px 20px #000}
-@media(max-width:600px){nav{display:none}.hero{padding-top:75px}section{padding:50px 6%}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08090b">
+  <meta name="description" content="EAGLES IPTV — premium worldwide entertainment. Explore live TV, sports, movies and series in HD, Full HD and 4K. 12-month offer: €25.">
+  <title>EAGLES IPTV | Premium Worldwide Entertainment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #08090b;
+      --panel: #101216;
+      --panel2: #15181d;
+      --gold: #d8b66a;
+      --gold2: #f5dfa1;
+      --muted: #9b9da3;
+      --line: rgba(216, 182, 106, .22);
+      --white: #f7f5ef;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--white);
+      font-family: "DM Sans", sans-serif;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(1160px, calc(100% - 42px)); margin: auto; }
+
+    .topbar {
+      height: 42px;
+      border-bottom: 1px solid rgba(255, 255, 255, .07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #c7b88f;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: #090a0c;
+    }
+    .topbar span { color: var(--gold2); margin: 0 8px; }
+
+    header {
+      position: absolute;
+      top: 42px;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+      background: rgba(8, 9, 11, .62);
+      backdrop-filter: blur(16px);
+    }
+    .nav {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 12px rgba(216, 182, 106, .22));
+    }
+    .brand strong { font: 800 17px Manrope, sans-serif; letter-spacing: 2px; }
+    .brand small {
+      display: block;
+      color: var(--gold);
+      font-size: 9px;
+      letter-spacing: 3px;
+      margin-top: 3px;
+    }
+    .navlinks { display: flex; gap: 30px; color: #d5d2ca; font-size: 13px; }
+    .navlinks a:hover { color: var(--gold2); }
+
+    .nav-cta, .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, #f1d99c, #bd9447);
+      color: #17130a;
+      font-weight: 800;
+      border-radius: 4px;
+      padding: 13px 19px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: .25s;
+    }
+    .nav-cta:hover, .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px #d8b66a33;
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--gold2);
+      border-color: #806a3c;
+    }
+    .menu { display: none; background: none; border: 0; color: white; font-size: 24px; }
+
+    .hero {
+      min-height: 790px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      isolation: isolate;
+      padding: 150px 0 90px;
+      background:
+        linear-gradient(90deg, rgba(5, 7, 10, .98) 0%, rgba(5, 7, 10, .87) 43%, rgba(5, 7, 10, .38) 100%),
+        linear-gradient(0deg, #08090b 0%, transparent 35%),
+        url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=2200&q=90') center/cover;
+    }
+    .hero:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(ellipse at 76% 42%, rgba(216, 182, 106, .17), transparent 36%);
+    }
+    .hero:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: .16;
+      background-image: radial-gradient(#f4d99a 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(90deg, transparent, black);
+    }
+    .hero-content { max-width: 720px; }
+    .eyebrow {
+      color: var(--gold2);
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .eyebrow:before { content: ""; width: 34px; height: 1px; background: var(--gold); }
+    h1 {
+      font: 800 clamp(44px, 7vw, 82px)/.99 Manrope, sans-serif;
+      letter-spacing: -3px;
+      margin: 24px 0 22px;
+      text-transform: uppercase;
+    }
+    .gold { color: var(--gold2); text-shadow: 0 0 35px rgba(216, 182, 106, .2); }
+    .hero p { font-size: 17px; line-height: 1.8; color: #c4c5c7; max-width: 600px; }
+    .hero-actions { display: flex; gap: 13px; flex-wrap: wrap; margin-top: 32px; }
+    .hero-note { margin-top: 25px; color: #aaa; font-size: 12px; letter-spacing: .5px; }
+    .hero-note b { color: var(--gold2); font-weight: 600; }
+    .hero-mark {
+      position: absolute;
+      right: 8%;
+      top: 24%;
+      width: min(28vw, 340px);
+      opacity: .78;
+      filter: drop-shadow(0 0 55px rgba(218, 179, 91, .23));
+      animation: float 6s ease-in-out infinite;
+    }
+    .hero-mark img { width: 100%; height: auto; object-fit: contain; }
+    @keyframes float { 50% { transform: translateY(-12px); } }
+
+    .trustbar {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: #0c0e11;
+    }
+    .trustgrid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .trust {
+      padding: 25px 12px;
+      text-align: center;
+      border-right: 1px solid rgba(255, 255, 255, .07);
+    }
+    .trust:last-child { border: 0; }
+    .trust strong { display: block; font: 800 25px Manrope; color: var(--gold2); }
+    .trust span {
+      display: block;
+      color: #9c9da2;
+      font-size: 10px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      margin-top: 5px;
+    }
+
+    section { padding: 105px 0; }
+    .section-head { text-align: center; max-width: 720px; margin: 0 auto 52px; }
+    .kicker {
+      font-size: 10px;
+      color: var(--gold);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .section-head h2 { font: 800 clamp(30px, 4vw, 48px)/1.12 Manrope; margin: 15px 0; }
+    .section-head p { color: var(--muted); line-height: 1.8; margin: 0; }
+
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .feature {
+      background: linear-gradient(145deg, #15181d, #0d0f12);
+      border: 1px solid rgba(255, 255, 255, .08);
+      padding: 29px;
+      border-radius: 8px;
+      min-height: 210px;
+      transition: .25s;
+    }
+    .feature:hover { border-color: var(--line); transform: translateY(-4px); }
+    .feature .ico {
+      width: 43px;
+      height: 43px;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--gold2);
+      font-size: 19px;
+      margin-bottom: 22px;
+    }
+    .feature h3 { font: 700 17px Manrope; margin: 0 0 10px; }
+    .feature p { color: var(--muted); font-size: 13px; line-height: 1.7; margin: 0; }
+
+    .sports {
+      background: linear-gradient(180deg, #0c0e11, #090a0c);
+      border-top: 1px solid rgba(255, 255, 255, .04);
+      border-bottom: 1px solid rgba(255, 255, 255, .04);
+    }
+    .league-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .league {
+      border: 1px solid rgba(255, 255, 255, .09);
+      background: #111419;
+      padding: 20px 16px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-height: 78px;
+    }
+    .league i { font-style: normal; color: var(--gold2); font-size: 22px; }
+    .league strong { font: 700 12px Manrope; letter-spacing: .4px; }
+    .league small { display: block; color: #8c8e94; font-size: 10px; margin-top: 4px; }
+
+    .content-split { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; align-items: center; }
+    .visual {
+      min-height: 420px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+      background:
+        linear-gradient(0deg, rgba(5, 6, 8, .75), transparent),
+        url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=85') center/cover;
+    }
+    .visual:after {
+      content: "4K ULTRA HD";
+      position: absolute;
+      bottom: 22px;
+      left: 22px;
+      padding: 10px 15px;
+      border: 1px solid var(--gold);
+      background: #090a0cdd;
+      color: var(--gold2);
+      font: 800 13px Manrope;
+      letter-spacing: 2px;
+    }
+    .split-copy h2 { font: 800 clamp(30px, 4vw, 45px)/1.1 Manrope; margin: 14px 0 20px; }
+    .split-copy p { color: var(--muted); line-height: 1.8; }
+    .checklist { list-style: none; padding: 0; margin: 25px 0; }
+    .checklist li {
+      padding: 10px 0;
+      color: #dedbd3;
+      font-size: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, .07);
+    }
+    .checklist li:before { content: "✓"; color: var(--gold); font-weight: 800; margin-right: 12px; }
+
+    .devices { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .device {
+      background: #111419;
+      border: 1px solid rgba(255, 255, 255, .08);
+      padding: 22px 12px;
+      text-align: center;
+      border-radius: 6px;
+      color: #ddd;
+    }
+    .device span { display: block; font-size: 25px; color: var(--gold2); margin-bottom: 10px; }
+    .device b { font: 700 11px Manrope; }
+
+    .pricing {
+      background: radial-gradient(ellipse at 50% 30%, rgba(216, 182, 106, .12), transparent 50%), #0c0e11;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .price-card {
+      max-width: 560px;
+      margin: auto;
+      background: linear-gradient(145deg, #17191d, #0d0f12);
+      border: 1px solid #9c7c3d;
+      border-radius: 10px;
+      padding: 42px;
+      text-align: center;
+      box-shadow: 0 25px 90px #0008;
+      position: relative;
+      overflow: hidden;
+    }
+    .price-card:before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(216, 182, 106, .13);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+    .offer-tag {
+      display: inline-block;
+      background: var(--gold);
+      color: #17130a;
+      padding: 8px 13px;
+      font-size: 10px;
+      letter-spacing: 2px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .old-price { color: #85858a; text-decoration: line-through; font-size: 21px; margin-top: 25px; }
+    .price { font: 800 76px Manrope; color: var(--gold2); letter-spacing: -4px; }
+    .price small { font-size: 16px; letter-spacing: 1px; color: #c4b58e; }
+    .price-sub { color: #b5b5b7; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+    .price-divider { height: 1px; background: var(--line); margin: 28px 0; }
+    .price-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 28px;
+      text-align: left;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+    }
+    .price-list li { font-size: 13px; color: #d6d3cb; }
+    .price-list li:before { content: "✦"; color: var(--gold); margin-right: 9px; }
+    .price-card .btn { width: 100%; padding: 17px; }
+    .price-foot { color: #999; font-size: 11px; line-height: 1.7; margin-top: 18px; }
+
+    .faq { max-width: 820px; margin: auto; }
+    .faq details { border-bottom: 1px solid rgba(255, 255, 255, .1); padding: 20px 4px; }
+    .faq summary { cursor: pointer; list-style: none; font: 700 15px Manrope; }
+    .faq summary:after { content: "＋"; float: right; color: var(--gold); }
+    .faq details[open] summary:after { content: "−"; }
+    .faq details p { color: var(--muted); font-size: 13px; line-height: 1.8; max-width: 740px; }
+
+    .final-cta {
+      padding: 80px 0;
+      text-align: center;
+      background: linear-gradient(90deg, #0a0b0d, #15130e, #0a0b0d);
+      border-top: 1px solid var(--line);
+    }
+    .final-cta h2 { font: 800 clamp(30px, 4vw, 48px) Manrope; margin: 0 0 12px; }
+    .final-cta p { color: var(--muted); margin: 0 0 26px; }
+
+    footer { padding: 38px 0 28px; background: #070809; }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-brand { display: flex; align-items: center; gap: 12px; }
+    .footer-brand img { width: 48px; height: 48px; object-fit: contain; }
+    .footer-brand b { font: 800 14px Manrope; letter-spacing: 2px; }
+    .footer-brand small { display: block; color: #9b8654; font-size: 9px; letter-spacing: 2px; }
+    .footer-links { display: flex; gap: 20px; color: #aaa; font-size: 12px; }
+    .copyright {
+      border-top: 1px solid rgba(255, 255, 255, .07);
+      margin-top: 28px;
+      padding-top: 20px;
+      color: #666;
+      font-size: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .telegram-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 20;
+      background: #d8b66a;
+      color: #17130a;
+      border-radius: 50px;
+      padding: 14px 18px;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 8px 35px #0009;
+    }
+
+    @media (max-width: 850px) {
+      .navlinks { display: none; }
+      .menu { display: block; }
+      .hero { min-height: 740px; }
+      .hero-mark { right: -7%; top: 20%; width: 240px; opacity: .22; }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .league-grid { grid-template-columns: repeat(2, 1fr); }
+      .content-split { grid-template-columns: 1fr; gap: 35px; }
+      .visual { min-height: 330px; }
+      .devices { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 30px, 1160px); }
+      .topbar { font-size: 9px; letter-spacing: 1px; }
+      .nav { height: 70px; }
+      .brand img { width: 46px; height: 46px; }
+      .brand strong { font-size: 14px; }
+      .nav-cta { padding: 11px 12px; font-size: 10px; }
+      .hero { min-height: 720px; padding-top: 140px; background-position: 58% center; }
+      .hero-content { position: relative; z-index: 2; }
+      h1 { letter-spacing: -2px; }
+      .hero p { font-size: 15px; }
+      .trustgrid { grid-template-columns: repeat(2, 1fr); }
+      .trust:nth-child(2) { border-right: 0; }
+      .trust:nth-child(-n+2) { border-bottom: 1px solid rgba(255, 255, 255, .07); }
+      section { padding: 76px 0; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .feature { min-height: auto; }
+      .league-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .league { padding: 14px 10px; gap: 9px; }
+      .league strong { font-size: 10px; }
+      .devices { grid-template-columns: repeat(2, 1fr); }
+      .price-card { padding: 32px 22px; }
+      .price { font-size: 65px; }
+      .price-list { grid-template-columns: 1fr; }
+      .footer-row, .copyright { flex-direction: column; align-items: flex-start; }
+      .footer-links { flex-wrap: wrap; }
+      .telegram-float { right: 12px; bottom: 12px; }
+    }
+  </style>
 </head>
 <body>
-<header>
-<div class="logo">🦅 IPTV <span>EAGLES</span></div>
-<nav>
-<a href="#home">Home</a>
-<a href="#features">Features</a>
-<a href="#pricing">Pricing</a>
-<a href="#contact">Contact</a>
-</nav>
-</header>
+  <div class="topbar">✦ NEW YEAR SPECIAL <span>•</span> LIMITED-TIME SUBSCRIPTION OFFER <span>•</span> 2027</div>
 
-<div class="hero" id="home">
-<div class="tag">PREMIUM ENTERTAINMENT</div>
-<h1>YOUR WORLD OF<br><span>ENTERTAINMENT</span></h1>
-<p>Enjoy sports, movies, TV channels and entertainment in one place. Experience IPTV Eagles wherever you are.</p>
-<a class="btn" href="#pricing">GET STARTED</a>
-</div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home">
+        <img src="assets/eagles-logo.png" alt="Eagles IPTV golden eagle emblem">
+        <span><strong>EAGLES IPTV</strong><small>PREMIUM ENTERTAINMENT</small></span>
+      </a>
+      <nav class="navlinks">
+        <a href="#experience">Experience</a>
+        <a href="#sports">Sports</a>
+        <a href="#devices">Devices</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="nav-cta" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener">Contact us ↗</a>
+      <button class="menu" aria-label="Open menu" onclick="document.querySelector('.navlinks').style.display=document.querySelector('.navlinks').style.display==='flex'?'none':'flex'">☰</button>
+    </div>
+  </header>
 
-<section id="features">
-<h2>Why IPTV EAGLES?</h2>
-<p class="subtitle">Entertainment without limits.</p>
-<div class="features">
-<div class="feature">
-<div style="font-size:35px">⚽</div>
-<h3>Live Sports</h3>
-<p>Enjoy your favourite sports and live football action.</p>
-</div>
-<div class="feature">
-<div style="font-size:35px">🎬</div>
-<h3>Movies & Series</h3>
-<p>Entertainment for every mood and every moment.</p>
-</div>
-<div class="feature">
-<div style="font-size:35px">📺</div>
-<h3>Worldwide TV</h3>
-<p>Explore television entertainment from around the world.</p>
-</div>
-<div class="feature">
-<div style="font-size:35px">📱</div>
-<h3>Multiple Devices</h3>
-<p>Enjoy your entertainment on compatible devices.</p>
-</div>
-</div>
-</section>
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap">
+        <div class="hero-content">
+          <div class="eyebrow">THE NEXT LEVEL OF ENTERTAINMENT</div>
+          <h1>YOUR WORLD.<br><span class="gold">YOUR SCREEN.</span><br>YOUR EAGLES.</h1>
+          <p>Discover entertainment from around the world. Enjoy live television, major sporting events, movies and series — with HD, Full HD and 4K quality options.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#pricing">Explore the offer <span>→</span></a>
+            <a class="btn btn-outline" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener">12-hour free trial</a>
+          </div>
+          <div class="hero-note"><b>20,000+ channels</b> · Worldwide selection · 12-month subscription</div>
+        </div>
+      </div>
+      <div class="hero-mark"><img src="assets/eagles-logo.png" alt=""></div>
+    </section>
 
-<section id="pricing">
-<h2>Our Subscription</h2>
-<p class="subtitle">Simple pricing. Premium entertainment.</p>
-<div class="price">
-<h3>IPTV EAGLES PREMIUM</h3>
-<div class="amount">€20</div>
-<p>✓ 12 Months Subscription</p>
-<p>✓ Sports & Entertainment</p>
-<p>✓ Movies & Series</p>
-<p>✓ Customer Support</p>
-<br>
-<a class="btn" href="#contact">ORDER NOW</a>
-</div>
-</section>
+    <div class="trustbar">
+      <div class="wrap trustgrid">
+        <div class="trust"><strong>20K+</strong><span>Channels worldwide</span></div>
+        <div class="trust"><strong>4K</strong><span>Ultra HD options</span></div>
+        <div class="trust"><strong>12H</strong><span>Free trial</span></div>
+        <div class="trust"><strong>12</strong><span>Months subscription</span></div>
+      </div>
+    </div>
 
-<section id="contact">
-<h2>Ready to Join?</h2>
-<p class="subtitle">Contact IPTV Eagles and get started today.</p>
-<a class="btn" href="https://wa.me/YOURNUMBER">CONTACT US ON WHATSAPP</a>
-</section>
+    <section id="experience">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">ONE DESTINATION. ENDLESS CHOICES.</div>
+          <h2>Entertainment without borders.</h2>
+          <p>From live television to sports, movies and series, explore a broad international selection in one place.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature">
+            <div class="ico">◉</div>
+            <h3>Worldwide Live TV</h3>
+            <p>Explore channels from countries and regions around the world, with a broad range of languages and categories.</p>
+          </article>
+          <article class="feature">
+            <div class="ico">⚽</div>
+            <h3>Live Sports</h3>
+            <p>Follow major football competitions and a wide range of sporting events from across the globe.</p>
+          </article>
+          <article class="feature">
+            <div class="ico">▣</div>
+            <h3>Movies &amp; Series</h3>
+            <p>Discover entertainment for every mood, from movies to series and on-demand selections.</p>
+          </article>
+          <article class="feature">
+            <div class="ico">✧</div>
+            <h3>HD · Full HD · 4K</h3>
+            <p>Picture-quality options include HD, Full HD and 4K where available, depending on the channel and device.</p>
+          </article>
+          <article class="feature">
+            <div class="ico">⌁</div>
+            <h3>Easy to Get Started</h3>
+            <p>Contact our team for setup guidance and help choosing a compatible viewing option.</p>
+          </article>
+          <article class="feature">
+            <div class="ico">◷</div>
+            <h3>12-Hour Free Trial</h3>
+            <p>Try the service for 12 hours before deciding whether to purchase a subscription.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<footer>
-<p>© 2026 IPTV EAGLES. All rights reserved.</p>
-<p style="margin-top:10px">Premium Entertainment Experience</p>
-</footer>
-<a class="whatsapp" href="https://wa.me/YOURNUMBER">WhatsApp</a>
+    <section class="sports" id="sports">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">FEEL EVERY MOMENT</div>
+          <h2>For the love of the game.</h2>
+          <p>Football and sports coverage from leading competitions around the world. Availability can vary by channel and event.</p>
+        </div>
+        <div class="league-grid">
+          <div class="league"><i>✦</i><div><strong>UEFA CHAMPIONS LEAGUE</strong><small>European nights</small></div></div>
+          <div class="league"><i>⚽</i><div><strong>PREMIER LEAGUE</strong><small>English football</small></div></div>
+          <div class="league"><i>✦</i><div><strong>LA LIGA</strong><small>Spanish football</small></div></div>
+          <div class="league"><i>⚽</i><div><strong>BUNDESLIGA</strong><small>German football</small></div></div>
+          <div class="league"><i>✦</i><div><strong>SERIE A</strong><small>Italian football</small></div></div>
+          <div class="league"><i>⚽</i><div><strong>LIGUE 1</strong><small>French football</small></div></div>
+          <div class="league"><i>✦</i><div><strong>EUROPA &amp; CONFERENCE</strong><small>European competitions</small></div></div>
+          <div class="league"><i>◎</i><div><strong>GLOBAL SPORTS</strong><small>More sports worldwide</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap content-split">
+        <div class="visual" role="img" aria-label="Cinematic movie theatre"></div>
+        <div class="split-copy">
+          <div class="kicker">A PREMIUM VIEWING EXPERIENCE</div>
+          <h2>Big matches. Great stories. <span class="gold">One place.</span></h2>
+          <p>Build your viewing experience around the content you enjoy: international channels, sports, movies and series.</p>
+          <ul class="checklist">
+            <li>20,000+ channel selection</li>
+            <li>HD, Full HD and 4K options</li>
+            <li>International entertainment categories</li>
+            <li>12-hour trial before subscription</li>
+            <li>Renewal support available</li>
+          </ul>
+          <a class="btn btn-outline" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener">Ask us on Telegram ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="devices">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">WATCH YOUR WAY</div>
+          <h2>Made for your screens.</h2>
+          <p>Ask us about setup for your device and compatible player application.</p>
+        </div>
+        <div class="devices">
+          <div class="device"><span>▣</span><b>SMART TV</b></div>
+          <div class="device"><span>▤</span><b>ANDROID TV</b></div>
+          <div class="device"><span>◉</span><b>APPLE DEVICES</b></div>
+          <div class="device"><span>▱</span><b>FIRE TV</b></div>
+          <div class="device"><span>▣</span><b>TV BOX</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">THE NEW YEAR OFFER</div>
+          <h2>Premium entertainment. Special price.</h2>
+          <p>Start with a free 12-hour trial, then choose the annual subscription.</p>
+        </div>
+        <div class="price-card">
+          <div class="offer-tag">THIS MONTH'S SPECIAL OFFER</div>
+          <div class="old-price">€40 standard price</div>
+          <div class="price">€25<small> / YEAR</small></div>
+          <div class="price-sub">12 months · one annual subscription</div>
+          <div class="price-divider"></div>
+          <ul class="price-list">
+            <li>20,000+ channels</li>
+            <li>HD / Full HD / 4K options</li>
+            <li>Sports, movies &amp; series</li>
+            <li>12-hour free trial</li>
+            <li>Worldwide channel selection</li>
+            <li>Renewal support</li>
+          </ul>
+          <a class="btn" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener">Claim the €25 offer ↗</a>
+          <div class="price-foot">
+            Payment options: cryptocurrency and bank transfer via Wise.<br>
+            Contact us on Telegram for trial access, setup and payment instructions.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">NEED TO KNOW</div>
+          <h2>Frequently asked questions.</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>How much does the subscription cost?</summary>
+            <p>The current promotional price is €25 for 12 months. The standard price is €40. Contact us on Telegram to confirm the current offer before payment.</p>
+          </details>
+          <details>
+            <summary>Can I test the service first?</summary>
+            <p>Yes. A 12-hour free trial is available. Contact us on Telegram to request trial access.</p>
+          </details>
+          <details>
+            <summary>What picture quality is available?</summary>
+            <p>The channel selection includes HD, Full HD and 4K options. Actual quality depends on the individual stream, your device and your internet connection.</p>
+          </details>
+          <details>
+            <summary>Which payment methods are accepted?</summary>
+            <p>We accept cryptocurrency and bank transfer via Wise. Contact us for current payment instructions.</p>
+          </details>
+          <details>
+            <summary>Can I renew my subscription?</summary>
+            <p>Yes. Renewal support is available. Contact us before your subscription expires for assistance.</p>
+          </details>
+          <details>
+            <summary>How do I get started?</summary>
+            <p>Message us on Telegram. We can provide the 12-hour trial and guide you through compatible device setup.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <div class="final-cta">
+      <div class="wrap">
+        <div class="kicker">YOUR ENTERTAINMENT STARTS HERE</div>
+        <h2>Ready to join <span class="gold">EAGLES IPTV?</span></h2>
+        <p>Message our team to request your 12-hour free trial.</p>
+        <a class="btn" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener">Contact us on Telegram ↗</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-row">
+        <a class="footer-brand" href="#home">
+          <img src="assets/eagles-logo.png" alt="">
+          <span><b>EAGLES IPTV</b><small>PREMIUM ENTERTAINMENT</small></span>
+        </a>
+        <div class="footer-links">
+          <a href="#experience">Experience</a>
+          <a href="#sports">Sports</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+          <a href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener">Telegram</a>
+        </div>
+      </div>
+      <div class="copyright">
+        <span>© 2026 EAGLES IPTV. All rights reserved.</span>
+        <span>Premium worldwide entertainment.</span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="telegram-float" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener">✈ TELEGRAM</a>
 </body>
 </html>
