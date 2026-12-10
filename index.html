@@ -35,7 +35,14 @@ header{position:sticky;top:0;left:0;right:0;width:100%;z-index:40;border-bottom:
 section{padding:92px 0;scroll-margin-top:84px}.section-head{text-align:center;max-width:720px;margin:0 auto 44px}.kicker{font-size:10px;color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-weight:700}.section-head h2{font:800 clamp(28px,4vw,44px)/1.12 Manrope;margin:13px 0}.section-head p{color:var(--muted);line-height:1.75;margin:0}
 .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step-card{background:linear-gradient(145deg,#15181d,#0d0f12);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:28px}.step-num{font:800 12px Manrope;letter-spacing:2px;color:#17130a;background:var(--gold);display:inline-block;padding:5px 10px;border-radius:3px;margin-bottom:18px}.step-card h3{font:700 18px Manrope;margin:0 0 10px}.step-card p{color:var(--muted);font-size:13.5px;line-height:1.7;margin:0}
 .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature{background:linear-gradient(145deg,#15181d,#0d0f12);border:1px solid rgba(255,255,255,.08);padding:26px;border-radius:8px;transition:.25s}.feature:hover{border-color:var(--line);transform:translateY(-3px)}.feature .ico{width:42px;height:42px;border:1px solid var(--line);display:grid;place-items:center;border-radius:50%;color:var(--gold2);font-size:18px;margin-bottom:18px}.feature h3{font:700 16.5px Manrope;margin:0 0 9px}.feature p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}
-.coverage{background:linear-gradient(180deg,#0c0e11,#090a0c);border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05)}.map-box{background:radial-gradient(ellipse at 50% 45%,rgba(216,182,106,.12),#0f1217 65%);border:1px solid var(--line);border-radius:10px;padding:22px;margin-bottom:26px;text-align:center}.map-box svg{width:100%;max-width:780px;height:auto;display:block;margin:auto}.cov-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.cov-card{background:#111419;border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:18px}.cov-card strong{display:block;font:700 13px Manrope;color:var(--gold2);margin-bottom:6px;letter-spacing:.5px}.cov-card p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.6}
+.coverage{background:linear-gradient(180deg,#0c0e11,#090a0c);border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05)}
+.map-box{position:relative;background:radial-gradient(ellipse at 50% 42%,rgba(216,182,106,.13),#0b0d12 70%);border:1px solid var(--line);border-radius:12px;padding:18px 14px 14px;margin-bottom:26px;overflow:hidden}
+.map-stage{position:relative;width:100%}
+.map-stage canvas{display:block;width:100%;height:auto}
+.map-bar{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.07);font:700 10.5px Manrope,sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:#c9bfa4}
+.map-bar span{display:inline-flex;align-items:center;gap:6px}
+.map-live-dot{width:7px;height:7px;border-radius:50%;background:var(--gold2);box-shadow:0 0 10px var(--gold2)}
+.cov-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.cov-card{background:#111419;border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:18px}.cov-card strong{display:block;font:700 13px Manrope;color:var(--gold2);margin-bottom:6px;letter-spacing:.5px}.cov-card p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.6}
 .sports{background:#090a0c;border-bottom:1px solid rgba(255,255,255,.05)}.league-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.league{border:1px solid rgba(255,255,255,.09);background:#111419;padding:18px 15px;border-radius:5px;display:flex;align-items:center;gap:12px}.league i{font-style:normal;color:var(--gold2);font-size:20px}.league strong{font:700 12px Manrope}.league small{display:block;color:#8c8e94;font-size:10px;margin-top:3px}
 .devices{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.device{background:#111419;border:1px solid rgba(255,255,255,.08);padding:20px 12px;text-align:center;border-radius:6px;color:#ddd}.device span{display:block;font-size:24px;color:var(--gold2);margin-bottom:8px}.device b{font:700 11px Manrope}
 .apps-box{margin-top:26px;padding:20px;border-radius:8px;border:1px solid var(--line);background:linear-gradient(145deg,#13161c,#0c0e12);text-align:center}.apps-lbl{font-size:10px;letter-spacing:2.4px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:14px}.apps-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.app-pill{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:50px;background:#161a22;border:1px solid rgba(216,182,106,.28);color:#ece9e0;font:700 12px Manrope,sans-serif}.app-pill.main{border-color:var(--gold);background:rgba(216,182,106,.14);color:var(--gold2)}
@@ -75,7 +82,7 @@ footer{padding:38px 0 28px;background:#070809}.footer-row{display:flex;align-ite
 .tf-status.ok{display:block;background:rgba(24,169,87,.14);border:1px solid rgba(24,169,87,.45);color:#9ef2be}
 .tf-status.err{display:block;background:rgba(235,87,87,.14);border:1px solid rgba(235,87,87,.45);color:#ffb3b3}
 
-/* FLOATING TELEGRAM LIVE CHAT WIDGET */
+/* FLOATING LIVE CHAT WIDGET */
 .chat-fab{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:9px;background:linear-gradient(135deg,#f1d99c,#bd9447);color:#17130a;border:0;border-radius:50px;padding:13px 18px;font:800 12px Manrope,sans-serif;letter-spacing:.7px;box-shadow:0 10px 34px rgba(0,0,0,.65);transition:.25s}
 .chat-fab:hover{transform:translateY(-2px)}
 .chat-dot{width:8px;height:8px;border-radius:50%;background:#18a957;box-shadow:0 0 0 3px rgba(24,169,87,.28);flex-shrink:0}
@@ -143,7 +150,18 @@ footer{padding:38px 0 28px;background:#070809}.footer-row{display:flex;align-ite
   <article class="feature"><div class="ico">◷</div><h3 data-t="f6_h">12-Hour Free Trial</h3><p data-t="f6_p">Try the service first before choosing the subscription plan that fits you best.</p></article>
 </div></div></section>
 <section class="coverage" id="coverage"><div class="wrap"><div class="section-head"><div class="kicker" data-t="cov_k">GLOBAL REACH</div><h2 data-t="cov_h">Worldwide coverage.</h2><p data-t="cov_p">International channel categories organized by country and region. Ask us on Telegram for specific channel availability.</p></div>
-<div class="map-box" aria-hidden="true"><svg viewBox="0 0 800 320" fill="none" xmlns="http://www.w3.org/2000/svg"><g fill="#1c212b" stroke="rgba(216,182,106,.28)" stroke-width="1"><path d="M85 80 L175 68 L220 98 L205 152 L148 168 L112 146 L78 112 Z"/><path d="M210 175 L258 188 L272 240 L236 285 L212 248 L198 205 Z"/><path d="M352 68 L442 62 L478 96 L460 132 L408 136 L362 122 L346 95 Z"/><path d="M368 145 L452 145 L482 195 L446 268 L398 258 L364 196 Z"/><path d="M482 72 L648 68 L698 118 L660 178 L572 184 L506 154 L478 114 Z"/><path d="M625 215 L704 218 L718 265 L655 276 L618 250 Z"/></g><g fill="#f5dfa1"><circle cx="155" cy="116" r="5"/><circle cx="388" cy="96" r="5"/><circle cx="418" cy="108" r="6"/><circle cx="458" cy="114" r="5"/><circle cx="585" cy="126" r="5"/><circle cx="672" cy="246" r="4"/></g><g stroke="#d8b66a" stroke-opacity=".45" stroke-dasharray="3 4"><path d="M155 116 Q285 65 418 108"/><path d="M418 108 Q505 78 585 126"/><path d="M418 108 Q555 185 672 246"/></g></svg></div>
+<div class="map-box">
+  <div class="map-stage" id="worldMapWrap">
+    <canvas id="worldMapCanvas" aria-label="Worldwide server coverage map"></canvas>
+  </div>
+  <div class="map-bar">
+    <span><i class="map-live-dot"></i> EU · BALKANS</span>
+    <span>UK &amp; IRELAND</span>
+    <span>DE · CH · FR · IT</span>
+    <span>TURKEY</span>
+    <span>USA · GLOBAL</span>
+  </div>
+</div>
 <div class="cov-grid">
   <div class="cov-card"><strong data-t="c1_h">EUROPE &amp; BALKANS</strong><p data-t="c1_p">Albania, Kosovo, Switzerland, Netherlands, Belgium, Scandinavia &amp; regional sports.</p></div>
   <div class="cov-card"><strong data-t="c2_h">UK &amp; IRELAND</strong><p data-t="c2_p">Live sports, entertainment, documentaries, news and cinema categories.</p></div>
@@ -308,13 +326,9 @@ footer{padding:38px 0 28px;background:#070809}.footer-row{display:flex;align-ite
 
 <script>
 const TG_USER = "iptvcheckeralb";
-/* === TELEGRAM BOT CONFIG ===
- * Menyra me e sigurt: krijo skedarin send.php dhe vendos proxyUrl: "send.php".
- * Nese s'ke PHP hosting, lere proxyUrl: "" dhe vendos botToken + chatId ketu poshte.
- * Nese i le me vlerat default, forma e proves 12h hap automatikisht Telegramin me te dhenat e plotesuara.
- */
+/* === NDRYSHO VETEM KETU PER BOTIN NE TELEGRAM === */
 const CHAT_CONFIG = {
-  proxyUrl: "",
+  proxyUrl: "",                    // Nese ke PHP hosting, shkruaj: "send.php"
   botToken: "VENDOS_BOT_TOKEN_KETU",
   chatId: "VENDOS_CHAT_ID_KETU"
 };
@@ -495,7 +509,6 @@ function setLang(l){
 
 document.getElementById("langSwitcher").addEventListener("change",e=>setLang(e.target.value));
 
-/* Auto-detect browser language on first visit */
 (function(){
   let s=null;
   try{s=localStorage.getItem("eagles_lang")}catch(x){}
@@ -663,6 +676,207 @@ document.addEventListener("keydown",e=>{
     chatBox.classList.remove("open");
   }
 });
+
+/* === DOTTED GOLD WORLD MAP WITH ANIMATED SIGNAL ARCS === */
+(function initWorldMap(){
+  const wrap=document.getElementById("worldMapWrap");
+  const canvas=document.getElementById("worldMapCanvas");
+  if(!wrap||!canvas) return;
+  const ctx=canvas.getContext("2d");
+
+  const HUBS=[
+    {name:"EU",lon:16.5,lat:44.5,main:true},
+    {name:"UK",lon:-1.8,lat:53.2},
+    {name:"USA",lon:-96.0,lat:39.0},
+    {name:"TR",lon:33.5,lat:39.2},
+    {name:"ME",lon:55.3,lat:25.2},
+    {name:"ASIA",lon:104.0,lat:31.0},
+    {name:"AU",lon:134.0,lat:-25.5}
+  ];
+  const ARCS=[[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[1,2]];
+
+  const MY_TOP=1.25*Math.log(Math.tan(Math.PI/4+0.4*(78*Math.PI/180)));
+  const MY_BOT=1.25*Math.log(Math.tan(Math.PI/4+0.4*(-56*Math.PI/180)));
+
+  function project(lon,lat,W,H){
+    const c=Math.max(-56,Math.min(78,lat));
+    const x=((lon+180)/360)*W;
+    const my=1.25*Math.log(Math.tan(Math.PI/4+0.4*(c*Math.PI/180)));
+    const y=((MY_TOP-my)/(MY_TOP-MY_BOT))*H;
+    return [x,y];
+  }
+
+  function decodeTopo(topo){
+    const {scale:[sx,sy],translate:[tx,ty]}=topo.transform;
+    const decodeArc=idx=>{
+      const rev=idx<0;
+      const raw=topo.arcs[rev?~idx:idx];
+      let x=0,y=0;
+      const pts=raw.map(([dx,dy])=>{x+=dx;y+=dy;return [x*sx+tx,y*sy+ty];});
+      return rev?pts.reverse():pts;
+    };
+    const polys=[];
+    const walk=g=>{
+      if(!g) return;
+      if(g.type==="GeometryCollection") g.geometries.forEach(walk);
+      else if(g.type==="Polygon") polys.push(g.arcs);
+      else if(g.type==="MultiPolygon") g.arcs.forEach(p=>polys.push(p));
+    };
+    walk(topo.objects.land);
+    return polys.map(rings=>rings.map(ring=>ring.flatMap(decodeArc)));
+  }
+
+  let landPolys=null;
+  let bgCanvas=document.createElement("canvas");
+  let W=0,H=0,dpr=1,pts=[];
+
+  function buildStaticMap(){
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    W=Math.max(280,Math.round(wrap.clientWidth));
+    H=Math.round(W*0.47);
+    canvas.width=W*dpr;
+    canvas.height=H*dpr;
+    canvas.style.width=W+"px";
+    canvas.style.height=H+"px";
+
+    bgCanvas.width=W*dpr;
+    bgCanvas.height=H*dpr;
+    const bctx=bgCanvas.getContext("2d");
+    bctx.setTransform(dpr,0,0,dpr,0,0);
+    bctx.clearRect(0,0,W,H);
+
+    bctx.strokeStyle="rgba(216,182,106,0.06)";
+    bctx.lineWidth=1;
+    for(let i=1;i<6;i++){
+      const y=(H/6)*i;
+      bctx.beginPath();bctx.moveTo(0,y);bctx.lineTo(W,y);bctx.stroke();
+    }
+
+    if(landPolys){
+      const mask=document.createElement("canvas");
+      mask.width=W;mask.height=H;
+      const mctx=mask.getContext("2d");
+      mctx.fillStyle="#fff";
+
+      landPolys.forEach(rings=>{
+        let maxLat=-90;
+        rings[0].forEach(p=>{if(p[1]>maxLat) maxLat=p[1];});
+        if(maxLat<-58) return;
+
+        mctx.beginPath();
+        rings.forEach(ring=>{
+          ring.forEach((p,idx)=>{
+            const [x,y]=project(p[0],p[1],W,H);
+            if(idx===0) mctx.moveTo(x,y);
+            else mctx.lineTo(x,y);
+          });
+          mctx.closePath();
+        });
+        mctx.fill("evenodd");
+      });
+
+      const img=mctx.getImageData(0,0,W,H).data;
+      const step=W<520?5:7;
+      const r=W<520?1.35:1.75;
+      const eu=project(16.5,44.5,W,H);
+
+      for(let y=step;y<H-step/2;y+=step){
+        for(let x=step;x<W-step/2;x+=step){
+          if(img[(y*W+x)*4+3]>90){
+            const distEu=Math.hypot(x-eu[0],y-eu[1]);
+            bctx.fillStyle=distEu<W*0.16?"rgba(245,223,161,0.52)":"rgba(216,182,106,0.28)";
+            bctx.beginPath();
+            bctx.arc(x,y,r,0,Math.PI*2);
+            bctx.fill();
+          }
+        }
+      }
+    }
+    pts=HUBS.map(h=>({...h,p:project(h.lon,h.lat,W,H)}));
+  }
+
+  function quadPoint(p0,cp,p1,t){
+    const u=1-t;
+    return [u*u*p0[0]+2*u*t*cp[0]+t*t*p1[0],u*u*p0[1]+2*u*t*cp[1]+t*t*p1[1]];
+  }
+
+  function drawFrame(ts){
+    const sec=ts*0.001;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,W,H);
+    ctx.drawImage(bgCanvas,0,0,W,H);
+
+    ARCS.forEach(([a,b],idx)=>{
+      const p0=pts[a].p,p1=pts[b].p;
+      const dist=Math.hypot(p1[0]-p0[0],p1[1]-p0[1]);
+      const cp=[(p0[0]+p1[0])/2,Math.min(p0[1],p1[1])-dist*0.24];
+
+      ctx.strokeStyle="rgba(216,182,106,0.26)";
+      ctx.lineWidth=1.2;
+      ctx.beginPath();
+      ctx.moveTo(p0[0],p0[1]);
+      ctx.quadraticCurveTo(cp[0],cp[1],p1[0],p1[1]);
+      ctx.stroke();
+
+      const t=(sec*0.34+idx*0.19)%1;
+      const [px,py]=quadPoint(p0,cp,p1,t);
+      const grad=ctx.createRadialGradient(px,py,0,px,py,6);
+      grad.addColorStop(0,"#fff6d6");
+      grad.addColorStop(0.45,"rgba(245,223,161,0.75)");
+      grad.addColorStop(1,"rgba(216,182,106,0)");
+      ctx.fillStyle=grad;
+      ctx.beginPath();
+      ctx.arc(px,py,6,0,Math.PI*2);
+      ctx.fill();
+    });
+
+    pts.forEach((h,i)=>{
+      const [x,y]=h.p;
+      const pulse=(sec*0.9+i*0.35)%1;
+      const maxR=h.main?18:12;
+
+      ctx.strokeStyle=`rgba(245,223,161,${(1-pulse)*0.65})`;
+      ctx.lineWidth=1.2;
+      ctx.beginPath();
+      ctx.arc(x,y,3+pulse*maxR,0,Math.PI*2);
+      ctx.stroke();
+
+      ctx.fillStyle=h.main?"#fff3c4":"#f5dfa1";
+      ctx.beginPath();
+      ctx.arc(x,y,h.main?4.2:3,0,Math.PI*2);
+      ctx.fill();
+    });
+
+    requestAnimationFrame(drawFrame);
+  }
+
+  async function loadLand(){
+    const urls=[
+      "https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json",
+      "https://unpkg.com/world-atlas@2/land-110m.json"
+    ];
+    for(const u of urls){
+      try{
+        const r=await fetch(u);
+        if(r.ok){
+          landPolys=decodeTopo(await r.json());
+          buildStaticMap();
+          return;
+        }
+      }catch(e){}
+    }
+  }
+
+  buildStaticMap();
+  requestAnimationFrame(drawFrame);
+  loadLand();
+
+  let rTimer;
+  window.addEventListener("resize",()=>{
+    clearTimeout(rTimer);
+    rTimer=setTimeout(buildStaticMap,150);
+  });
+})();
 </script>
 </body>
 </html>
