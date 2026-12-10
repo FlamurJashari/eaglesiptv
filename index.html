@@ -22,24 +22,34 @@
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      scroll-behavior: smooth;
       background: var(--bg);
       color: var(--white);
       font-family: "DM Sans", sans-serif;
-      overflow-x: hidden;
     }
     a { color: inherit; text-decoration: none; }
-    button { font: inherit; }
+    button { font: inherit; cursor: pointer; }
+    main, section, header, footer, .topbar, .trustbar, .final-cta {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+    }
     .wrap { width: min(1160px, calc(100% - 42px)); margin: auto; }
 
     .topbar {
-      height: 42px;
+      min-height: 42px;
+      padding: 8px 12px;
       border-bottom: 1px solid rgba(255, 255, 255, .07);
       display: flex;
       align-items: center;
       justify-content: center;
+      text-align: center;
       color: #c7b88f;
       font-size: 11px;
       letter-spacing: 2px;
@@ -53,9 +63,10 @@
       top: 42px;
       left: 0;
       right: 0;
-      z-index: 10;
+      z-index: 30;
+      overflow: visible;
       border-bottom: 1px solid rgba(255, 255, 255, .08);
-      background: rgba(8, 9, 11, .62);
+      background: rgba(8, 9, 11, .72);
       backdrop-filter: blur(16px);
     }
     .nav {
@@ -63,30 +74,35 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
+      position: relative;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .brand img {
-      width: 58px;
-      height: 58px;
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
       object-fit: contain;
       filter: drop-shadow(0 0 12px rgba(216, 182, 106, .25));
     }
-    .brand strong { font: 800 18px Manrope, sans-serif; letter-spacing: 2px; }
+    .brand strong { font: 800 18px Manrope, sans-serif; letter-spacing: 2px; white-space: nowrap; }
     .brand small {
       display: block;
       color: var(--gold);
       font-size: 9px;
       letter-spacing: 3px;
       margin-top: 3px;
+      white-space: nowrap;
     }
     .navlinks { display: flex; gap: 30px; color: #d5d2ca; font-size: 13px; }
     .navlinks a:hover { color: var(--gold2); }
 
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
     .nav-cta, .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
+      gap: 8px;
       border: 1px solid var(--gold);
       background: linear-gradient(135deg, #f1d99c, #bd9447);
       color: #17130a;
@@ -96,6 +112,7 @@
       font-size: 12px;
       letter-spacing: 1px;
       text-transform: uppercase;
+      white-space: nowrap;
       transition: .25s;
     }
     .nav-cta:hover, .btn:hover {
@@ -103,42 +120,48 @@
       box-shadow: 0 10px 30px #d8b66a33;
     }
     .btn-outline {
-      background: transparent;
+      background: rgba(8, 9, 11, .45);
       color: var(--gold2);
       border-color: #806a3c;
     }
-    .menu { display: none; background: none; border: 0; color: white; font-size: 24px; }
+    .menu {
+      display: none;
+      background: none;
+      border: 0;
+      color: white;
+      font-size: 26px;
+      padding: 6px;
+      line-height: 1;
+    }
 
     .hero {
-      min-height: 790px;
+      min-height: 800px;
       display: flex;
       align-items: center;
       position: relative;
       isolation: isolate;
-      padding: 150px 0 90px;
-      background:
-        linear-gradient(90deg, rgba(5, 7, 10, .98) 0%, rgba(5, 7, 10, .87) 43%, rgba(5, 7, 10, .38) 100%),
-        linear-gradient(0deg, #08090b 0%, transparent 35%),
-        url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=2200&q=90') center/cover;
+      overflow: hidden;
+      padding: 165px 0 95px;
+      background-color: #08090b;
+      background-image:
+        linear-gradient(90deg, rgba(5, 7, 10, .94) 0%, rgba(5, 7, 10, .72) 45%, rgba(5, 7, 10, .25) 100%),
+        linear-gradient(0deg, #08090b 0%, transparent 30%),
+        url('hero-bg.jpg'),
+        url('hero-bg.JPG'),
+        url('hero-bg.png'),
+        url('hero-bg.PNG');
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
     }
     .hero:before {
       content: "";
       position: absolute;
       inset: 0;
       z-index: -1;
-      background: radial-gradient(ellipse at 76% 42%, rgba(216, 182, 106, .17), transparent 36%);
+      background: radial-gradient(ellipse at 65% 45%, rgba(216, 182, 106, .16), transparent 45%);
     }
-    .hero:after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      opacity: .16;
-      background-image: radial-gradient(#f4d99a 1px, transparent 1px);
-      background-size: 44px 44px;
-      mask-image: linear-gradient(90deg, transparent, black);
-    }
-    .hero-content { max-width: 720px; }
+    .hero-content { max-width: 680px; position: relative; z-index: 2; }
     .eyebrow {
       color: var(--gold2);
       font-size: 11px;
@@ -149,29 +172,37 @@
       align-items: center;
       gap: 12px;
     }
-    .eyebrow:before { content: ""; width: 34px; height: 1px; background: var(--gold); }
+    .eyebrow:before { content: ""; width: 34px; height: 1px; background: var(--gold); flex-shrink: 0; }
     h1 {
-      font: 800 clamp(44px, 7vw, 82px)/.99 Manrope, sans-serif;
-      letter-spacing: -3px;
-      margin: 24px 0 22px;
+      font: 800 clamp(40px, 6.8vw, 82px)/.99 Manrope, sans-serif;
+      letter-spacing: -2.5px;
+      margin: 22px 0 20px;
       text-transform: uppercase;
+      text-shadow: 0 6px 30px rgba(0, 0, 0, .65);
     }
-    .gold { color: var(--gold2); text-shadow: 0 0 35px rgba(216, 182, 106, .2); }
-    .hero p { font-size: 17px; line-height: 1.8; color: #c4c5c7; max-width: 600px; }
+    .gold { color: var(--gold2); text-shadow: 0 0 35px rgba(216, 182, 106, .28); }
+    .hero p {
+      font-size: 17px;
+      line-height: 1.8;
+      color: #d7d8dc;
+      max-width: 580px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, .75);
+    }
     .hero-actions { display: flex; gap: 13px; flex-wrap: wrap; margin-top: 32px; }
-    .hero-note { margin-top: 25px; color: #aaa; font-size: 12px; letter-spacing: .5px; }
+    .hero-note { margin-top: 25px; color: #c7c7cc; font-size: 12px; letter-spacing: .5px; }
     .hero-note b { color: var(--gold2); font-weight: 600; }
     .hero-mark {
       position: absolute;
-      right: 8%;
-      top: 24%;
-      width: min(30vw, 360px);
-      opacity: .88;
-      filter: drop-shadow(0 0 45px rgba(218, 179, 91, .28));
+      right: 5%;
+      top: 22%;
+      width: min(24vw, 290px);
+      opacity: .72;
+      pointer-events: none;
+      filter: drop-shadow(0 0 40px rgba(218, 179, 91, .28));
       animation: float 6s ease-in-out infinite;
     }
     .hero-mark img { width: 100%; height: auto; object-fit: contain; }
-    @keyframes float { 50% { transform: translateY(-12px); } }
+    @keyframes float { 50% { transform: translateY(-10px); } }
 
     .trustbar {
       border-top: 1px solid var(--line);
@@ -387,23 +418,43 @@
 
     .telegram-float {
       position: fixed;
-      right: 22px;
-      bottom: 22px;
-      z-index: 20;
-      background: #d8b66a;
+      right: 18px;
+      bottom: 18px;
+      z-index: 40;
+      background: linear-gradient(135deg, #f1d99c, #bd9447);
       color: #17130a;
       border-radius: 50px;
-      padding: 14px 18px;
+      padding: 13px 18px;
       font-size: 12px;
       font-weight: 800;
+      letter-spacing: .8px;
       box-shadow: 0 8px 35px #0009;
     }
 
     @media (max-width: 850px) {
-      .navlinks { display: none; }
+      .navlinks {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: -21px;
+        right: -21px;
+        flex-direction: column;
+        gap: 0;
+        background: rgba(8, 9, 11, .97);
+        border-bottom: 1px solid var(--line);
+        padding: 8px 24px 16px;
+        backdrop-filter: blur(16px);
+      }
+      .navlinks.open { display: flex; }
+      .navlinks a {
+        padding: 13px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, .07);
+        font-size: 14px;
+      }
+      .navlinks a:last-child { border-bottom: 0; }
       .menu { display: block; }
       .hero { min-height: 740px; }
-      .hero-mark { right: -7%; top: 20%; width: 240px; opacity: .22; }
+      .hero-mark { display: none; }
       .feature-grid { grid-template-columns: repeat(2, 1fr); }
       .league-grid { grid-template-columns: repeat(2, 1fr); }
       .content-split { grid-template-columns: 1fr; gap: 35px; }
@@ -412,15 +463,27 @@
     }
 
     @media (max-width: 560px) {
-      .wrap { width: min(100% - 30px, 1160px); }
+      .wrap { width: min(100% - 28px, 1160px); }
       .topbar { font-size: 9px; letter-spacing: 1px; }
       .nav { height: 70px; }
-      .brand img { width: 48px; height: 48px; }
-      .brand strong { font-size: 14px; }
-      .nav-cta { padding: 11px 12px; font-size: 10px; }
-      .hero { min-height: 720px; padding-top: 140px; background-position: 58% center; }
-      .hero-content { position: relative; z-index: 2; }
-      h1 { letter-spacing: -2px; }
+      .navlinks { left: -14px; right: -14px; }
+      .brand { gap: 9px; }
+      .brand img { width: 44px; height: 44px; }
+      .brand strong { font-size: 14px; letter-spacing: 1.2px; }
+      .brand small { font-size: 8px; letter-spacing: 2px; }
+      .nav-cta { padding: 10px 12px; font-size: 10px; }
+      .hero {
+        min-height: 710px;
+        padding-top: 150px;
+        background-image:
+          linear-gradient(180deg, rgba(5, 7, 10, .82) 0%, rgba(5, 7, 10, .58) 48%, rgba(8, 9, 11, .96) 100%),
+          url('hero-bg.jpg'),
+          url('hero-bg.JPG'),
+          url('hero-bg.png'),
+          url('hero-bg.PNG');
+        background-position: 54% center;
+      }
+      h1 { letter-spacing: -1.5px; }
       .hero p { font-size: 15px; }
       .trustgrid { grid-template-columns: repeat(2, 1fr); }
       .trust:nth-child(2) { border-right: 0; }
@@ -437,7 +500,7 @@
       .price-list { grid-template-columns: 1fr; }
       .footer-row, .copyright { flex-direction: column; align-items: flex-start; }
       .footer-links { flex-wrap: wrap; }
-      .telegram-float { right: 12px; bottom: 12px; }
+      .telegram-float { right: 12px; bottom: 12px; padding: 12px 16px; }
     }
   </style>
 </head>
@@ -447,18 +510,20 @@
   <header>
     <div class="wrap nav">
       <a class="brand" href="#home">
-        <img src="eagles-logo.png" alt="EAGLES IPTV Gold Shield Logo">
+        <img src="eagles-logo.PNG" alt="EAGLES IPTV Gold Shield Logo">
         <span><strong>EAGLES IPTV</strong><small>PREMIUM ENTERTAINMENT</small></span>
       </a>
-      <nav class="navlinks">
-        <a href="#experience">Experience</a>
-        <a href="#sports">Sports</a>
-        <a href="#devices">Devices</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#faq">FAQ</a>
+      <nav class="navlinks" id="mobileMenu">
+        <a href="#experience" onclick="closeMenu()">Experience</a>
+        <a href="#sports" onclick="closeMenu()">Sports</a>
+        <a href="#devices" onclick="closeMenu()">Devices</a>
+        <a href="#pricing" onclick="closeMenu()">Pricing</a>
+        <a href="#faq" onclick="closeMenu()">FAQ</a>
       </nav>
-      <a class="nav-cta" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener">Contact us ↗</a>
-      <button class="menu" aria-label="Open menu" onclick="document.querySelector('.navlinks').style.display=document.querySelector('.navlinks').style.display==='flex'?'none':'flex'">☰</button>
+      <div class="nav-actions">
+        <a class="nav-cta" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener">Contact us &rarr;</a>
+        <button class="menu" aria-label="Open menu" onclick="toggleMenu()">☰</button>
+      </div>
     </div>
   </header>
 
@@ -470,14 +535,14 @@
           <h1>YOUR WORLD.<br><span class="gold">YOUR SCREEN.</span><br>YOUR EAGLES.</h1>
           <p>Discover entertainment from around the world. Enjoy live television, major sporting events, movies and series — with HD, Full HD and 4K quality options.</p>
           <div class="hero-actions">
-            <a class="btn" href="#pricing">Explore the offer <span>→</span></a>
+            <a class="btn" href="#pricing">Explore the offer <span>&rarr;</span></a>
             <a class="btn btn-outline" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener">12-hour free trial</a>
           </div>
           <div class="hero-note"><b>20,000+ channels</b> · Worldwide selection · 12-month subscription</div>
         </div>
       </div>
       <div class="hero-mark">
-        <img src="eagles-logo.png" alt="EAGLES IPTV Brand Crest">
+        <img src="eagles-logo.PNG" alt="EAGLES IPTV Brand Crest">
       </div>
     </section>
 
@@ -566,7 +631,7 @@
             <li>12-hour trial before subscription</li>
             <li>Renewal support available</li>
           </ul>
-          <a class="btn btn-outline" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener">Ask us on Telegram ↗</a>
+          <a class="btn btn-outline" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener">Ask us on Telegram &rarr;</a>
         </div>
       </div>
     </section>
@@ -609,7 +674,7 @@
             <li>Worldwide channel selection</li>
             <li>Renewal support</li>
           </ul>
-          <a class="btn" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener">Claim the €25 offer ↗</a>
+          <a class="btn" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener">Claim the €25 offer &rarr;</a>
           <div class="price-foot">
             Payment options: cryptocurrency and bank transfer via Wise.<br>
             Contact us on Telegram for trial access, setup and payment instructions.
@@ -658,7 +723,7 @@
         <div class="kicker">YOUR ENTERTAINMENT STARTS HERE</div>
         <h2>Ready to join <span class="gold">EAGLES IPTV?</span></h2>
         <p>Message our team to request your 12-hour free trial.</p>
-        <a class="btn" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener">Contact us on Telegram ↗</a>
+        <a class="btn" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener">Contact us on Telegram &rarr;</a>
       </div>
     </div>
   </main>
@@ -667,7 +732,7 @@
     <div class="wrap">
       <div class="footer-row">
         <a class="footer-brand" href="#home">
-          <img src="eagles-logo.png" alt="EAGLES IPTV Footer Logo">
+          <img src="eagles-logo.PNG" alt="EAGLES IPTV Footer Logo">
           <span><b>EAGLES IPTV</b><small>PREMIUM ENTERTAINMENT</small></span>
         </a>
         <div class="footer-links">
@@ -685,6 +750,15 @@
     </div>
   </footer>
 
-  <a class="telegram-float" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener">✈ TELEGRAM</a>
+  <a class="telegram-float" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener">TELEGRAM &rarr;</a>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    }
+    function closeMenu() {
+      document.getElementById('mobileMenu').classList.remove('open');
+    }
+  </script>
 </body>
 </html>
