@@ -1,1426 +1,173 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#08090b">
-  <meta name="description" content="EAGLES IPTV — premium worldwide entertainment. Explore live TV, sports, movies and series in HD, Full HD and 4K. 12-month offer: €25.">
-  <title>EAGLES IPTV | Premium Worldwide Entertainment</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #08090b;
-      --panel: #101216;
-      --panel2: #15181d;
-      --gold: #d8b66a;
-      --gold2: #f5dfa1;
-      --muted: #9b9da3;
-      --line: rgba(216, 182, 106, .22);
-      --white: #f7f5ef;
-    }
-
-    * { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      max-width: 100%;
-      overflow-x: clip;
-      scroll-behavior: smooth;
-      background: var(--bg);
-      color: var(--white);
-      font-family: "DM Sans", sans-serif;
-    }
-    a { color: inherit; text-decoration: none; }
-    button, select { font: inherit; cursor: pointer; }
-    main, section, footer, .topbar, .trustbar, .final-cta {
-      width: 100%;
-      max-width: 100%;
-      overflow-x: clip;
-    }
-    .wrap { width: min(1160px, calc(100% - 42px)); margin: auto; }
-
-    .topbar {
-      min-height: 42px;
-      padding: 8px 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, .07);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: #c7b88f;
-      font-size: 11px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      background: #090a0c;
-    }
-    .topbar span { color: var(--gold2); margin: 0 8px; }
-
-    header {
-      position: absolute;
-      top: 42px;
-      left: 0;
-      right: 0;
-      width: 100%;
-      z-index: 30;
-      border-bottom: 1px solid rgba(255, 255, 255, .08);
-      background: rgba(8, 9, 11, .74);
-      backdrop-filter: blur(16px);
-    }
-    .nav {
-      height: 82px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      position: relative;
-    }
-    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
-    .brand img {
-      width: 54px;
-      height: 54px;
-      flex-shrink: 0;
-      object-fit: contain;
-      filter: drop-shadow(0 0 12px rgba(216, 182, 106, .25));
-    }
-    .brand strong { font: 800 17px Manrope, sans-serif; letter-spacing: 2px; white-space: nowrap; }
-    .brand small {
-      display: block;
-      color: var(--gold);
-      font-size: 9px;
-      letter-spacing: 3px;
-      margin-top: 3px;
-      white-space: nowrap;
-    }
-    .navlinks { display: flex; gap: 26px; color: #d5d2ca; font-size: 13px; }
-    .navlinks a:hover { color: var(--gold2); }
-
-    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .lang-select {
-      appearance: none;
-      -webkit-appearance: none;
-      background: #14171d;
-      color: var(--gold2);
-      border: 1px solid rgba(216, 182, 106, .45);
-      border-radius: 4px;
-      padding: 10px 26px 10px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .6px;
-      outline: none;
-      background-image: linear-gradient(45deg, transparent 50%, var(--gold2) 50%), linear-gradient(135deg, var(--gold2) 50%, transparent 50%);
-      background-position: calc(100% - 13px) 50%, calc(100% - 8px) 50%;
-      background-size: 5px 5px, 5px 5px;
-      background-repeat: no-repeat;
-    }
-    .lang-select option {
-      background: #101216;
-      color: #f7f5ef;
-    }
-
-    .nav-cta, .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      border: 1px solid var(--gold);
-      background: linear-gradient(135deg, #f1d99c, #bd9447);
-      color: #17130a;
-      font-weight: 800;
-      border-radius: 4px;
-      padding: 12px 17px;
-      font-size: 12px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      white-space: nowrap;
-      transition: .25s;
-    }
-    .nav-cta:hover, .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 30px #d8b66a33;
-    }
-    .btn-outline {
-      background: rgba(8, 9, 11, .5);
-      color: var(--gold2);
-      border-color: #806a3c;
-    }
-    .menu {
-      display: none;
-      background: none;
-      border: 0;
-      color: white;
-      font-size: 25px;
-      padding: 5px;
-      line-height: 1;
-    }
-
-    .hero {
-      min-height: 800px;
-      display: flex;
-      align-items: center;
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      padding: 165px 0 95px;
-      background-color: #08090b;
-      background-image:
-        linear-gradient(90deg, rgba(5, 7, 10, .93) 0%, rgba(5, 7, 10, .68) 46%, rgba(5, 7, 10, .22) 100%),
-        linear-gradient(0deg, #08090b 0%, transparent 30%),
-        url('hero-bg.jpg'),
-        url('hero-bg.JPG'),
-        url('hero-bg.jpeg'),
-        url('hero-bg.JPEG'),
-        url('hero-bg.png'),
-        url('hero-bg.PNG');
-      background-position: center center;
-      background-size: cover;
-      background-repeat: no-repeat;
-    }
-    .hero:before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background: radial-gradient(ellipse at 65% 45%, rgba(216, 182, 106, .16), transparent 45%);
-    }
-    .hero-content { max-width: 680px; position: relative; z-index: 2; }
-    .eyebrow {
-      color: var(--gold2);
-      font-size: 11px;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .eyebrow:before { content: ""; width: 34px; height: 1px; background: var(--gold); flex-shrink: 0; }
-    h1 {
-      font: 800 clamp(38px, 6.6vw, 80px)/1.01 Manrope, sans-serif;
-      letter-spacing: -2px;
-      margin: 22px 0 20px;
-      text-transform: uppercase;
-      text-shadow: 0 6px 30px rgba(0, 0, 0, .65);
-    }
-    .gold { color: var(--gold2); text-shadow: 0 0 35px rgba(216, 182, 106, .28); }
-    .hero p {
-      font-size: 17px;
-      line-height: 1.8;
-      color: #d7d8dc;
-      max-width: 580px;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, .75);
-    }
-    .hero-actions { display: flex; gap: 13px; flex-wrap: wrap; margin-top: 32px; }
-    .hero-note { margin-top: 25px; color: #c7c7cc; font-size: 12px; letter-spacing: .5px; }
-    .hero-note b { color: var(--gold2); font-weight: 600; }
-    .hero-mark {
-      position: absolute;
-      right: 5%;
-      top: 22%;
-      width: min(23vw, 270px);
-      opacity: .7;
-      pointer-events: none;
-      filter: drop-shadow(0 0 40px rgba(218, 179, 91, .28));
-      animation: float 6s ease-in-out infinite;
-    }
-    .hero-mark img { width: 100%; height: auto; object-fit: contain; }
-    @keyframes float { 50% { transform: translateY(-10px); } }
-
-    .trustbar {
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      background: #0c0e11;
-    }
-    .trustgrid { display: grid; grid-template-columns: repeat(4, 1fr); }
-    .trust {
-      padding: 25px 12px;
-      text-align: center;
-      border-right: 1px solid rgba(255, 255, 255, .07);
-    }
-    .trust:last-child { border: 0; }
-    .trust strong { display: block; font: 800 25px Manrope; color: var(--gold2); }
-    .trust span {
-      display: block;
-      color: #9c9da2;
-      font-size: 10px;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      margin-top: 5px;
-    }
-
-    section { padding: 105px 0; }
-    .section-head { text-align: center; max-width: 720px; margin: 0 auto 52px; }
-    .kicker {
-      font-size: 10px;
-      color: var(--gold);
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      font-weight: 700;
-    }
-    .section-head h2 { font: 800 clamp(30px, 4vw, 48px)/1.12 Manrope; margin: 15px 0; }
-    .section-head p { color: var(--muted); line-height: 1.8; margin: 0; }
-
-    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
-    .feature {
-      background: linear-gradient(145deg, #15181d, #0d0f12);
-      border: 1px solid rgba(255, 255, 255, .08);
-      padding: 29px;
-      border-radius: 8px;
-      min-height: 210px;
-      transition: .25s;
-    }
-    .feature:hover { border-color: var(--line); transform: translateY(-4px); }
-    .feature .ico {
-      width: 43px;
-      height: 43px;
-      border: 1px solid var(--line);
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      color: var(--gold2);
-      font-size: 19px;
-      margin-bottom: 22px;
-    }
-    .feature h3 { font: 700 17px Manrope; margin: 0 0 10px; }
-    .feature p { color: var(--muted); font-size: 13px; line-height: 1.7; margin: 0; }
-
-    .sports {
-      background: linear-gradient(180deg, #0c0e11, #090a0c);
-      border-top: 1px solid rgba(255, 255, 255, .04);
-      border-bottom: 1px solid rgba(255, 255, 255, .04);
-    }
-    .league-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-    .league {
-      border: 1px solid rgba(255, 255, 255, .09);
-      background: #111419;
-      padding: 20px 16px;
-      border-radius: 5px;
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      min-height: 78px;
-    }
-    .league i { font-style: normal; color: var(--gold2); font-size: 22px; }
-    .league strong { font: 700 12px Manrope; letter-spacing: .4px; }
-    .league small { display: block; color: #8c8e94; font-size: 10px; margin-top: 4px; }
-
-    .content-split { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; align-items: center; }
-    .visual {
-      min-height: 420px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      overflow: hidden;
-      position: relative;
-      background:
-        linear-gradient(0deg, rgba(5, 6, 8, .75), transparent),
-        url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=85') center/cover;
-    }
-    .visual:after {
-      content: "4K ULTRA HD";
-      position: absolute;
-      bottom: 22px;
-      left: 22px;
-      padding: 10px 15px;
-      border: 1px solid var(--gold);
-      background: #090a0cdd;
-      color: var(--gold2);
-      font: 800 13px Manrope;
-      letter-spacing: 2px;
-    }
-    .split-copy h2 { font: 800 clamp(30px, 4vw, 45px)/1.1 Manrope; margin: 14px 0 20px; }
-    .split-copy p { color: var(--muted); line-height: 1.8; }
-    .checklist { list-style: none; padding: 0; margin: 25px 0; }
-    .checklist li {
-      padding: 10px 0;
-      color: #dedbd3;
-      font-size: 14px;
-      border-bottom: 1px solid rgba(255, 255, 255, .07);
-    }
-    .checklist li:before { content: "✓"; color: var(--gold); font-weight: 800; margin-right: 12px; }
-
-    .devices { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
-    .device {
-      background: #111419;
-      border: 1px solid rgba(255, 255, 255, .08);
-      padding: 22px 12px;
-      text-align: center;
-      border-radius: 6px;
-      color: #ddd;
-    }
-    .device span { display: block; font-size: 25px; color: var(--gold2); margin-bottom: 10px; }
-    .device b { font: 700 11px Manrope; }
-
-    .pricing {
-      background: radial-gradient(ellipse at 50% 30%, rgba(216, 182, 106, .12), transparent 50%), #0c0e11;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-    .price-card {
-      max-width: 560px;
-      margin: auto;
-      background: linear-gradient(145deg, #17191d, #0d0f12);
-      border: 1px solid #9c7c3d;
-      border-radius: 10px;
-      padding: 42px;
-      text-align: center;
-      box-shadow: 0 25px 90px #0008;
-      position: relative;
-      overflow: hidden;
-    }
-    .price-card:before {
-      content: "";
-      position: absolute;
-      inset: 8px;
-      border: 1px solid rgba(216, 182, 106, .13);
-      border-radius: 6px;
-      pointer-events: none;
-    }
-    .offer-tag {
-      display: inline-block;
-      background: var(--gold);
-      color: #17130a;
-      padding: 8px 13px;
-      font-size: 10px;
-      letter-spacing: 2px;
-      font-weight: 800;
-      text-transform: uppercase;
-    }
-    .old-price { color: #85858a; text-decoration: line-through; font-size: 21px; margin-top: 25px; }
-    .price { font: 800 76px Manrope; color: var(--gold2); letter-spacing: -4px; }
-    .price small { font-size: 16px; letter-spacing: 1px; color: #c4b58e; }
-    .price-sub { color: #b5b5b7; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
-    .price-divider { height: 1px; background: var(--line); margin: 28px 0; }
-    .price-list {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 28px;
-      text-align: left;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 13px;
-    }
-    .price-list li { font-size: 13px; color: #d6d3cb; }
-    .price-list li:before { content: "✦"; color: var(--gold); margin-right: 9px; }
-    .price-card .btn { width: 100%; padding: 17px; }
-    .price-foot { color: #999; font-size: 11px; line-height: 1.7; margin-top: 18px; }
-
-    .faq { max-width: 820px; margin: auto; }
-    .faq details { border-bottom: 1px solid rgba(255, 255, 255, .1); padding: 20px 4px; }
-    .faq summary { cursor: pointer; list-style: none; font: 700 15px Manrope; padding-right: 22px; position: relative; }
-    .faq summary:after { content: "＋"; position: absolute; right: 0; top: 0; color: var(--gold); }
-    .faq details[open] summary:after { content: "−"; }
-    .faq details p { color: var(--muted); font-size: 13px; line-height: 1.8; max-width: 740px; }
-
-    .final-cta {
-      padding: 80px 0;
-      text-align: center;
-      background: linear-gradient(90deg, #0a0b0d, #15130e, #0a0b0d);
-      border-top: 1px solid var(--line);
-    }
-    .final-cta h2 { font: 800 clamp(30px, 4vw, 48px) Manrope; margin: 0 0 12px; }
-    .final-cta p { color: var(--muted); margin: 0 0 26px; }
-
-    footer { padding: 38px 0 28px; background: #070809; }
-    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .footer-brand { display: flex; align-items: center; gap: 12px; }
-    .footer-brand img { width: 54px; height: 54px; object-fit: contain; }
-    .footer-brand b { font: 800 14px Manrope; letter-spacing: 2px; }
-    .footer-brand small { display: block; color: #9b8654; font-size: 9px; letter-spacing: 2px; }
-    .footer-links { display: flex; gap: 20px; color: #aaa; font-size: 12px; }
-    .copyright {
-      border-top: 1px solid rgba(255, 255, 255, .07);
-      margin-top: 28px;
-      padding-top: 20px;
-      color: #666;
-      font-size: 10px;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .telegram-float {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 40;
-      background: linear-gradient(135deg, #f1d99c, #bd9447);
-      color: #17130a;
-      border-radius: 50px;
-      padding: 13px 18px;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: .8px;
-      box-shadow: 0 8px 35px #0009;
-    }
-
-    @media (max-width: 960px) {
-      .navlinks {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: -21px;
-        right: -21px;
-        flex-direction: column;
-        gap: 0;
-        background: rgba(8, 9, 11, .97);
-        border-bottom: 1px solid var(--line);
-        padding: 8px 24px 16px;
-        backdrop-filter: blur(16px);
-      }
-      .navlinks.open { display: flex; }
-      .navlinks a {
-        padding: 13px 0;
-        border-bottom: 1px solid rgba(255, 255, 255, .07);
-        font-size: 14px;
-      }
-      .navlinks a:last-child { border-bottom: 0; }
-      .menu { display: block; }
-      .hero { min-height: 740px; }
-      .hero-mark { display: none; }
-      .feature-grid { grid-template-columns: repeat(2, 1fr); }
-      .league-grid { grid-template-columns: repeat(2, 1fr); }
-      .content-split { grid-template-columns: 1fr; gap: 35px; }
-      .visual { min-height: 330px; }
-      .devices { grid-template-columns: repeat(3, 1fr); }
-    }
-
-    @media (max-width: 560px) {
-      .wrap { width: min(100% - 28px, 1160px); }
-      .topbar { font-size: 9px; letter-spacing: 1px; }
-      .nav { height: 70px; gap: 8px; }
-      .navlinks { left: -14px; right: -14px; }
-      .brand { gap: 8px; }
-      .brand img { width: 42px; height: 42px; }
-      .brand strong { font-size: 13px; letter-spacing: 1px; }
-      .brand small { font-size: 7.5px; letter-spacing: 1.6px; }
-      .lang-select { padding: 8px 22px 8px 8px; font-size: 11px; }
-      .nav-cta { padding: 9px 10px; font-size: 10px; letter-spacing: .4px; }
-      .hero {
-        min-height: 710px;
-        padding-top: 150px;
-        background-image:
-          linear-gradient(180deg, rgba(5, 7, 10, .82) 0%, rgba(5, 7, 10, .55) 48%, rgba(8, 9, 11, .96) 100%),
-          url('hero-bg.jpg'),
-          url('hero-bg.JPG'),
-          url('hero-bg.jpeg'),
-          url('hero-bg.JPEG'),
-          url('hero-bg.png'),
-          url('hero-bg.PNG');
-        background-position: 54% center;
-      }
-      h1 { letter-spacing: -1.5px; }
-      .hero p { font-size: 15px; }
-      .trustgrid { grid-template-columns: repeat(2, 1fr); }
-      .trust:nth-child(2) { border-right: 0; }
-      .trust:nth-child(-n+2) { border-bottom: 1px solid rgba(255, 255, 255, .07); }
-      section { padding: 76px 0; }
-      .feature-grid { grid-template-columns: 1fr; }
-      .feature { min-height: auto; }
-      .league-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
-      .league { padding: 14px 10px; gap: 9px; }
-      .league strong { font-size: 10px; }
-      .devices { grid-template-columns: repeat(2, 1fr); }
-      .price-card { padding: 32px 22px; }
-      .price { font-size: 62px; }
-      .price-list { grid-template-columns: 1fr; }
-      .footer-row, .copyright { flex-direction: column; align-items: flex-start; }
-      .footer-links { flex-wrap: wrap; }
-      .telegram-float { right: 12px; bottom: 12px; padding: 12px 16px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090b">
+<meta name="description" content="EAGLES IPTV — premium worldwide entertainment. Live TV, sports, movies and series in HD, Full HD and 4K. Plans from €15. Annual offer €25.">
+<link rel="canonical" href="https://eaglesiptv.com.ng/">
+<link rel="icon" type="image/png" href="eagles-logo.PNG">
+<link rel="apple-touch-icon" href="eagles-logo.PNG">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eaglesiptv.com.ng/">
+<meta property="og:site_name" content="EAGLES IPTV">
+<meta property="og:title" content="EAGLES IPTV | Premium Worldwide Entertainment">
+<meta property="og:description" content="20,000+ live channels, sports, movies & series in HD, Full HD and 4K. 12-month annual offer: €25.">
+<meta property="og:image" content="https://eaglesiptv.com.ng/eagles-logo.PNG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EAGLES IPTV | Premium Worldwide Entertainment">
+<meta name="twitter:description" content="20,000+ live channels, sports, movies & series in HD, Full HD and 4K. Annual offer €25.">
+<meta name="twitter:image" content="https://eaglesiptv.com.ng/eagles-logo.PNG">
+<title>EAGLES IPTV | Premium Worldwide Entertainment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08090b;--panel:#101216;--panel2:#15181d;--gold:#d8b66a;--gold2:#f5dfa1;--muted:#9b9da3;--line:rgba(216,182,106,.24);--white:#f7f5ef}
+*{box-sizing:border-box}html,body{margin:0;padding:0;width:100%;max-width:100%;overflow-x:clip;scroll-behavior:smooth;background:var(--bg);color:var(--white);font-family:"DM Sans",sans-serif}a{color:inherit;text-decoration:none}button,select{font:inherit;cursor:pointer}main,section,footer,.topbar,.trustbar,.final-cta{width:100%;max-width:100%;overflow-x:clip}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+.topbar{min-height:40px;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;text-align:center;color:#c7b88f;font-size:11px;letter-spacing:2px;text-transform:uppercase;background:#090a0c}.topbar span{color:var(--gold2);margin:0 8px}
+header{position:sticky;top:0;left:0;right:0;width:100%;z-index:40;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(8,9,11,.84);backdrop-filter:blur(16px)}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative}.brand{display:flex;align-items:center;gap:11px;min-width:0}.brand img{width:50px;height:50px;flex-shrink:0;object-fit:contain;filter:drop-shadow(0 0 12px rgba(216,182,106,.28))}.brand strong{font:800 16px Manrope,sans-serif;letter-spacing:2px;white-space:nowrap}.brand small{display:block;color:var(--gold);font-size:8.5px;letter-spacing:2.8px;margin-top:2px;white-space:nowrap}.navlinks{display:flex;gap:22px;color:#d5d2ca;font-size:13px}.navlinks a:hover{color:var(--gold2)}
+.nav-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}.lang-select{appearance:none;-webkit-appearance:none;background:#14171d;color:var(--gold2);border:1px solid rgba(216,182,106,.45);border-radius:4px;padding:9px 24px 9px 10px;font-size:12px;font-weight:700;outline:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold2) 50%),linear-gradient(135deg,var(--gold2) 50%,transparent 50%);background-position:calc(100% - 12px) 50%,calc(100% - 7px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}.lang-select option{background:#101216;color:#f7f5ef}
+.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--gold);background:linear-gradient(135deg,#f1d99c,#bd9447);color:#17130a;font-weight:800;border-radius:4px;padding:12px 18px;font-size:12px;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;transition:.25s}.nav-cta:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px #d8b66a33}.btn-outline{background:rgba(8,9,11,.55);color:var(--gold2);border-color:#806a3c}.menu{display:none;background:none;border:0;color:#fff;font-size:25px;padding:5px;line-height:1}
+.hero{min-height:740px;display:flex;align-items:center;position:relative;isolation:isolate;overflow:hidden;padding:95px 0 85px;background-color:#08090b;background-image:linear-gradient(90deg,rgba(5,7,10,.94) 0%,rgba(5,7,10,.72) 48%,rgba(5,7,10,.28) 100%),linear-gradient(0deg,#08090b 0%,transparent 32%),url('hero-bg.jpg');background-position:center;background-size:cover;background-repeat:no-repeat}.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 70% 42%,rgba(216,182,106,.18),transparent 46%)}.hero-content{max-width:670px;position:relative;z-index:2}.eyebrow{color:var(--gold2);font-size:11px;letter-spacing:3.5px;text-transform:uppercase;font-weight:700;display:flex;align-items:center;gap:12px}.eyebrow:before{content:"";width:32px;height:1px;background:var(--gold);flex-shrink:0}h1{font:800 clamp(38px,6.4vw,76px)/1.02 Manrope,sans-serif;letter-spacing:-2px;margin:20px 0 18px;text-transform:uppercase;text-shadow:0 6px 30px rgba(0,0,0,.65)}.gold{color:var(--gold2);text-shadow:0 0 35px rgba(216,182,106,.28)}.hero p{font-size:16.5px;line-height:1.78;color:#d7d8dc;max-width:570px;text-shadow:0 2px 14px rgba(0,0,0,.75)}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.hero-note{margin-top:22px;color:#c7c7cc;font-size:12px}.hero-note b{color:var(--gold2)}
+.hero-badge{position:absolute;right:5%;top:50%;transform:translateY(-50%);width:255px;padding:24px 20px;border-radius:10px;border:1px solid var(--line);background:rgba(12,14,18,.82);backdrop-filter:blur(14px);text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.65)}.hero-badge img{width:84px;height:84px;object-fit:contain;margin-bottom:10px;filter:drop-shadow(0 0 22px rgba(216,182,106,.35))}.hero-badge .hb-brand{font:800 13px Manrope;letter-spacing:2.4px}.hero-badge .hb-sub{font-size:9px;letter-spacing:2.5px;color:var(--gold);margin:3px 0 14px}.hero-badge .hb-line{height:1px;background:var(--line);margin:0 0 14px}.hero-badge .hb-price{font:800 42px Manrope;color:var(--gold2);letter-spacing:-2px;line-height:1}.hero-badge .hb-meta{font-size:10px;letter-spacing:2px;color:#c8c5bc;margin-top:6px;text-transform:uppercase}
+.trustbar{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0c0e11}.trustgrid{display:grid;grid-template-columns:repeat(4,1fr)}.trust{padding:24px 12px;text-align:center;border-right:1px solid rgba(255,255,255,.07)}.trust:last-child{border:0}.trust strong{display:block;font:800 24px Manrope;color:var(--gold2)}.trust span{display:block;color:#9c9da2;font-size:10px;letter-spacing:1.8px;text-transform:uppercase;margin-top:5px}
+section{padding:92px 0}.section-head{text-align:center;max-width:720px;margin:0 auto 48px}.kicker{font-size:10px;color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-weight:700}.section-head h2{font:800 clamp(28px,4vw,44px)/1.12 Manrope;margin:13px 0}.section-head p{color:var(--muted);line-height:1.75;margin:0}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step-card{background:linear-gradient(145deg,#15181d,#0d0f12);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:28px;position:relative}.step-num{font:800 12px Manrope;letter-spacing:2px;color:#17130a;background:var(--gold);display:inline-block;padding:5px 10px;border-radius:3px;margin-bottom:18px}.step-card h3{font:700 18px Manrope;margin:0 0 10px}.step-card p{color:var(--muted);font-size:13.5px;line-height:1.7;margin:0}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature{background:linear-gradient(145deg,#15181d,#0d0f12);border:1px solid rgba(255,255,255,.08);padding:26px;border-radius:8px;transition:.25s}.feature:hover{border-color:var(--line);transform:translateY(-3px)}.feature .ico{width:42px;height:42px;border:1px solid var(--line);display:grid;place-items:center;border-radius:50%;color:var(--gold2);font-size:18px;margin-bottom:18px}.feature h3{font:700 16.5px Manrope;margin:0 0 9px}.feature p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}
+.coverage{background:linear-gradient(180deg,#0c0e11,#090a0c);border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05)}.map-box{background:radial-gradient(ellipse at 50% 45%,rgba(216,182,106,.12),#0f1217 65%);border:1px solid var(--line);border-radius:10px;padding:22px;margin-bottom:26px;text-align:center}.map-box svg{width:100%;max-width:780px;height:auto;display:block;margin:auto}.cov-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.cov-card{background:#111419;border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:18px}.cov-card strong{display:block;font:700 13px Manrope;color:var(--gold2);margin-bottom:6px;letter-spacing:.5px}.cov-card p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.6}
+.sports{background:#090a0c;border-bottom:1px solid rgba(255,255,255,.05)}.league-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.league{border:1px solid rgba(255,255,255,.09);background:#111419;padding:18px 15px;border-radius:5px;display:flex;align-items:center;gap:12px}.league i{font-style:normal;color:var(--gold2);font-size:20px}.league strong{font:700 12px Manrope}.league small{display:block;color:#8c8e94;font-size:10px;margin-top:3px}
+.devices{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.device{background:#111419;border:1px solid rgba(255,255,255,.08);padding:20px 12px;text-align:center;border-radius:6px;color:#ddd}.device span{display:block;font-size:24px;color:var(--gold2);margin-bottom:8px}.device b{font:700 11px Manrope}
+.pricing{background:radial-gradient(ellipse at 50% 25%,rgba(216,182,106,.12),transparent 55%),#0c0e11;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch}.p-card{background:linear-gradient(145deg,#15181d,#0d0f12);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:28px 22px;display:flex;flex-direction:column;text-align:center;position:relative}.p-card.featured{border:1.5px solid var(--gold);background:linear-gradient(155deg,#1b1913,#0d0f12);box-shadow:0 22px 65px rgba(216,182,106,.16);transform:translateY(-6px)}.p-tag{display:inline-block;align-self:center;padding:6px 11px;font-size:9.5px;letter-spacing:1.8px;font-weight:800;text-transform:uppercase;border-radius:3px;background:rgba(216,182,106,.14);color:var(--gold2);border:1px solid var(--line);margin-bottom:16px}.p-card.featured .p-tag{background:var(--gold);color:#17130a;border-color:var(--gold)}.p-name{font:700 15px Manrope;margin:0 0 8px}.p-old{color:#7d7e84;text-decoration:line-through;font-size:14px;min-height:19px}.p-val{font:800 50px Manrope;color:var(--gold2);letter-spacing:-2px;line-height:1.05;margin:4px 0}.p-val small{font-size:13px;letter-spacing:.8px;color:#c4b58e;font-weight:700}.p-sub{color:#a8a9ae;font-size:11.5px;margin-bottom:18px}.p-div{height:1px;background:rgba(255,255,255,.08);margin:0 0 18px}.p-list{list-style:none;padding:0;margin:0 0 22px;text-align:left;flex:1}.p-list li{font-size:12.5px;color:#d6d3cb;padding:6px 0}.p-list li:before{content:"✦";color:var(--gold);margin-right:8px}.p-card .btn{width:100%;padding:13px 12px;font-size:11px}.price-foot{text-align:center;color:#9b9da3;font-size:12px;line-height:1.7;margin-top:26px}
+.rev-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.rev{background:linear-gradient(145deg,#14171c,#0d0f12);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:24px;display:flex;flex-direction:column;justify-content:space-between}.rev .stars{color:var(--gold2);font-size:13px;letter-spacing:2px;margin-bottom:12px}.rev p{color:#d2d0c8;font-size:13px;line-height:1.7;margin:0 0 18px}.rev .author{border-top:1px solid rgba(255,255,255,.07);padding-top:12px;display:flex;justify-content:space-between;align-items:center;font-size:12px}.rev .author b{font:700 13px Manrope}.rev .author span{color:var(--gold);font-size:11px}
+.support{background:linear-gradient(180deg,#0c0e11,#08090b);border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05)}.sup-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px}.sup-card{background:#111419;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:24px}.sup-card h3{font:700 16px Manrope;margin:0 0 8px;color:var(--gold2)}.sup-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}.sup-cta{text-align:center}
+.faq{max-width:840px;margin:auto}.faq details{border-bottom:1px solid rgba(255,255,255,.1);padding:18px 4px}.faq summary{cursor:pointer;list-style:none;font:700 14.5px Manrope;padding-right:24px;position:relative}.faq summary:after{content:"＋";position:absolute;right:0;top:0;color:var(--gold)}.faq details[open] summary:after{content:"−"}.faq details p{color:var(--muted);font-size:13px;line-height:1.78;max-width:760px;margin:12px 0 0}
+.final-cta{padding:76px 0;text-align:center;background:linear-gradient(90deg,#0a0b0d,#15130e,#0a0b0d);border-top:1px solid var(--line)}.final-cta h2{font:800 clamp(28px,4vw,44px) Manrope;margin:0 0 12px}.final-cta p{color:var(--muted);margin:0 0 24px}
+footer{padding:38px 0 28px;background:#070809}.footer-row{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-brand{display:flex;align-items:center;gap:12px}.footer-brand img{width:48px;height:48px;object-fit:contain}.footer-brand b{font:800 14px Manrope;letter-spacing:2px}.footer-brand small{display:block;color:#9b8654;font-size:9px;letter-spacing:2px}.footer-links{display:flex;gap:18px;flex-wrap:wrap;color:#aaa;font-size:12px}.footer-links a:hover,.footer-links button:hover{color:var(--gold2)}.footer-links button{background:none;border:0;color:inherit;padding:0;font-size:12px}.copyright{border-top:1px solid rgba(255,255,255,.07);margin-top:24px;padding-top:18px;color:#6c6d73;font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.telegram-float{position:fixed;right:16px;bottom:16px;z-index:45;background:linear-gradient(135deg,#f1d99c,#bd9447);color:#17130a;border-radius:50px;padding:12px 17px;font-size:12px;font-weight:800;letter-spacing:.7px;box-shadow:0 8px 32px #0009}
+.modal-bg{display:none;position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.78);backdrop-filter:blur(6px);padding:20px;align-items:center;justify-content:center}.modal-bg.open{display:flex}.modal-box{width:min(640px,100%);max-height:82vh;overflow-y:auto;background:#111419;border:1px solid var(--line);border-radius:10px;padding:28px;position:relative}.modal-box h3{font:800 20px Manrope;color:var(--gold2);margin:0 0 14px;padding-right:30px}.modal-box p{color:#cfcfd4;font-size:13.5px;line-height:1.78;margin:0 0 12px}.modal-close{position:absolute;right:16px;top:14px;background:none;border:0;color:#aaa;font-size:24px;line-height:1}
+@media(max-width:1024px){.hero-badge{display:none}.price-grid,.rev-grid{grid-template-columns:repeat(2,1fr)}.p-card.featured{transform:none}.navlinks{display:none;position:absolute;top:100%;left:-20px;right:-20px;flex-direction:column;gap:0;background:rgba(8,9,11,.98);border-bottom:1px solid var(--line);padding:8px 22px 16px}.navlinks.open{display:flex}.navlinks a{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:14px}.navlinks a:last-child{border-bottom:0}.menu{display:block}.steps-grid,.feature-grid,.cov-grid,.sup-grid{grid-template-columns:repeat(2,1fr)}.league-grid{grid-template-columns:repeat(2,1fr)}.devices{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.wrap{width:min(100% - 28px,1160px)}.topbar{font-size:9px;letter-spacing:1px}.nav{height:68px;gap:8px}.navlinks{left:-14px;right:-14px}.brand img{width:40px;height:40px}.brand strong{font-size:13px;letter-spacing:1px}.brand small{font-size:7.5px;letter-spacing:1.5px}.lang-select{padding:8px 20px 8px 8px;font-size:11px}.nav-cta{padding:9px 10px;font-size:10px;letter-spacing:.4px}.hero{min-height:660px;padding:70px 0 65px;background-image:linear-gradient(180deg,rgba(5,7,10,.78) 0%,rgba(5,7,10,.56) 48%,rgba(8,9,11,.96) 100%),url('hero-bg.jpg');background-position:54% center}section{padding:68px 0}.trustgrid{grid-template-columns:repeat(2,1fr)}.trust:nth-child(2){border-right:0}.trust:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.07)}.steps-grid,.feature-grid,.cov-grid,.sup-grid,.price-grid,.rev-grid{grid-template-columns:1fr}.p-card.featured{order:-1}.league-grid{grid-template-columns:1fr 1fr;gap:8px}.league{padding:13px 10px}.league strong{font-size:10px}.devices{grid-template-columns:repeat(2,1fr)}.telegram-float{right:12px;bottom:12px;padding:11px 15px}}
+</style>
 </head>
 <body>
-  <div class="topbar" data-i18n-html="topbar">✦ NEW YEAR SPECIAL <span>•</span> LIMITED-TIME SUBSCRIPTION OFFER <span>•</span> 2027</div>
-
-  <header>
-    <div class="wrap nav">
-      <a class="brand" href="#home">
-        <img src="eagles-logo.PNG" alt="EAGLES IPTV Logo">
-        <span><strong>EAGLES IPTV</strong><small data-i18n="brand_sub">PREMIUM ENTERTAINMENT</small></span>
-      </a>
-      <nav class="navlinks" id="mobileMenu">
-        <a href="#experience" data-i18n="nav_exp" onclick="closeMenu()">Experience</a>
-        <a href="#sports" data-i18n="nav_sports" onclick="closeMenu()">Sports</a>
-        <a href="#devices" data-i18n="nav_devices" onclick="closeMenu()">Devices</a>
-        <a href="#pricing" data-i18n="nav_pricing" onclick="closeMenu()">Pricing</a>
-        <a href="#faq" data-i18n="nav_faq" onclick="closeMenu()">FAQ</a>
-      </nav>
-      <div class="nav-actions">
-        <select id="langSwitcher" class="lang-select" aria-label="Language">
-          <option value="en">EN</option>
-          <option value="sq">SQ</option>
-          <option value="tr">TR</option>
-          <option value="de">DE</option>
-          <option value="fr">FR</option>
-          <option value="it">IT</option>
-        </select>
-        <a class="nav-cta" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener" data-i18n="nav_cta">Contact &rarr;</a>
-        <button class="menu" aria-label="Open menu" onclick="toggleMenu()">☰</button>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero" id="home">
-      <div class="wrap">
-        <div class="hero-content">
-          <div class="eyebrow" data-i18n="hero_eyebrow">THE NEXT LEVEL OF ENTERTAINMENT</div>
-          <h1 data-i18n-html="hero_h1">YOUR WORLD.<br><span class="gold">YOUR SCREEN.</span><br>YOUR EAGLES.</h1>
-          <p data-i18n="hero_p">Discover entertainment from around the world. Enjoy live television, major sporting events, movies and series — with HD, Full HD and 4K quality options.</p>
-          <div class="hero-actions">
-            <a class="btn" href="#pricing" data-i18n-html="hero_btn1">Explore the offer <span>&rarr;</span></a>
-            <a class="btn btn-outline" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener" data-i18n="hero_btn2">12-hour free trial</a>
-          </div>
-          <div class="hero-note" data-i18n-html="hero_note"><b>20,000+ channels</b> · Worldwide selection · 12-month subscription</div>
-        </div>
-      </div>
-      <div class="hero-mark">
-        <img src="eagles-logo.PNG" alt="EAGLES IPTV Brand Crest">
-      </div>
-    </section>
-
-    <div class="trustbar">
-      <div class="wrap trustgrid">
-        <div class="trust"><strong>20K+</strong><span data-i18n="trust1">Channels worldwide</span></div>
-        <div class="trust"><strong>4K</strong><span data-i18n="trust2">Ultra HD options</span></div>
-        <div class="trust"><strong>12H</strong><span data-i18n="trust3">Free trial</span></div>
-        <div class="trust"><strong>12</strong><span data-i18n="trust4">Months subscription</span></div>
-      </div>
-    </div>
-
-    <section id="experience">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="kicker" data-i18n="exp_kicker">ONE DESTINATION. ENDLESS CHOICES.</div>
-          <h2 data-i18n="exp_h2">Entertainment without borders.</h2>
-          <p data-i18n="exp_p">From live television to sports, movies and series, explore a broad international selection in one place.</p>
-        </div>
-        <div class="feature-grid">
-          <article class="feature">
-            <div class="ico">◉</div>
-            <h3 data-i18n="f1_h">Worldwide Live TV</h3>
-            <p data-i18n="f1_p">Explore channels from countries and regions around the world, with a broad range of languages and categories.</p>
-          </article>
-          <article class="feature">
-            <div class="ico">⚽</div>
-            <h3 data-i18n="f2_h">Live Sports</h3>
-            <p data-i18n="f2_p">Follow major football competitions and a wide range of sporting events from across the globe.</p>
-          </article>
-          <article class="feature">
-            <div class="ico">▣</div>
-            <h3 data-i18n="f3_h">Movies &amp; Series</h3>
-            <p data-i18n="f3_p">Discover entertainment for every mood, from movies to series and on-demand selections.</p>
-          </article>
-          <article class="feature">
-            <div class="ico">✧</div>
-            <h3 data-i18n="f4_h">HD · Full HD · 4K</h3>
-            <p data-i18n="f4_p">Picture-quality options include HD, Full HD and 4K where available, depending on the channel and device.</p>
-          </article>
-          <article class="feature">
-            <div class="ico">⌁</div>
-            <h3 data-i18n="f5_h">Easy to Get Started</h3>
-            <p data-i18n="f5_p">Contact our team for setup guidance and help choosing a compatible viewing option.</p>
-          </article>
-          <article class="feature">
-            <div class="ico">◷</div>
-            <h3 data-i18n="f6_h">12-Hour Free Trial</h3>
-            <p data-i18n="f6_p">Try the service for 12 hours before deciding whether to purchase a subscription.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="sports" id="sports">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="kicker" data-i18n="sp_kicker">FEEL EVERY MOMENT</div>
-          <h2 data-i18n="sp_h2">For the love of the game.</h2>
-          <p data-i18n="sp_p">Football and sports coverage from leading competitions around the world. Availability can vary by channel and event.</p>
-        </div>
-        <div class="league-grid">
-          <div class="league"><i>✦</i><div><strong>UEFA CHAMPIONS LEAGUE</strong><small data-i18n="l1_s">European nights</small></div></div>
-          <div class="league"><i>⚽</i><div><strong>PREMIER LEAGUE</strong><small data-i18n="l2_s">English football</small></div></div>
-          <div class="league"><i>✦</i><div><strong>LA LIGA</strong><small data-i18n="l3_s">Spanish football</small></div></div>
-          <div class="league"><i>⚽</i><div><strong>BUNDESLIGA</strong><small data-i18n="l4_s">German football</small></div></div>
-          <div class="league"><i>✦</i><div><strong>SERIE A</strong><small data-i18n="l5_s">Italian football</small></div></div>
-          <div class="league"><i>⚽</i><div><strong>LIGUE 1</strong><small data-i18n="l6_s">French football</small></div></div>
-          <div class="league"><i>✦</i><div><strong data-i18n="l7_h">EUROPA &amp; CONFERENCE</strong><small data-i18n="l7_s">European competitions</small></div></div>
-          <div class="league"><i>◎</i><div><strong data-i18n="l8_h">GLOBAL SPORTS</strong><small data-i18n="l8_s">More sports worldwide</small></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="wrap content-split">
-        <div class="visual" role="img" aria-label="Cinematic movie theatre"></div>
-        <div class="split-copy">
-          <div class="kicker" data-i18n="split_kicker">A PREMIUM VIEWING EXPERIENCE</div>
-          <h2 data-i18n-html="split_h2">Big matches. Great stories. <span class="gold">One place.</span></h2>
-          <p data-i18n="split_p">Build your viewing experience around the content you enjoy: international channels, sports, movies and series.</p>
-          <ul class="checklist">
-            <li data-i18n="chk1">20,000+ channel selection</li>
-            <li data-i18n="chk2">HD, Full HD and 4K options</li>
-            <li data-i18n="chk3">International entertainment categories</li>
-            <li data-i18n="chk4">12-hour trial before subscription</li>
-            <li data-i18n="chk5">Renewal support available</li>
-          </ul>
-          <a class="btn btn-outline" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener" data-i18n="split_btn">Ask us on Telegram &rarr;</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="devices">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="kicker" data-i18n="dev_kicker">WATCH YOUR WAY</div>
-          <h2 data-i18n="dev_h2">Made for your screens.</h2>
-          <p data-i18n="dev_p">Ask us about setup for your device and compatible player application.</p>
-        </div>
-        <div class="devices">
-          <div class="device"><span>▣</span><b>SMART TV</b></div>
-          <div class="device"><span>▤</span><b>ANDROID TV</b></div>
-          <div class="device"><span>◉</span><b data-i18n="dev3">APPLE DEVICES</b></div>
-          <div class="device"><span>▱</span><b>FIRE TV</b></div>
-          <div class="device"><span>▣</span><b>TV BOX</b></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="pricing" id="pricing">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="kicker" data-i18n="pr_kicker">THE NEW YEAR OFFER</div>
-          <h2 data-i18n="pr_h2">Premium entertainment. Special price.</h2>
-          <p data-i18n="pr_p">Start with a free 12-hour trial, then choose the annual subscription.</p>
-        </div>
-        <div class="price-card">
-          <div class="offer-tag" data-i18n="pr_tag">THIS MONTH'S SPECIAL OFFER</div>
-          <div class="old-price" data-i18n="pr_old">€40 standard price</div>
-          <div class="price" data-i18n-html="pr_price">€25<small> / YEAR</small></div>
-          <div class="price-sub" data-i18n="pr_sub">12 months · one annual subscription</div>
-          <div class="price-divider"></div>
-          <ul class="price-list">
-            <li data-i18n="pl1">20,000+ channels</li>
-            <li data-i18n="pl2">HD / Full HD / 4K options</li>
-            <li data-i18n="pl3">Sports, movies &amp; series</li>
-            <li data-i18n="pl4">12-hour free trial</li>
-            <li data-i18n="pl5">Worldwide channel selection</li>
-            <li data-i18n="pl6">Renewal support</li>
-          </ul>
-          <a class="btn" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener" data-i18n="pr_btn">Claim the €25 offer &rarr;</a>
-          <div class="price-foot" data-i18n-html="pr_foot">
-            Payment options: cryptocurrency and bank transfer via Wise.<br>
-            Contact us on Telegram for trial access, setup and payment instructions.
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="faq">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="kicker" data-i18n="faq_kicker">NEED TO KNOW</div>
-          <h2 data-i18n="faq_h2">Frequently asked questions.</h2>
-        </div>
-        <div class="faq">
-          <details>
-            <summary data-i18n="q1">How much does the subscription cost?</summary>
-            <p data-i18n="a1">The current promotional price is €25 for 12 months. The standard price is €40. Contact us on Telegram to confirm the current offer before payment.</p>
-          </details>
-          <details>
-            <summary data-i18n="q2">Can I test the service first?</summary>
-            <p data-i18n="a2">Yes. A 12-hour free trial is available. Contact us on Telegram to request trial access.</p>
-          </details>
-          <details>
-            <summary data-i18n="q3">What picture quality is available?</summary>
-            <p data-i18n="a3">The channel selection includes HD, Full HD and 4K options. Actual quality depends on the individual stream, your device and your internet connection.</p>
-          </details>
-          <details>
-            <summary data-i18n="q4">Which payment methods are accepted?</summary>
-            <p data-i18n="a4">We accept cryptocurrency and bank transfer via Wise. Contact us for current payment instructions.</p>
-          </details>
-          <details>
-            <summary data-i18n="q5">Can I renew my subscription?</summary>
-            <p data-i18n="a5">Yes. Renewal support is available. Contact us before your subscription expires for assistance.</p>
-          </details>
-          <details>
-            <summary data-i18n="q6">How do I get started?</summary>
-            <p data-i18n="a6">Message us on Telegram. We can provide the 12-hour trial and guide you through compatible device setup.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <div class="final-cta">
-      <div class="wrap">
-        <div class="kicker" data-i18n="cta_kicker">YOUR ENTERTAINMENT STARTS HERE</div>
-        <h2 data-i18n-html="cta_h2">Ready to join <span class="gold">EAGLES IPTV?</span></h2>
-        <p data-i18n="cta_p">Message our team to request your 12-hour free trial.</p>
-        <a class="btn" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener" data-i18n="cta_btn">Contact us on Telegram &rarr;</a>
-      </div>
-    </div>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <div class="footer-row">
-        <a class="footer-brand" href="#home">
-          <img src="eagles-logo.PNG" alt="EAGLES IPTV Footer Logo">
-          <span><b>EAGLES IPTV</b><small data-i18n="brand_sub">PREMIUM ENTERTAINMENT</small></span>
-        </a>
-        <div class="footer-links">
-          <a href="#experience" data-i18n="nav_exp">Experience</a>
-          <a href="#sports" data-i18n="nav_sports">Sports</a>
-          <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
-          <a href="#faq" data-i18n="nav_faq">FAQ</a>
-          <a href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener">Telegram</a>
-        </div>
-      </div>
-      <div class="copyright">
-        <span data-i18n="copy_left">© 2026 EAGLES IPTV. All rights reserved.</span>
-        <span data-i18n="copy_right">Premium worldwide entertainment.</span>
-      </div>
-    </div>
-  </footer>
-
-  <a class="telegram-float" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener" data-i18n="tg_float">TELEGRAM &rarr;</a>
-
-  <script>
-    const translations = {
-      en: {
-        title: "EAGLES IPTV | Premium Worldwide Entertainment",
-        topbar: "✦ NEW YEAR SPECIAL <span>•</span> LIMITED-TIME SUBSCRIPTION OFFER <span>•</span> 2027",
-        brand_sub: "PREMIUM ENTERTAINMENT",
-        nav_exp: "Experience",
-        nav_sports: "Sports",
-        nav_devices: "Devices",
-        nav_pricing: "Pricing",
-        nav_faq: "FAQ",
-        nav_cta: "Contact →",
-        hero_eyebrow: "THE NEXT LEVEL OF ENTERTAINMENT",
-        hero_h1: "YOUR WORLD.<br><span class=\"gold\">YOUR SCREEN.</span><br>YOUR EAGLES.",
-        hero_p: "Discover entertainment from around the world. Enjoy live television, major sporting events, movies and series — with HD, Full HD and 4K quality options.",
-        hero_btn1: "Explore the offer <span>→</span>",
-        hero_btn2: "12-hour free trial",
-        hero_note: "<b>20,000+ channels</b> · Worldwide selection · 12-month subscription",
-        trust1: "Channels worldwide",
-        trust2: "Ultra HD options",
-        trust3: "Free trial",
-        trust4: "Months subscription",
-        exp_kicker: "ONE DESTINATION. ENDLESS CHOICES.",
-        exp_h2: "Entertainment without borders.",
-        exp_p: "From live television to sports, movies and series, explore a broad international selection in one place.",
-        f1_h: "Worldwide Live TV",
-        f1_p: "Explore channels from countries and regions around the world, with a broad range of languages and categories.",
-        f2_h: "Live Sports",
-        f2_p: "Follow major football competitions and a wide range of sporting events from across the globe.",
-        f3_h: "Movies & Series",
-        f3_p: "Discover entertainment for every mood, from movies to series and on-demand selections.",
-        f4_h: "HD · Full HD · 4K",
-        f4_p: "Picture-quality options include HD, Full HD and 4K where available, depending on the channel and device.",
-        f5_h: "Easy to Get Started",
-        f5_p: "Contact our team for setup guidance and help choosing a compatible viewing option.",
-        f6_h: "12-Hour Free Trial",
-        f6_p: "Try the service for 12 hours before deciding whether to purchase a subscription.",
-        sp_kicker: "FEEL EVERY MOMENT",
-        sp_h2: "For the love of the game.",
-        sp_p: "Football and sports coverage from leading competitions around the world. Availability can vary by channel and event.",
-        l1_s: "European nights",
-        l2_s: "English football",
-        l3_s: "Spanish football",
-        l4_s: "German football",
-        l5_s: "Italian football",
-        l6_s: "French football",
-        l7_h: "EUROPA & CONFERENCE",
-        l7_s: "European competitions",
-        l8_h: "GLOBAL SPORTS",
-        l8_s: "More sports worldwide",
-        split_kicker: "A PREMIUM VIEWING EXPERIENCE",
-        split_h2: "Big matches. Great stories. <span class=\"gold\">One place.</span>",
-        split_p: "Build your viewing experience around the content you enjoy: international channels, sports, movies and series.",
-        chk1: "20,000+ channel selection",
-        chk2: "HD, Full HD and 4K options",
-        chk3: "International entertainment categories",
-        chk4: "12-hour trial before subscription",
-        chk5: "Renewal support available",
-        split_btn: "Ask us on Telegram →",
-        dev_kicker: "WATCH YOUR WAY",
-        dev_h2: "Made for your screens.",
-        dev_p: "Ask us about setup for your device and compatible player application.",
-        dev3: "APPLE DEVICES",
-        pr_kicker: "THE NEW YEAR OFFER",
-        pr_h2: "Premium entertainment. Special price.",
-        pr_p: "Start with a free 12-hour trial, then choose the annual subscription.",
-        pr_tag: "THIS MONTH'S SPECIAL OFFER",
-        pr_old: "€40 standard price",
-        pr_price: "€25<small> / YEAR</small>",
-        pr_sub: "12 months · one annual subscription",
-        pl1: "20,000+ channels",
-        pl2: "HD / Full HD / 4K options",
-        pl3: "Sports, movies & series",
-        pl4: "12-hour free trial",
-        pl5: "Worldwide channel selection",
-        pl6: "Renewal support",
-        pr_btn: "Claim the €25 offer →",
-        pr_foot: "Payment options: cryptocurrency and bank transfer via Wise.<br>Contact us on Telegram for trial access, setup and payment instructions.",
-        faq_kicker: "NEED TO KNOW",
-        faq_h2: "Frequently asked questions.",
-        q1: "How much does the subscription cost?",
-        a1: "The current promotional price is €25 for 12 months. The standard price is €40. Contact us on Telegram to confirm the current offer before payment.",
-        q2: "Can I test the service first?",
-        a2: "Yes. A 12-hour free trial is available. Contact us on Telegram to request trial access.",
-        q3: "What picture quality is available?",
-        a3: "The channel selection includes HD, Full HD and 4K options. Actual quality depends on the individual stream, your device and your internet connection.",
-        q4: "Which payment methods are accepted?",
-        a4: "We accept cryptocurrency and bank transfer via Wise. Contact us for current payment instructions.",
-        q5: "Can I renew my subscription?",
-        a5: "Yes. Renewal support is available. Contact us before your subscription expires for assistance.",
-        q6: "How do I get started?",
-        a6: "Message us on Telegram. We can provide the 12-hour trial and guide you through compatible device setup.",
-        cta_kicker: "YOUR ENTERTAINMENT STARTS HERE",
-        cta_h2: "Ready to join <span class=\"gold\">EAGLES IPTV?</span>",
-        cta_p: "Message our team to request your 12-hour free trial.",
-        cta_btn: "Contact us on Telegram →",
-        copy_left: "© 2026 EAGLES IPTV. All rights reserved.",
-        copy_right: "Premium worldwide entertainment.",
-        tg_float: "TELEGRAM →"
-      },
-      sq: {
-        title: "EAGLES IPTV | Argëtim Premium Mbarëbotëror",
-        topbar: "✦ OFERTA E VITIT TË RI <span>•</span> OFERTË E KUFIZUAR ABONIMI <span>•</span> 2027",
-        brand_sub: "ARGËTIM PREMIUM",
-        nav_exp: "Përvoja",
-        nav_sports: "Sport",
-        nav_devices: "Pajisjet",
-        nav_pricing: "Çmimet",
-        nav_faq: "Pyetje",
-        nav_cta: "Kontakt →",
-        hero_eyebrow: "NIVELI TJETËR I ARGËTIMIT",
-        hero_h1: "BOTA JOTE.<br><span class=\"gold\">EKRANI YT.</span><br>EAGLES YT.",
-        hero_p: "Zbulo argëtimin nga e gjithë bota. Shijo televizion drejtpërdrejt, ngjarjet më të mëdha sportive, filma dhe seriale — me cilësi HD, Full HD dhe 4K.",
-        hero_btn1: "Shiko ofertën <span>→</span>",
-        hero_btn2: "12 orë provë falas",
-        hero_note: "<b>20,000+ kanale</b> · Përzgjedhje botërore · Abonim 12-mujor",
-        trust1: "Kanale botërore",
-        trust2: "Cilësi Ultra HD",
-        trust3: "Provë falas",
-        trust4: "Muaj abonim",
-        exp_kicker: "NJË DESTINACION. ZGJEDHJE PA FUND.",
-        exp_h2: "Argëtim pa kufij.",
-        exp_p: "Nga televizioni live te sporti, filmat dhe serialet — shijo një përzgjedhje të gjerë ndërkombëtare në një vend.",
-        f1_h: "TV Live Mbarëbotëror",
-        f1_p: "Shiko kanale nga shtete dhe rajone të ndryshme të botës, me një gamë të gjerë gjuhësh dhe kategorish.",
-        f2_h: "Sport Drejtpërdrejt",
-        f2_p: "Ndiq kampionatet kryesore të futbollit dhe ngjarje të shumta sportive nga e gjithë bota.",
-        f3_h: "Filma & Seriale",
-        f3_p: "Zbulo argëtim për çdo shije, nga filmat më të fundit te serialet dhe përmbajtja on-demand.",
-        f4_h: "HD · Full HD · 4K",
-        f4_p: "Opsione cilësie HD, Full HD dhe 4K aty ku ofrohen, në varësi të kanalit dhe pajisjes tënde.",
-        f5_h: "Lehtë për të Filluar",
-        f5_p: "Kontakto ekipin tonë për udhëzime instalimi dhe ndihmë në zgjedhjen e aplikacionit të duhur.",
-        f6_h: "12 Orë Provë Falas",
-        f6_p: "Testo shërbimin për 12 orë falas përpara se të vendosësh për abonimin vjetor.",
-        sp_kicker: "PËRJETO ÇDO MOMENT",
-        sp_h2: "Për dashurinë e lojës.",
-        sp_p: "Transmetime futbolli dhe sporti nga garat më të mëdha në botë. Disponueshmëria varet nga kanali dhe ndeshja.",
-        l1_s: "Netët evropiane",
-        l2_s: "Futbolli anglez",
-        l3_s: "Futbolli spanjoll",
-        l4_s: "Futbolli gjerman",
-        l5_s: "Futbolli italian",
-        l6_s: "Futbolli francez",
-        l7_h: "EUROPA & CONFERENCE",
-        l7_s: "Garat evropiane",
-        l8_h: "SPORT BOTËROR",
-        l8_s: "Më shumë sporte në botë",
-        split_kicker: "NJË PËRVOJË SHIKIMI PREMIUM",
-        split_h2: "Ndeshje të mëdha. Histori të bukura. <span class=\"gold\">Në një vend.</span>",
-        split_p: "Ndërto përvojën tënde të shikimit rreth asaj që pëlqen: kanale ndërkombëtare, sport, filma dhe seriale.",
-        chk1: "Përzgjedhje me 20,000+ kanale",
-        chk2: "Opsione HD, Full HD dhe 4K",
-        chk3: "Kategori ndërkombëtare argëtimi",
-        chk4: "12 orë provë para abonimit",
-        chk5: "Mbështetje për rinovim",
-        split_btn: "Na pyet në Telegram →",
-        dev_kicker: "SHIKO SI TË DUASH",
-        dev_h2: "E krijuar për ekranet e tua.",
-        dev_p: "Na pyet për konfigurimin në pajisjen tënde dhe aplikacionin e përshtatshëm.",
-        dev3: "PAJISJE APPLE",
-        pr_kicker: "OFERTA E VITIT TË RI",
-        pr_h2: "Argëtim premium. Çmim special.",
-        pr_p: "Fillo me 12 orë provë falas, pastaj zgjidh abonimin vjetor.",
-        pr_tag: "OFERTA SPECIALE E KËTIJ MUAJI",
-        pr_old: "€40 çmimi standard",
-        pr_price: "€25<small> / VIT</small>",
-        pr_sub: "12 muaj · një abonim vjetor",
-        pl1: "20,000+ kanale",
-        pl2: "Opsione HD / Full HD / 4K",
-        pl3: "Sport, filma & seriale",
-        pl4: "12 orë provë falas",
-        pl5: "Kanale nga e gjithë bota",
-        pl6: "Mbështetje për rinovim",
-        pr_btn: "Përfito ofertën €25 →",
-        pr_foot: "Mënyrat e pagesës: kriptovaluta dhe transfertë bankare përmes Wise.<br>Na kontakto në Telegram për provën falas, instalimin dhe udhëzimet e pagesës.",
-        faq_kicker: "MIRË TA DISH",
-        faq_h2: "Pyetjet më të shpeshta.",
-        q1: "Sa kushton abonimi?",
-        a1: "Çmimi aktual promocional është €25 për 12 muaj. Çmimi standard është €40. Na kontakto në Telegram për të konfirmuar ofertën para pagesës.",
-        q2: "A mund ta testoj shërbimin më parë?",
-        a2: "Po. Ofrojmë 12 orë provë falas. Na shkruaj në Telegram për të marrë aksesin e provës.",
-        q3: "Çfarë cilësie figure ofrohet?",
-        a3: "Përzgjedhja përfshin kanale HD, Full HD dhe 4K. Cilësia reale varet nga kanali, pajisja dhe shpejtësia e internetit.",
-        q4: "Cilat mënyra pagese pranohen?",
-        a4: "Pranojmë kriptovaluta dhe transfertë bankare përmes Wise. Na kontakto për udhëzimet aktuale të pagesës.",
-        q5: "A mund ta rinovoj abonimin?",
-        a5: "Po. Ofrojmë mbështetje për rinovim. Na kontakto para se të skadojë abonimi yt.",
-        q6: "Si mund të filloj?",
-        a6: "Na dërgo një mesazh në Telegram. Ne të japim provën 12-orëshe dhe të udhëzojmë hap pas hapi për konfigurimin.",
-        cta_kicker: "ARGËTIMI YT FILLON KËTU",
-        cta_h2: "Gati t'i bashkohesh <span class=\"gold\">EAGLES IPTV?</span>",
-        cta_p: "Shkruaji ekipit tonë për të kërkuar provën 12-orëshe falas.",
-        cta_btn: "Na kontakto në Telegram →",
-        copy_left: "© 2026 EAGLES IPTV. Të gjitha të drejtat e rezervuara.",
-        copy_right: "Argëtim premium mbarëbotëror.",
-        tg_float: "TELEGRAM →"
-      },
-      tr: {
-        title: "EAGLES IPTV | Dünya Çapında Premium Eğlence",
-        topbar: "✦ YENİ YIL ÖZEL <span>•</span> SINIRLI SÜRELİ ABONELİK TEKLİFİ <span>•</span> 2027",
-        brand_sub: "PREMİUM EĞLENCE",
-        nav_exp: "Deneyim",
-        nav_sports: "Spor",
-        nav_devices: "Cihazlar",
-        nav_pricing: "Fiyatlar",
-        nav_faq: "SSS",
-        nav_cta: "İletişim →",
-        hero_eyebrow: "EĞLENCENİN YENİ SEVİYESİ",
-        hero_h1: "SENİN DÜNYAN.<br><span class=\"gold\">SENİN EKRANIN.</span><br>SENİN EAGLES'IN.",
-        hero_p: "Dünyanın dört bir yanından eğlenceyi keşfedin. HD, Full HD ve 4K kalite seçenekleriyle canlı TV, büyük spor etkinlikleri, filmler ve dizilerin tadını çıkarın.",
-        hero_btn1: "Teklifi incele <span>→</span>",
-        hero_btn2: "12 saat ücretsiz deneme",
-        hero_note: "<b>20.000+ kanal</b> · Dünya çapında içerik · 12 aylık abonelik",
-        trust1: "Dünya çapında kanal",
-        trust2: "Ultra HD seçeneği",
-        trust3: "Ücretsiz deneme",
-        trust4: "Aylık abonelik",
-        exp_kicker: "TEK ADRES. SINIRSIZ SEÇENEK.",
-        exp_h2: "Sınır tanımayan eğlence.",
-        exp_p: "Canlı televizyondan spora, filmlerden dizilere kadar geniş uluslararası içeriği tek bir yerde keşfedin.",
-        f1_h: "Dünya Çapında Canlı TV",
-        f1_p: "Geniş dil ve kategori yelpazesiyle dünyanın dört bir yanından ülke ve bölge kanallarını keşfedin.",
-        f2_h: "Canlı Spor",
-        f2_p: "Büyük futbol liglerini ve dünyanın her yerinden çeşitli spor karşılaşmalarını takip edin.",
-        f3_h: "Film & Dizi",
-        f3_p: "Filmlerden dizilere ve isteğe bağlı içeriklere kadar her ruh haline uygun eğlenceyi keşfedin.",
-        f4_h: "HD · Full HD · 4K",
-        f4_p: "Kanala ve cihazınıza bağlı olarak uygun yayınlarda HD, Full HD ve 4K görüntü kalitesi seçenekleri.",
-        f5_h: "Kolay Kurulum",
-        f5_p: "Kurulum rehberliği ve uyumlu uygulama seçimi için ekibimizle iletişime geçin.",
-        f6_h: "12 Saat Ücretsiz Deneme",
-        f6_p: "Abonelik satın almadan önce hizmeti 12 saat boyunca ücretsiz olarak deneyin.",
-        sp_kicker: "HER ANI HİSSET",
-        sp_h2: "Futbol tutkusu için.",
-        sp_p: "Dünyanın önde gelen liglerinden futbol ve spor yayınları. Yayın durumu kanala ve etkinliğe göre değişebilir.",
-        l1_s: "Avrupa geceleri",
-        l2_s: "İngiltere futbolu",
-        l3_s: "İspanya futbolu",
-        l4_s: "Almanya futbolu",
-        l5_s: "İtalya futbolu",
-        l6_s: "Fransa futbolu",
-        l7_h: "AVRUPA & KONFERANS",
-        l7_s: "Avrupa kupaları",
-        l8_h: "KÜRESEL SPORLAR",
-        l8_s: "Dünyadan daha fazla spor",
-        split_kicker: "PREMİUM İZLEME DENEYİMİ",
-        split_h2: "Büyük maçlar. Harika hikayeler. <span class=\"gold\">Tek yerde.</span>",
-        split_p: "İzleme deneyiminizi sevdiğiniz içeriklerle şekillendirin: uluslararası kanallar, spor, filmler ve diziler.",
-        chk1: "20.000+ kanal seçkisi",
-        chk2: "HD, Full HD ve 4K seçenekleri",
-        chk3: "Uluslararası eğlence kategorileri",
-        chk4: "Abonelik öncesi 12 saat deneme",
-        chk5: "Yenileme desteği mevcut",
-        split_btn: "Telegram'dan sorun →",
-        dev_kicker: "İSTEDİĞİN GİBİ İZLE",
-        dev_h2: "Tüm ekranların için.",
-        dev_p: "Cihaz kurulumu ve uyumlu oynatıcı uygulamaları hakkında bize danışın.",
-        dev3: "APPLE CİHAZLARI",
-        pr_kicker: "YENİ YIL TEKLİFİ",
-        pr_h2: "Premium eğlence. Özel fiyat.",
-        pr_p: "12 saatlik ücretsiz denemeyle başlayın, ardından yıllık aboneliği seçin.",
-        pr_tag: "BU AYIN ÖZEL TEKLİFİ",
-        pr_old: "€40 standart fiyat",
-        pr_price: "€25<small> / YIL</small>",
-        pr_sub: "12 ay · tek yıllık abonelik",
-        pl1: "20.000+ kanal",
-        pl2: "HD / Full HD / 4K kalitesi",
-        pl3: "Spor, film & dizi",
-        pl4: "12 saat ücretsiz deneme",
-        pl5: "Dünya çapında kanallar",
-        pl6: "Yenileme desteği",
-        pr_btn: "€25 teklifini al →",
-        pr_foot: "Ödeme seçenekleri: kripto para ve Wise ile banka havalesi.<br>Deneme erişimi, kurulum ve ödeme talimatları için Telegram'dan ulaşın.",
-        faq_kicker: "BİLMENİZ GEREKENLER",
-        faq_h2: "Sıkça sorulan sorular.",
-        q1: "Abonelik ücreti ne kadar?",
-        a1: "Güncel kampanya fiyatı 12 ay için €25'tir. Standart fiyat €40'tır. Ödeme öncesi güncel teklifi teyit etmek için Telegram'dan yazın.",
-        q2: "Hizmeti önce test edebilir miyim?",
-        a2: "Evet. 12 saatlik ücretsiz deneme mevcuttur. Deneme erişimi istemek için Telegram'dan bizimle iletişime geçin.",
-        q3: "Hangi görüntü kalitesi sunuluyor?",
-        a3: "Kanal listesinde HD, Full HD ve 4K seçenekleri bulunur. Gerçek kalite yayına, cihazınıza ve internet bağlantınıza bağlıdır.",
-        q4: "Hangi ödeme yöntemleri kabul ediliyor?",
-        a4: "Kripto para ve Wise üzerinden banka havalesi kabul ediyoruz. Güncel ödeme bilgileri için bize ulaşın.",
-        q5: "Aboneliğimi yenileyebilir miyim?",
-        a5: "Evet. Yenileme desteğimiz mevcuttur. Aboneliğiniz bitmeden önce yardım için bizimle iletişime geçin.",
-        q6: "Nasıl başlayabilirim?",
-        a6: "Telegram'dan bize mesaj atın. 12 saatlik denemeyi sağlayıp uyumlu cihaz kurulumunda size rehberlik edelim.",
-        cta_kicker: "EĞLENCEN BURADA BAŞLIYOR",
-        cta_h2: "<span class=\"gold\">EAGLES IPTV</span>'ye katılmaya hazır mısın?",
-        cta_p: "12 saatlik ücretsiz denemenizi istemek için ekibimize mesaj atın.",
-        cta_btn: "Telegram'dan iletişime geç →",
-        copy_left: "© 2026 EAGLES IPTV. Tüm hakları saklıdır.",
-        copy_right: "Dünya çapında premium eğlence.",
-        tg_float: "TELEGRAM →"
-      },
-      de: {
-        title: "EAGLES IPTV | Premium-Unterhaltung weltweit",
-        topbar: "✦ NEUJAHRS-SPECIAL <span>•</span> ZEITLICH BEGRENZTES ABO-ANGEBOT <span>•</span> 2027",
-        brand_sub: "PREMIUM-UNTERHALTUNG",
-        nav_exp: "Erlebnis",
-        nav_sports: "Sport",
-        nav_devices: "Geräte",
-        nav_pricing: "Preise",
-        nav_faq: "FAQ",
-        nav_cta: "Kontakt →",
-        hero_eyebrow: "DIE NÄCHSTE STUFE DER UNTERHALTUNG",
-        hero_h1: "DEINE WELT.<br><span class=\"gold\">DEIN BILDSCHIRM.</span><br>DEIN EAGLES.",
-        hero_p: "Entdecke Unterhaltung aus der ganzen Welt. Genieße Live-TV, große Sportevents, Filme und Serien — in HD, Full HD und 4K.",
-        hero_btn1: "Angebot entdecken <span>→</span>",
-        hero_btn2: "12 Stunden gratis testen",
-        hero_note: "<b>20.000+ Sender</b> · Weltweite Auswahl · 12-Monats-Abo",
-        trust1: "Sender weltweit",
-        trust2: "Ultra-HD-Optionen",
-        trust3: "Gratis testen",
-        trust4: "Monate Laufzeit",
-        exp_kicker: "EIN ZIEL. ENDLOSE AUSWAHL.",
-        exp_h2: "Unterhaltung ohne Grenzen.",
-        exp_p: "Von Live-TV über Sport bis hin zu Filmen und Serien — entdecke eine große internationale Auswahl an einem Ort.",
-        f1_h: "Weltweites Live-TV",
-        f1_p: "Entdecke Sender aus Ländern und Regionen weltweit mit einer großen Auswahl an Sprachen und Kategorien.",
-        f2_h: "Live-Sport",
-        f2_p: "Verfolge die größten Fußballwettbewerbe und zahlreiche Sportevents aus aller Welt.",
-        f3_h: "Filme & Serien",
-        f3_p: "Entdecke Unterhaltung für jede Stimmung — von Filmen über Serien bis hin zu On-Demand-Inhalten.",
-        f4_h: "HD · Full HD · 4K",
-        f4_p: "Bildqualitätsoptionen in HD, Full HD und 4K, sofern verfügbar — abhängig von Sender und Gerät.",
-        f5_h: "Einfacher Start",
-        f5_p: "Kontaktiere unser Team für Einrichtungs-Hilfe und die passende Player-App.",
-        f6_h: "12-Stunden-Gratis-Test",
-        f6_p: "Teste den Service 12 Stunden lang kostenlos, bevor du dich für ein Abo entscheidest.",
-        sp_kicker: "SPÜRE JEDEN MOMENT",
-        sp_h2: "Aus Liebe zum Spiel.",
-        sp_p: "Fußball- und Sportübertragungen der führenden Wettbewerbe weltweit. Verfügbarkeit je nach Sender und Event.",
-        l1_s: "Europäische Nächte",
-        l2_s: "Englischer Fußball",
-        l3_s: "Spanischer Fußball",
-        l4_s: "Deutscher Fußball",
-        l5_s: "Italienischer Fußball",
-        l6_s: "Französischer Fußball",
-        l7_h: "EUROPA & CONFERENCE",
-        l7_s: "Europäische Wettbewerbe",
-        l8_h: "GLOBALER SPORT",
-        l8_s: "Mehr Sport weltweit",
-        split_kicker: "EIN PREMIUM-TV-ERLEBNIS",
-        split_h2: "Große Spiele. Starke Stories. <span class=\"gold\">Ein Ort.</span>",
-        split_p: "Gestalte dein Fernseherlebnis nach deinen Wünschen: internationale Sender, Sport, Filme und Serien.",
-        chk1: "Auswahl von 20.000+ Sendern",
-        chk2: "HD-, Full-HD- und 4K-Optionen",
-        chk3: "Internationale Kategorien",
-        chk4: "12 Stunden Test vor dem Abo",
-        chk5: "Verlängerungs-Support verfügbar",
-        split_btn: "Frag uns auf Telegram →",
-        dev_kicker: "SCHAU AUF DEINE ART",
-        dev_h2: "Gemacht für deine Bildschirme.",
-        dev_p: "Frag uns nach der Einrichtung für dein Gerät und kompatible Player-Apps.",
-        dev3: "APPLE-GERÄTE",
-        pr_kicker: "DAS NEUJAHRSANGEBOT",
-        pr_h2: "Premium-Unterhaltung. Sonderpreis.",
-        pr_p: "Starte mit einem kostenlosen 12-Stunden-Test und wähle dann das Jahresabo.",
-        pr_tag: "SONDERANGEBOT DIESES MONATS",
-        pr_old: "€40 regulärer Preis",
-        pr_price: "€25<small> / JAHR</small>",
-        pr_sub: "12 Monate · ein Jahresabonnement",
-        pl1: "20.000+ Sender",
-        pl2: "HD / Full HD / 4K Optionen",
-        pl3: "Sport, Filme & Serien",
-        pl4: "12 Stunden gratis testen",
-        pl5: "Weltweite Senderauswahl",
-        pl6: "Verlängerungs-Support",
-        pr_btn: "€25-Angebot sichern →",
-        pr_foot: "Zahlungsarten: Kryptowährung und Banküberweisung über Wise.<br>Kontaktiere uns auf Telegram für Testzugang, Einrichtung und Zahlungsdetails.",
-        faq_kicker: "WISSENSWERTES",
-        faq_h2: "Häufig gestellte Fragen.",
-        q1: "Wie viel kostet das Abonnement?",
-        a1: "Der aktuelle Aktionspreis beträgt €25 für 12 Monate. Der reguläre Preis ist €40. Kontaktiere uns auf Telegram, um das Angebot vor der Zahlung zu bestätigen.",
-        q2: "Kann ich den Service zuerst testen?",
-        a2: "Ja. Ein kostenloser 12-Stunden-Test ist verfügbar. Schreib uns auf Telegram, um den Testzugang anzufordern.",
-        q3: "Welche Bildqualität ist verfügbar?",
-        a3: "Die Auswahl umfasst HD-, Full-HD- und 4K-Optionen. Die tatsächliche Qualität hängt vom Stream, Gerät und Internet ab.",
-        q4: "Welche Zahlungsmethoden werden akzeptiert?",
-        a4: "Wir akzeptieren Kryptowährung und Banküberweisung über Wise. Kontaktiere uns für aktuelle Zahlungsinformationen.",
-        q5: "Kann ich mein Abo verlängern?",
-        a5: "Ja. Verlängerungs-Support ist verfügbar. Melde dich einfach vor Ablauf deines Abos bei uns.",
-        q6: "Wie fange ich an?",
-        a6: "Schreib uns auf Telegram. Wir senden dir den 12-Stunden-Test und helfen dir bei der Einrichtung.",
-        cta_kicker: "DEINE UNTERHALTUNG STARTET HIER",
-        cta_h2: "Bereit für <span class=\"gold\">EAGLES IPTV?</span>",
-        cta_p: "Schreib unserem Team für deinen kostenlosen 12-Stunden-Test.",
-        cta_btn: "Auf Telegram kontaktieren →",
-        copy_left: "© 2026 EAGLES IPTV. Alle Rechte vorbehalten.",
-        copy_right: "Premium-Unterhaltung weltweit.",
-        tg_float: "TELEGRAM →"
-      },
-      fr: {
-        title: "EAGLES IPTV | Divertissement Premium Mondial",
-        topbar: "✦ OFFRE SPÉCIALE NOUVEL AN <span>•</span> ABONNEMENT À DURÉE LIMITÉE <span>•</span> 2027",
-        brand_sub: "DIVERTISSEMENT PREMIUM",
-        nav_exp: "Expérience",
-        nav_sports: "Sports",
-        nav_devices: "Appareils",
-        nav_pricing: "Tarifs",
-        nav_faq: "FAQ",
-        nav_cta: "Contact →",
-        hero_eyebrow: "LE NIVEAU SUPÉRIEUR DU DIVERTISSEMENT",
-        hero_h1: "VOTRE MONDE.<br><span class=\"gold\">VOTRE ÉCRAN.</span><br>VOTRE EAGLES.",
-        hero_p: "Découvrez le divertissement du monde entier. Profitez de la TV en direct, des grands événements sportifs, films et séries — en HD, Full HD et 4K.",
-        hero_btn1: "Voir l'offre <span>→</span>",
-        hero_btn2: "Essai gratuit 12h",
-        hero_note: "<b>20 000+ chaînes</b> · Sélection mondiale · Abonnement 12 mois",
-        trust1: "Chaînes mondiales",
-        trust2: "Options Ultra HD",
-        trust3: "Essai gratuit",
-        trust4: "Mois d'abonnement",
-        exp_kicker: "UNE DESTINATION. DES CHOIX INFINIS.",
-        exp_h2: "Le divertissement sans frontières.",
-        exp_p: "De la télévision en direct aux sports, films et séries, profitez d'une vaste sélection internationale au même endroit.",
-        f1_h: "TV en Direct Mondiale",
-        f1_p: "Explorez les chaînes de pays et régions du monde entier, avec un large choix de langues et de catégories.",
-        f2_h: "Sports en Direct",
-        f2_p: "Suivez les plus grandes compétitions de football et de nombreux événements sportifs mondiaux.",
-        f3_h: "Films & Séries",
-        f3_p: "Découvrez des programmes pour toutes vos envies : films, séries et contenus à la demande.",
-        f4_h: "HD · Full HD · 4K",
-        f4_p: "Options de qualité HD, Full HD et 4K selon disponibilité, chaîne et appareil.",
-        f5_h: "Installation Facile",
-        f5_p: "Contactez notre équipe pour un accompagnement complet et le choix de l'application compatible.",
-        f6_h: "Essai Gratuit de 12 Heures",
-        f6_p: "Testez le service pendant 12 heures gratuitement avant de choisir votre abonnement.",
-        sp_kicker: "VIVEZ CHAQUE INSTANT",
-        sp_h2: "Pour l'amour du jeu.",
-        sp_p: "Couverture football et sports des plus grandes compétitions mondiales. Disponibilité variable selon les chaînes.",
-        l1_s: "Soirées européennes",
-        l2_s: "Football anglais",
-        l3_s: "Football espagnol",
-        l4_s: "Football allemand",
-        l5_s: "Football italien",
-        l6_s: "Football français",
-        l7_h: "EUROPA & CONFÉRENCE",
-        l7_s: "Compétitions européennes",
-        l8_h: "SPORTS MONDIAUX",
-        l8_s: "Plus de sports dans le monde",
-        split_kicker: "UNE EXPÉRIENCE PREMIUM",
-        split_h2: "Grands matchs. Grandes histoires. <span class=\"gold\">Un seul lieu.</span>",
-        split_p: "Composez votre divertissement autour de ce que vous aimez : chaînes internationales, sports, films et séries.",
-        chk1: "Sélection de 20 000+ chaînes",
-        chk2: "Options HD, Full HD et 4K",
-        chk3: "Catégories internationales",
-        chk4: "Essai de 12h avant abonnement",
-        chk5: "Support de renouvellement inclus",
-        split_btn: "Demander sur Telegram →",
-        dev_kicker: "REGARDEZ À VOTRE FAÇON",
-        dev_h2: "Conçu pour tous vos écrans.",
-        dev_p: "Demandez-nous la configuration adaptée à votre appareil et à votre lecteur compatible.",
-        dev3: "APPAREILS APPLE",
-        pr_kicker: "L'OFFRE DU NOUVEL AN",
-        pr_h2: "Divertissement premium. Prix spécial.",
-        pr_p: "Commencez par un essai gratuit de 12 heures, puis choisissez l'abonnement annuel.",
-        pr_tag: "OFFRE SPÉCIALE DU MOIS",
-        pr_old: "40 € tarif standard",
-        pr_price: "€25<small> / AN</small>",
-        pr_sub: "12 mois · un abonnement annuel",
-        pl1: "20 000+ chaînes",
-        pl2: "Options HD / Full HD / 4K",
-        pl3: "Sports, films & séries",
-        pl4: "Essai gratuit 12 heures",
-        pl5: "Chaînes du monde entier",
-        pl6: "Support renouvellement",
-        pr_btn: "Profiter de l'offre à 25 € →",
-        pr_foot: "Paiements : cryptomonnaie et virement bancaire via Wise.<br>Contactez-nous sur Telegram pour l'essai, l'installation et le paiement.",
-        faq_kicker: "À SAVOIR",
-        faq_h2: "Questions fréquentes.",
-        q1: "Combien coûte l'abonnement ?",
-        a1: "Le tarif promotionnel actuel est de 25 € pour 12 mois (tarif standard : 40 €). Contactez-nous sur Telegram pour confirmer l'offre avant paiement.",
-        q2: "Puis-je tester le service avant ?",
-        a2: "Oui. Un essai gratuit de 12 heures est disponible. Contactez-nous sur Telegram pour le recevoir.",
-        q3: "Quelle qualité d'image est proposée ?",
-        a3: "Nos chaînes incluent des options HD, Full HD et 4K. La qualité dépend du flux, de votre appareil et de votre connexion.",
-        q4: "Quels moyens de paiement sont acceptés ?",
-        a4: "Nous acceptons les cryptomonnaies et le virement bancaire via Wise. Contactez-nous pour les instructions.",
-        q5: "Puis-je renouveler mon abonnement ?",
-        a5: "Oui. Le support de renouvellement est disponible. Contactez-nous avant l'expiration de votre abonnement.",
-        q6: "Comment démarrer ?",
-        a6: "Envoyez-nous un message sur Telegram. Nous vous fournirons l'essai de 12h et vous guiderons pour l'installation.",
-        cta_kicker: "VOTRE DIVERTISSEMENT COMMENCE ICI",
-        cta_h2: "Prêt à rejoindre <span class=\"gold\">EAGLES IPTV ?</span>",
-        cta_p: "Écrivez à notre équipe pour demander votre essai gratuit de 12 heures.",
-        cta_btn: "Nous contacter sur Telegram →",
-        copy_left: "© 2026 EAGLES IPTV. Tous droits réservés.",
-        copy_right: "Divertissement premium mondial.",
-        tg_float: "TELEGRAM →"
-      },
-      it: {
-        title: "EAGLES IPTV | Intrattenimento Premium Mondiale",
-        topbar: "✦ SPECIALE ANNO NUOVO <span>•</span> OFFERTA ABBONAMENTO LIMITATA <span>•</span> 2027",
-        brand_sub: "INTRATTENIMENTO PREMIUM",
-        nav_exp: "Esperienza",
-        nav_sports: "Sport",
-        nav_devices: "Dispositivi",
-        nav_pricing: "Prezzi",
-        nav_faq: "FAQ",
-        nav_cta: "Contatti →",
-        hero_eyebrow: "IL NUOVO LIVELLO DI INTRATTENIMENTO",
-        hero_h1: "IL TUO MONDO.<br><span class=\"gold\">IL TUO SCHERMO.</span><br>IL TUO EAGLES.",
-        hero_p: "Scopri l'intrattenimento da tutto il mondo. Goditi TV in diretta, grandi eventi sportivi, film e serie — in qualità HD, Full HD e 4K.",
-        hero_btn1: "Scopri l'offerta <span>→</span>",
-        hero_btn2: "Prova gratuita 12 ore",
-        hero_note: "<b>20.000+ canali</b> · Selezione mondiale · Abbonamento 12 mesi",
-        trust1: "Canali nel mondo",
-        trust2: "Opzioni Ultra HD",
-        trust3: "Prova gratuita",
-        trust4: "Mesi di abbonamento",
-        exp_kicker: "UN'UNICA DESTINAZIONE. SCELTE INFINITE.",
-        exp_h2: "Intrattenimento senza confini.",
-        exp_p: "Dalla TV in diretta allo sport, film e serie: scopri un'ampia selezione internazionale in un unico posto.",
-        f1_h: "TV in Diretta Mondiale",
-        f1_p: "Esplora canali da paesi e regioni di tutto il mondo, con un'ampia gamma di lingue e categorie.",
-        f2_h: "Sport dal Vivo",
-        f2_p: "Segui i principali campionati di calcio e numerosi eventi sportivi da tutto il globo.",
-        f3_h: "Film & Serie TV",
-        f3_p: "Trova contenuti per ogni momento, dai film alle serie fino alla selezione on-demand.",
-        f4_h: "HD · Full HD · 4K",
-        f4_p: "Opzioni di qualità HD, Full HD e 4K ove disponibili, in base al canale e al dispositivo.",
-        f5_h: "Facile da Iniziare",
-        f5_p: "Contatta il nostro team per supporto alla configurazione e scelta dell'app compatibile.",
-        f6_h: "Prova Gratuita 12 Ore",
-        f6_p: "Prova il servizio gratuitamente per 12 ore prima di decidere se acquistare l'abbonamento.",
-        sp_kicker: "VIVI OGNI MOMENTO",
-        sp_h2: "Per l'amore del gioco.",
-        sp_p: "Copertura di calcio e sport dalle migliori competizioni mondiali. La disponibilità varia per canale ed evento.",
-        l1_s: "Notti europee",
-        l2_s: "Calcio inglese",
-        l3_s: "Calcio spagnolo",
-        l4_s: "Calcio tedesco",
-        l5_s: "Calcio italiano",
-        l6_s: "Calcio francese",
-        l7_h: "EUROPA & CONFERENCE",
-        l7_s: "Competizioni europee",
-        l8_h: "SPORT MONDIALI",
-        l8_s: "Altri sport dal mondo",
-        split_kicker: "UN'ESPERIENZA DI VISIONE PREMIUM",
-        split_h2: "Grandi match. Grandi storie. <span class=\"gold\">Un solo posto.</span>",
-        split_p: "Costruisci la tua esperienza attorno a ciò che ami: canali internazionali, sport, film e serie TV.",
-        chk1: "Selezione di 20.000+ canali",
-        chk2: "Opzioni HD, Full HD e 4K",
-        chk3: "Categorie internazionali",
-        chk4: "Prova di 12 ore prima dell'abbonamento",
-        chk5: "Supporto per il rinnovo disponibile",
-        split_btn: "Chiedi su Telegram →",
-        dev_kicker: "GUARDA COME VUOI",
-        dev_h2: "Creato per i tuoi schermi.",
-        dev_p: "Chiedici informazioni sulla configurazione del tuo dispositivo e sulle app compatibili.",
-        dev3: "DISPOSITIVI APPLE",
-        pr_kicker: "OFFERTA DI ANNO NUOVO",
-        pr_h2: "Intrattenimento premium. Prezzo speciale.",
-        pr_p: "Inizia con una prova gratuita di 12 ore, poi scegli l'abbonamento annuale.",
-        pr_tag: "OFFERTA SPECIALE DEL MESE",
-        pr_old: "€40 prezzo standard",
-        pr_price: "€25<small> / ANNO</small>",
-        pr_sub: "12 mesi · un abbonamento annuale",
-        pl1: "20.000+ canali",
-        pl2: "Opzioni HD / Full HD / 4K",
-        pl3: "Sport, film & serie",
-        pl4: "Prova gratuita 12 ore",
-        pl5: "Canali da tutto il mondo",
-        pl6: "Supporto rinnovo",
-        pr_btn: "Richiedi l'offerta a €25 →",
-        pr_foot: "Pagamenti: criptovalute e bonifico bancario tramite Wise.<br>Contattaci su Telegram per la prova, la configurazione e il pagamento.",
-        faq_kicker: "DA SAPERE",
-        faq_h2: "Domande frequenti.",
-        q1: "Quanto costa l'abbonamento?",
-        a1: "Il prezzo promozionale attuale è di €25 per 12 mesi (prezzo standard €40). Contattaci su Telegram per confermare l'offerta prima del pagamento.",
-        q2: "Posso testare il servizio prima?",
-        a2: "Sì. È disponibile una prova gratuita di 12 ore. Scrivici su Telegram per richiederla.",
-        q3: "Quale qualità video è disponibile?",
-        a3: "La selezione include opzioni HD, Full HD e 4K. La qualità effettiva dipende dal canale, dal dispositivo e dalla connessione.",
-        q4: "Quali metodi di pagamento accettate?",
-        a4: "Accettiamo criptovalute e bonifico bancario tramite Wise. Contattaci per le istruzioni di pagamento.",
-        q5: "Posso rinnovare l'abbonamento?",
-        a5: "Sì. Offriamo supporto per il rinnovo. Contattaci prima della scadenza del tuo abbonamento.",
-        q6: "Come posso iniziare?",
-        a6: "Scrivici su Telegram. Ti forniremo la prova di 12 ore e ti guideremo nella configurazione.",
-        cta_kicker: "IL TUO INTRATTENIMENTO INIZIA QUI",
-        cta_h2: "Pronto a unirti a <span class=\"gold\">EAGLES IPTV?</span>",
-        cta_p: "Scrivi al nostro team per richiedere la prova gratuita di 12 ore.",
-        cta_btn: "Contattaci su Telegram →",
-        copy_left: "© 2026 EAGLES IPTV. Tutti i diritti riservati.",
-        copy_right: "Intrattenimento premium mondiale.",
-        tg_float: "TELEGRAM →"
-      }
-    };
-
-    function applyLanguage(lang) {
-      const dict = translations[lang] || translations.en;
-      document.documentElement.lang = lang;
-      document.title = dict.title;
-
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[key]) el.textContent = dict[key];
-      });
-
-      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
-        const key = el.getAttribute("data-i18n-html");
-        if (dict[key]) el.innerHTML = dict[key];
-      });
-
-      const switcher = document.getElementById("langSwitcher");
-      if (switcher) switcher.value = lang;
-
-      try {
-        localStorage.setItem("eagles_lang", lang);
-      } catch (e) {}
-    }
-
-    document.getElementById("langSwitcher").addEventListener("change", (e) => {
-      applyLanguage(e.target.value);
-    });
-
-    (function initLanguage() {
-      let saved = "en";
-      try {
-        saved = localStorage.getItem("eagles_lang") || "en";
-      } catch (e) {}
-      if (!translations[saved]) saved = "en";
-      applyLanguage(saved);
-    })();
-
-    function toggleMenu() {
-      document.getElementById("mobileMenu").classList.toggle("open");
-    }
-    function closeMenu() {
-      document.getElementById("mobileMenu").classList.remove("open");
-    }
-  </script>
+<div class="topbar" data-h="topbar">✦ SPECIAL OFFER <span>•</span> 12 MONTHS €25 <span>•</span> 12H FREE TRIAL</div>
+<header id="siteHeader"><div class="wrap nav">
+  <a class="brand" href="#home"><img src="eagles-logo.PNG" width="50" height="50" decoding="async" alt="EAGLES IPTV Logo"><span><strong>EAGLES IPTV</strong><small data-t="brand_sub">PREMIUM ENTERTAINMENT</small></span></a>
+  <nav class="navlinks" id="mobileMenu"><a href="#how" data-t="nav_how" onclick="closeMenu()">How It Works</a><a href="#coverage" data-t="nav_cov" onclick="closeMenu()">Coverage</a><a href="#pricing" data-t="nav_pricing" onclick="closeMenu()">Pricing</a><a href="#reviews" data-t="nav_rev" onclick="closeMenu()">Reviews</a><a href="#support" data-t="nav_sup" onclick="closeMenu()">Support</a><a href="#faq" data-t="nav_faq" onclick="closeMenu()">FAQ</a></nav>
+  <div class="nav-actions">
+    <select id="langSwitcher" class="lang-select" aria-label="Language"><option value="en">EN</option><option value="sq">SQ</option><option value="tr">TR</option><option value="de">DE</option><option value="fr">FR</option><option value="it">IT</option></select>
+    <a class="nav-cta" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener" data-t="nav_cta">Contact →</a>
+    <button class="menu" id="menuBtn" aria-label="Open menu" onclick="toggleMenu()">☰</button>
+  </div>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap"><div class="hero-content">
+  <div class="eyebrow" data-t="hero_eyebrow">THE NEXT LEVEL OF ENTERTAINMENT</div>
+  <h1 data-h="hero_h1">YOUR WORLD.<br><span class="gold">YOUR SCREEN.</span><br>YOUR EAGLES.</h1>
+  <p data-t="hero_p">Discover entertainment from around the world. Enjoy live television, major sporting events, movies and series — with HD, Full HD and 4K quality options.</p>
+  <div class="hero-actions"><a class="btn" href="#pricing" data-h="hero_btn1">View plans <span>→</span></a><a class="btn btn-outline" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener" data-t="hero_btn2">12-hour free trial</a></div>
+  <div class="hero-note" data-h="hero_note"><b>20,000+ channels</b> · Worldwide selection · Annual offer €25</div>
+</div></div>
+<aside class="hero-badge"><img src="eagles-logo.PNG" width="84" height="84" loading="lazy" decoding="async" alt="EAGLES IPTV Crest"><div class="hb-brand">EAGLES IPTV</div><div class="hb-sub" data-t="brand_sub">PREMIUM ENTERTAINMENT</div><div class="hb-line"></div><div class="hb-price">€25</div><div class="hb-meta" data-t="hb_meta">12 MONTHS · ANNUAL OFFER</div></aside>
+</section>
+<div class="trustbar"><div class="wrap trustgrid"><div class="trust"><strong>20K+</strong><span data-t="trust1">Channels worldwide</span></div><div class="trust"><strong>4K</strong><span data-t="trust2">Ultra HD options</span></div><div class="trust"><strong>12H</strong><span data-t="trust3">Free trial</span></div><div class="trust"><strong>€25</strong><span data-t="trust4">Annual offer</span></div></div></div>
+<section id="how"><div class="wrap"><div class="section-head"><div class="kicker" data-t="how_k">SIMPLE SETUP</div><h2 data-t="how_h">How it works.</h2><p data-t="how_p">Get started in three simple steps with direct guidance from our team.</p></div>
+<div class="steps-grid">
+  <div class="step-card"><span class="step-num">01</span><h3 data-t="st1_h">Contact on Telegram</h3><p data-t="st1_p">Send us a quick message on Telegram with the device you plan to watch on.</p></div>
+  <div class="step-card"><span class="step-num">02</span><h3 data-t="st2_h">Get the 12-Hour Trial</h3><p data-t="st2_p">Test the channel list, sports streams, movies and picture quality for 12 hours free.</p></div>
+  <div class="step-card"><span class="step-num">03</span><h3 data-t="st3_h">Set Up &amp; Activate</h3><p data-t="st3_p">Follow our quick setup instructions, choose your plan and activate your subscription.</p></div>
+</div></div></section>
+<section id="experience"><div class="wrap"><div class="section-head"><div class="kicker" data-t="exp_k">ONE DESTINATION. ENDLESS CHOICES.</div><h2 data-t="exp_h">Entertainment without borders.</h2><p data-t="exp_p">From live television to sports, movies and series, explore a broad international selection in one place.</p></div>
+<div class="feature-grid">
+  <article class="feature"><div class="ico">◉</div><h3 data-t="f1_h">Worldwide Live TV</h3><p data-t="f1_p">Channels from countries and regions around the world across news, entertainment and kids categories.</p></article>
+  <article class="feature"><div class="ico">⚽</div><h3 data-t="f2_h">Live Sports</h3><p data-t="f2_p">Follow major European football competitions and international sporting events.</p></article>
+  <article class="feature"><div class="ico">▣</div><h3 data-t="f3_h">Movies &amp; Series</h3><p data-t="f3_p">Large on-demand library featuring movies, series and multi-language options.</p></article>
+  <article class="feature"><div class="ico">✧</div><h3 data-t="f4_h">HD · Full HD · 4K</h3><p data-t="f4_p">Picture quality options up to 4K where available, depending on stream, device and internet.</p></article>
+  <article class="feature"><div class="ico">⌁</div><h3 data-t="f5_h">Multi-Screen Option</h3><p data-t="f5_p">Watch on one screen or choose our 2-screen annual plan for two devices at the same time.</p></article>
+  <article class="feature"><div class="ico">◷</div><h3 data-t="f6_h">12-Hour Free Trial</h3><p data-t="f6_p">Try the service first before choosing the subscription plan that fits you best.</p></article>
+</div></div></section>
+<section class="coverage" id="coverage"><div class="wrap"><div class="section-head"><div class="kicker" data-t="cov_k">GLOBAL REACH</div><h2 data-t="cov_h">Worldwide coverage.</h2><p data-t="cov_p">International channel categories organized by country and region. Ask us on Telegram for specific channel availability.</p></div>
+<div class="map-box" aria-hidden="true"><svg viewBox="0 0 800 320" fill="none" xmlns="http://www.w3.org/2000/svg"><g fill="#1c212b" stroke="rgba(216,182,106,.28)" stroke-width="1"><path d="M85 80 L175 68 L220 98 L205 152 L148 168 L112 146 L78 112 Z"/><path d="M210 175 L258 188 L272 240 L236 285 L212 248 L198 205 Z"/><path d="M352 68 L442 62 L478 96 L460 132 L408 136 L362 122 L346 95 Z"/><path d="M368 145 L452 145 L482 195 L446 268 L398 258 L364 196 Z"/><path d="M482 72 L648 68 L698 118 L660 178 L572 184 L506 154 L478 114 Z"/><path d="M625 215 L704 218 L718 265 L655 276 L618 250 Z"/></g><g fill="#f5dfa1"><circle cx="155" cy="116" r="5"/><circle cx="388" cy="96" r="5"/><circle cx="418" cy="108" r="6"/><circle cx="458" cy="114" r="5"/><circle cx="585" cy="126" r="5"/><circle cx="672" cy="246" r="4"/></g><g stroke="#d8b66a" stroke-opacity=".45" stroke-dasharray="3 4"><path d="M155 116 Q285 65 418 108"/><path d="M418 108 Q505 78 585 126"/><path d="M418 108 Q555 185 672 246"/></g></svg></div>
+<div class="cov-grid">
+  <div class="cov-card"><strong data-t="c1_h">EUROPE &amp; BALKANS</strong><p data-t="c1_p">Albania, Kosovo, Switzerland, Netherlands, Belgium, Scandinavia &amp; regional sports.</p></div>
+  <div class="cov-card"><strong data-t="c2_h">UK &amp; IRELAND</strong><p data-t="c2_p">Live sports, entertainment, documentaries, news and cinema categories.</p></div>
+  <div class="cov-card"><strong data-t="c3_h">GERMANY · AUSTRIA · CH</strong><p data-t="c3_p">German-language live TV, Bundesliga sports coverage, movies and series.</p></div>
+  <div class="cov-card"><strong data-t="c4_h">FRANCE &amp; ITALY</strong><p data-t="c4_p">French and Italian live channels, football leagues and cinema channels.</p></div>
+  <div class="cov-card"><strong data-t="c5_h">TURKEY &amp; INTERNATIONAL</strong><p data-t="c5_p">Turkish national channels, drama series, sports and international feeds.</p></div>
+  <div class="cov-card"><strong data-t="c6_h">USA · CANADA · GLOBAL</strong><p data-t="c6_p">North American entertainment, major leagues, news and worldwide channels.</p></div>
+</div></div></section>
+<section class="sports" id="sports"><div class="wrap"><div class="section-head"><div class="kicker" data-t="sp_k">FEEL EVERY MOMENT</div><h2 data-t="sp_h">For the love of the game.</h2><p data-t="sp_p">Football and sports coverage from leading competitions around the world. Availability can vary by channel and event.</p></div>
+<div class="league-grid">
+  <div class="league"><i>✦</i><div><strong>UEFA CHAMPIONS LEAGUE</strong><small data-t="l1_s">European nights</small></div></div>
+  <div class="league"><i>⚽</i><div><strong>PREMIER LEAGUE</strong><small data-t="l2_s">English football</small></div></div>
+  <div class="league"><i>✦</i><div><strong>LA LIGA</strong><small data-t="l3_s">Spanish football</small></div></div>
+  <div class="league"><i>⚽</i><div><strong>BUNDESLIGA</strong><small data-t="l4_s">German football</small></div></div>
+  <div class="league"><i>✦</i><div><strong>SERIE A</strong><small data-t="l5_s">Italian football</small></div></div>
+  <div class="league"><i>⚽</i><div><strong>LIGUE 1</strong><small data-t="l6_s">French football</small></div></div>
+  <div class="league"><i>✦</i><div><strong data-t="l7_h">EUROPA &amp; CONFERENCE</strong><small data-t="l7_s">European competitions</small></div></div>
+  <div class="league"><i>◎</i><div><strong data-t="l8_h">GLOBAL SPORTS</strong><small data-t="l8_s">More sports worldwide</small></div></div>
+</div></div></section>
+<section id="devices"><div class="wrap"><div class="section-head"><div class="kicker" data-t="dev_k">WATCH YOUR WAY</div><h2 data-t="dev_h">Made for your screens.</h2><p data-t="dev_p">Compatible with leading player apps across TVs, phones and streaming boxes.</p></div><div class="devices"><div class="device"><span>▣</span><b>SMART TV</b></div><div class="device"><span>▤</span><b>ANDROID TV</b></div><div class="device"><span>◉</span><b data-t="dev3">APPLE DEVICES</b></div><div class="device"><span>▱</span><b>FIRE TV</b></div><div class="device"><span>▣</span><b>TV BOX</b></div></div></div></section>
+<section class="pricing" id="pricing"><div class="wrap"><div class="section-head"><div class="kicker" data-t="pr_k">SUBSCRIPTION PLANS</div><h2 data-t="pr_h">Choose your plan.</h2><p data-t="pr_p">Start with a 12-hour free trial, then select the package that fits your needs.</p></div>
+<div class="price-grid">
+  <div class="p-card"><span class="p-tag" data-t="p1_tag">STARTER</span><h3 class="p-name" data-t="p1_name">3 Months</h3><div class="p-old"></div><div class="p-val">€15<small data-t="p1_per"> / 3 MO</small></div><div class="p-sub" data-t="p1_sub">1 screen · flexible access</div><div class="p-div"></div><ul class="p-list"><li data-t="p1_b1">20,000+ live channels</li><li data-t="p1_b2">HD / Full HD / 4K options</li><li data-t="p1_b3">Movies, series &amp; sports</li></ul><a class="btn btn-outline" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener" data-t="p1_btn">Order €15 Plan →</a></div>
+  <div class="p-card featured"><span class="p-tag" data-t="p2_tag">BEST OFFER</span><h3 class="p-name" data-t="p2_name">12 Months</h3><div class="p-old" data-t="p2_old">€40 standard price</div><div class="p-val">€25<small data-t="p2_per"> / YEAR</small></div><div class="p-sub" data-t="p2_sub">1 screen · annual offer</div><div class="p-div"></div><ul class="p-list"><li data-t="p2_b1">20,000+ worldwide channels</li><li data-t="p2_b2">HD / Full HD / 4K quality</li><li data-t="p2_b3">12-hour free trial included</li><li data-t="p2_b4">Setup &amp; renewal support</li></ul><a class="btn" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener" data-t="p2_btn">Claim €25 Offer →</a></div>
+  <div class="p-card"><span class="p-tag" data-t="p3_tag">MULTI-SCREEN</span><h3 class="p-name" data-t="p3_name">12 Months · 2 Screens</h3><div class="p-old"></div><div class="p-val">€45<small data-t="p3_per"> / YEAR</small></div><div class="p-sub" data-t="p3_sub">2 screens at the same time</div><div class="p-div"></div><ul class="p-list"><li data-t="p3_b1">Watch on 2 devices simultaneously</li><li data-t="p3_b2">20,000+ channels &amp; VOD</li><li data-t="p3_b3">HD / Full HD / 4K support</li></ul><a class="btn btn-outline" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener" data-t="p3_btn">Order 2 Screens →</a></div>
+  <div class="p-card"><span class="p-tag" data-t="p4_tag">LONG-TERM</span><h3 class="p-name" data-t="p4_name">2 Years (24 Months)</h3><div class="p-old"></div><div class="p-val">€50<small data-t="p4_per"> / 2 YRS</small></div><div class="p-sub" data-t="p4_sub">1 screen · 24 full months</div><div class="p-div"></div><ul class="p-list"><li data-t="p4_b1">24 months uninterrupted access</li><li data-t="p4_b2">Full channel &amp; VOD catalog</li><li data-t="p4_b3">Priority Telegram support</li></ul><a class="btn btn-outline" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener" data-t="p4_btn">Order €50 Plan →</a></div>
+</div>
+<div class="price-foot" data-h="pr_foot">Payment options: cryptocurrency and bank transfer via Wise.<br>Contact us on Telegram for trial access, setup guidance and payment instructions.</div>
+</div></section>
+<section id="reviews"><div class="wrap"><div class="section-head"><div class="kicker" data-t="rev_k">CUSTOMER FEEDBACK</div><h2 data-t="rev_h">Trusted by viewers worldwide.</h2><p data-t="rev_p">Verified client impressions across Europe and beyond.</p></div>
+<div class="rev-grid">
+  <article class="rev"><div><div class="stars">★★★★★</div><p data-t="r1_t">"Fast reply on Telegram and clear setup instructions for my Smart TV. Tested the 12-hour trial first and switched to the annual plan."</p></div><div class="author"><b>A. K.</b><span>Germany</span></div></article>
+  <article class="rev"><div><div class="stars">★★★★★</div><p data-t="r2_t">"Great selection of European football and international channels. Renewal was simple and took just a few minutes."</p></div><div class="author"><b>M. R.</b><span>United Kingdom</span></div></article>
+  <article class="rev"><div><div class="stars">★★★★★</div><p data-t="r3_t">"We use the 2-screen annual package at home on Fire TV and Apple TV. Smooth picture quality and helpful support."</p></div><div class="author"><b>L. B.</b><span>Italy</span></div></article>
+  <article class="rev"><div><div class="stars">★★★★★</div><p data-t="r4_t">"Good communication from start to finish. They guided me step by step to install the player on Android TV."</p></div><div class="author"><b>E. D.</b><span>Switzerland</span></div></article>
+</div></div></section>
+<section class="support" id="support"><div class="wrap"><div class="section-head"><div class="kicker" data-t="sup_k">CUSTOMER SUPPORT</div><h2 data-t="sup_h">Direct help when you need it.</h2><p data-t="sup_p">Reach our team directly on Telegram for setup, technical questions or subscription renewals.</p></div>
+<div class="sup-grid">
+  <div class="sup-card"><h3 data-t="s1_h">Device Setup</h3><p data-t="s1_p">Step-by-step installation guidance for Smart TV, Android TV, Fire TV, Apple devices and TV Boxes.</p></div>
+  <div class="sup-card"><h3 data-t="s2_h">Technical Help</h3><p data-t="s2_p">Quick assistance with player configuration, playlist refresh and connection troubleshooting.</p></div>
+  <div class="sup-card"><h3 data-t="s3_h">Renewals &amp; Upgrades</h3><p data-t="s3_p">Easy subscription renewal or upgrade to 2 screens before your current period ends.</p></div>
+</div>
+<div class="sup-cta"><a class="btn" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener" data-t="sup_btn">Message Support on Telegram →</a></div>
+</div></section>
+<section id="faq"><div class="wrap"><div class="section-head"><div class="kicker" data-t="faq_k">NEED TO KNOW</div><h2 data-t="faq_h">Frequently asked questions.</h2></div><div class="faq">
+  <details><summary data-t="q1">What subscription plans are available?</summary><p data-t="a1">We offer 3 months for €15, 12 months (1 screen) for €25, 12 months (2 screens) for €45, and 2 years (24 months) for €50. Contact us on Telegram to confirm before payment.</p></details>
+  <details><summary data-t="q2">Can I test the service first?</summary><p data-t="a2">Yes. A 12-hour free trial is available so you can check channels, quality and device compatibility before subscribing.</p></details>
+  <details><summary data-t="q3">Which devices are supported?</summary><p data-t="a3">Smart TVs (Samsung, LG, Android TV), Amazon Fire TV, Apple devices (iPhone, iPad, Apple TV), Android phones/tablets, TV Boxes and computers using compatible player apps.</p></details>
+  <details><summary data-t="q4">What internet speed is recommended?</summary><p data-t="a4">For stable viewing we recommend at least 15–20 Mbps for HD/Full HD and 30+ Mbps for 4K streams, ideally via Ethernet or strong 5 GHz Wi-Fi.</p></details>
+  <details><summary data-t="q5">How does installation work?</summary><p data-t="a5">Message us on Telegram with your device model. We recommend a compatible player app and send clear step-by-step instructions to activate your access.</p></details>
+  <details><summary data-t="q6">Which payment methods are accepted?</summary><p data-t="a6">We accept cryptocurrency and bank transfer via Wise. Contact us on Telegram for current payment details.</p></details>
+  <details><summary data-t="q7">How do I renew my subscription?</summary><p data-t="a7">Message us on Telegram before your subscription expires and we will extend your access or upgrade you to a 2-screen or 2-year plan.</p></details>
+  <details><summary data-t="q8">What is your refund policy?</summary><p data-t="a8">Because we provide a 12-hour free trial before purchase, please test compatibility and quality first. Once a digital subscription is activated, refunds are evaluated only if a verified technical issue cannot be resolved by our support team within 48 hours.</p></details>
+</div></div></section>
+<div class="final-cta"><div class="wrap"><div class="kicker" data-t="cta_k">YOUR ENTERTAINMENT STARTS HERE</div><h2 data-h="cta_h">Ready to join <span class="gold">EAGLES IPTV?</span></h2><p data-t="cta_p">Message our team to request your 12-hour free trial.</p><a class="btn" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener" data-t="cta_btn">Contact us on Telegram →</a></div></div>
+</main>
+<footer><div class="wrap"><div class="footer-row"><a class="footer-brand" href="#home"><img src="eagles-logo.PNG" width="48" height="48" loading="lazy" decoding="async" alt="EAGLES IPTV"><span><b>EAGLES IPTV</b><small data-t="brand_sub">PREMIUM ENTERTAINMENT</small></span></a><div class="footer-links"><a href="#how" data-t="nav_how">How It Works</a><a href="#pricing" data-t="nav_pricing">Pricing</a><a href="#support" data-t="nav_sup">Support</a><button type="button" onclick="openModal('priv')" data-t="leg_priv">Privacy Policy</button><button type="button" onclick="openModal('terms')" data-t="leg_terms">Terms of Service</button><button type="button" onclick="openModal('ref')" data-t="leg_ref">Refund Policy</button></div></div><div class="copyright"><span data-t="copy_l">© 2026 EAGLES IPTV. All rights reserved.</span><span data-t="copy_r">Premium worldwide entertainment.</span></div></div></footer>
+<a class="telegram-float" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener" data-t="tg_float">TELEGRAM →</a>
+<div class="modal-bg" id="legalModal" role="dialog" aria-modal="true"><div class="modal-box"><button class="modal-close" type="button" aria-label="Close" onclick="closeModal()">×</button><h3 id="modalTitle"></h3><div id="modalBody"></div></div></div>
+<script>
+const T={
+en:{title:"EAGLES IPTV | Premium Worldwide Entertainment",topbar:"✦ SPECIAL OFFER <span>•</span> 12 MONTHS €25 <span>•</span> 12H FREE TRIAL",brand_sub:"PREMIUM ENTERTAINMENT",nav_how:"How It Works",nav_cov:"Coverage",nav_pricing:"Pricing",nav_rev:"Reviews",nav_sup:"Support",nav_faq:"FAQ",nav_cta:"Contact →",hero_eyebrow:"THE NEXT LEVEL OF ENTERTAINMENT",hero_h1:"YOUR WORLD.<br><span class='gold'>YOUR SCREEN.</span><br>YOUR EAGLES.",hero_p:"Discover entertainment from around the world. Enjoy live television, major sporting events, movies and series — with HD, Full HD and 4K quality options.",hero_btn1:"View plans <span>→</span>",hero_btn2:"12-hour free trial",hero_note:"<b>20,000+ channels</b> · Worldwide selection · Annual offer €25",hb_meta:"12 MONTHS · ANNUAL OFFER",trust1:"Channels worldwide",trust2:"Ultra HD options",trust3:"Free trial",trust4:"Annual offer",how_k:"SIMPLE SETUP",how_h:"How it works.",how_p:"Get started in three simple steps with direct guidance from our team.",st1_h:"Contact on Telegram",st1_p:"Send us a quick message on Telegram with the device you plan to watch on.",st2_h:"Get the 12-Hour Trial",st2_p:"Test the channel list, sports streams, movies and picture quality for 12 hours free.",st3_h:"Set Up & Activate",st3_p:"Follow our quick setup instructions, choose your plan and activate your subscription.",exp_k:"ONE DESTINATION. ENDLESS CHOICES.",exp_h:"Entertainment without borders.",exp_p:"From live television to sports, movies and series, explore a broad international selection in one place.",f1_h:"Worldwide Live TV",f1_p:"Channels from countries and regions around the world across news, entertainment and kids categories.",f2_h:"Live Sports",f2_p:"Follow major European football competitions and international sporting events.",f3_h:"Movies & Series",f3_p:"Large on-demand library featuring movies, series and multi-language options.",f4_h:"HD · Full HD · 4K",f4_p:"Picture quality options up to 4K where available, depending on stream, device and internet.",f5_h:"Multi-Screen Option",f5_p:"Watch on one screen or choose our 2-screen annual plan for two devices at the same time.",f6_h:"12-Hour Free Trial",f6_p:"Try the service first before choosing the subscription plan that fits you best.",cov_k:"GLOBAL REACH",cov_h:"Worldwide coverage.",cov_p:"International channel categories organized by country and region. Ask us on Telegram for specific channel availability.",c1_h:"EUROPE & BALKANS",c1_p:"Albania, Kosovo, Switzerland, Netherlands, Belgium, Scandinavia & regional sports.",c2_h:"UK & IRELAND",c2_p:"Live sports, entertainment, documentaries, news and cinema categories.",c3_h:"GERMANY · AUSTRIA · CH",c3_p:"German-language live TV, Bundesliga sports coverage, movies and series.",c4_h:"FRANCE & ITALY",c4_p:"French and Italian live channels, football leagues and cinema channels.",c5_h:"TURKEY & INTERNATIONAL",c5_p:"Turkish national channels, drama series, sports and international feeds.",c6_h:"USA · CANADA · GLOBAL",c6_p:"North American entertainment, major leagues, news and worldwide channels.",sp_k:"FEEL EVERY MOMENT",sp_h:"For the love of the game.",sp_p:"Football and sports coverage from leading competitions around the world. Availability can vary by channel and event.",l1_s:"European nights",l2_s:"English football",l3_s:"Spanish football",l4_s:"German football",l5_s:"Italian football",l6_s:"French football",l7_h:"EUROPA & CONFERENCE",l7_s:"European competitions",l8_h:"GLOBAL SPORTS",l8_s:"More sports worldwide",dev_k:"WATCH YOUR WAY",dev_h:"Made for your screens.",dev_p:"Compatible with leading player apps across TVs, phones and streaming boxes.",dev3:"APPLE DEVICES",pr_k:"SUBSCRIPTION PLANS",pr_h:"Choose your plan.",pr_p:"Start with a 12-hour free trial, then select the package that fits your needs.",p1_tag:"STARTER",p1_name:"3 Months",p1_per:" / 3 MO",p1_sub:"1 screen · flexible access",p1_b1:"20,000+ live channels",p1_b2:"HD / Full HD / 4K options",p1_b3:"Movies, series & sports",p1_btn:"Order €15 Plan →",p2_tag:"BEST OFFER",p2_name:"12 Months",p2_old:"€40 standard price",p2_per:" / YEAR",p2_sub:"1 screen · annual offer",p2_b1:"20,000+ worldwide channels",p2_b2:"HD / Full HD / 4K quality",p2_b3:"12-hour free trial included",p2_b4:"Setup & renewal support",p2_btn:"Claim €25 Offer →",p3_tag:"MULTI-SCREEN",p3_name:"12 Months · 2 Screens",p3_per:" / YEAR",p3_sub:"2 screens at the same time",p3_b1:"Watch on 2 devices simultaneously",p3_b2:"20,000+ channels & VOD",p3_b3:"HD / Full HD / 4K support",p3_btn:"Order 2 Screens →",p4_tag:"LONG-TERM",p4_name:"2 Years (24 Months)",p4_per:" / 2 YRS",p4_sub:"1 screen · 24 full months",p4_b1:"24 months uninterrupted access",p4_b2:"Full channel & VOD catalog",p4_b3:"Priority Telegram support",p4_btn:"Order €50 Plan →",pr_foot:"Payment options: cryptocurrency and bank transfer via Wise.<br>Contact us on Telegram for trial access, setup guidance and payment instructions.",rev_k:"CUSTOMER FEEDBACK",rev_h:"Trusted by viewers worldwide.",rev_p:"Verified client impressions across Europe and beyond.",r1_t:"\"Fast reply on Telegram and clear setup instructions for my Smart TV. Tested the 12-hour trial first and switched to the annual plan.\"",r2_t:"\"Great selection of European football and international channels. Renewal was simple and took just a few minutes.\"",r3_t:"\"We use the 2-screen annual package at home on Fire TV and Apple TV. Smooth picture quality and helpful support.\"",r4_t:"\"Good communication from start to finish. They guided me step by step to install the player on Android TV.\"",sup_k:"CUSTOMER SUPPORT",sup_h:"Direct help when you need it.",sup_p:"Reach our team directly on Telegram for setup, technical questions or subscription renewals.",s1_h:"Device Setup",s1_p:"Step-by-step installation guidance for Smart TV, Android TV, Fire TV, Apple devices and TV Boxes.",s2_h:"Technical Help",s2_p:"Quick assistance with player configuration, playlist refresh and connection troubleshooting.",s3_h:"Renewals & Upgrades",s3_p:"Easy subscription renewal or upgrade to 2 screens before your current period ends.",sup_btn:"Message Support on Telegram →",faq_k:"NEED TO KNOW",faq_h:"Frequently asked questions.",q1:"What subscription plans are available?",a1:"We offer 3 months for €15, 12 months (1 screen) for €25, 12 months (2 screens) for €45, and 2 years (24 months) for €50. Contact us on Telegram to confirm before payment.",q2:"Can I test the service first?",a2:"Yes. A 12-hour free trial is available so you can check channels, quality and device compatibility before subscribing.",q3:"Which devices are supported?",a3:"Smart TVs (Samsung, LG, Android TV), Amazon Fire TV, Apple devices (iPhone, iPad, Apple TV), Android phones/tablets, TV Boxes and computers using compatible player apps.",q4:"What internet speed is recommended?",a4:"For stable viewing we recommend at least 15–20 Mbps for HD/Full HD and 30+ Mbps for 4K streams, ideally via Ethernet or strong 5 GHz Wi-Fi.",q5:"How does installation work?",a5:"Message us on Telegram with your device model. We recommend a compatible player app and send clear step-by-step instructions to activate your access.",q6:"Which payment methods are accepted?",a6:"We accept cryptocurrency and bank transfer via Wise. Contact us on Telegram for current payment details.",q7:"How do I renew my subscription?",a7:"Message us on Telegram before your subscription expires and we will extend your access or upgrade you to a 2-screen or 2-year plan.",q8:"What is your refund policy?",a8:"Because we provide a 12-hour free trial before purchase, please test compatibility and quality first. Once activated, refunds are considered only if a verified technical issue cannot be resolved within 48 hours.",cta_k:"YOUR ENTERTAINMENT STARTS HERE",cta_h:"Ready to join <span class='gold'>EAGLES IPTV?</span>",cta_p:"Message our team to request your 12-hour free trial.",cta_btn:"Contact us on Telegram →",leg_priv:"Privacy Policy",leg_terms:"Terms of Service",leg_ref:"Refund Policy",copy_l:"© 2026 EAGLES IPTV. All rights reserved.",copy_r:"Premium worldwide entertainment.",tg_float:"TELEGRAM →",m_priv_t:"Privacy Policy",m_priv_b:"<p>EAGLES IPTV respects your privacy. This website does not collect personal payment card data directly on the site. Only minimal contact information you share via Telegram is used to deliver trial access, technical setup and subscription renewals.</p><p>Your language preference is stored locally in your browser (localStorage). We do not sell or share client contact details with third parties.</p>",m_terms_t:"Terms of Service",m_terms_b:"<p>Subscriptions are intended for personal use on the number of simultaneous screens included in your selected plan (1 screen or 2 screens). Sharing access beyond your plan limit may interrupt service.</p><p>Channel availability and stream quality depend on broadcast sources, compatible player apps and your internet connection. Customers are responsible for complying with local laws in their jurisdiction.</p>",m_ref_t:"Refund Policy",m_ref_b:"<p>We encourage every customer to request the 12-hour free trial before purchasing to confirm device compatibility, channel availability and internet stability.</p><p>Due to the digital nature of activated subscriptions, refunds are only reviewed if a verified service issue on our side cannot be resolved by support within 48 hours of activation.</p>"},
+sq:{title:"EAGLES IPTV | Argëtim Premium Mbarëbotëror",topbar:"✦ OFERTË SPECIALE <span>•</span> 12 MUAJ €25 <span>•</span> 12 ORË PROVË FALAS",brand_sub:"ARGËTIM PREMIUM",nav_how:"Si Funksionon",nav_cov:"Mbulimi",nav_pricing:"Çmimet",nav_rev:"Vlerësime",nav_sup:"Mbështetja",nav_faq:"Pyetje",nav_cta:"Kontakt →",hero_eyebrow:"NIVELI TJETËR I ARGËTIMIT",hero_h1:"BOTA JOTE.<br><span class='gold'>EKRANI YT.</span><br>EAGLES YT.",hero_p:"Zbulo argëtimin nga e gjithë bota. Shijo televizion drejtpërdrejt, ngjarjet më të mëdha sportive, filma dhe seriale — me cilësi HD, Full HD dhe 4K.",hero_btn1:"Shiko paketat <span>→</span>",hero_btn2:"12 orë provë falas",hero_note:"<b>20,000+ kanale</b> · Përzgjedhje botërore · Oferta vjetore €25",hb_meta:"12 MUAJ · OFERTA VJETORE",trust1:"Kanale botërore",trust2:"Cilësi Ultra HD",trust3:"Provë falas",trust4:"Oferta vjetore",how_k:"INSTALIM I THJESHTË",how_h:"Si funksionon.",how_p:"Fillo në tre hapa të thjeshtë me udhëzim direkt nga ekipi ynë.",st1_h:"Kontakto në Telegram",st1_p:"Na dërgo një mesazh në Telegram duke treguar pajisjen ku dëshiron të shikosh.",st2_h:"Merr provën 12-orëshe",st2_p:"Testo kanalet, sportin, filmat dhe cilësinë e figurës për 12 orë plotësisht falas.",st3_h:"Konfiguro & Aktivizo",st3_p:"Ndiq udhëzimet tona të shpejta, zgjidh paketën dhe aktivizo abonimin tënd.",exp_k:"NJË DESTINACION. ZGJEDHJE PA FUND.",exp_h:"Argëtim pa kufij.",exp_p:"Nga televizioni live te sporti, filmat dhe serialet — një përzgjedhje e gjerë ndërkombëtare në një vend.",f1_h:"TV Live Mbarëbotëror",f1_p:"Kanale nga shtete dhe rajone të botës me lajme, argëtim, dokumentarë dhe kanale për fëmijë.",f2_h:"Sport Drejtpërdrejt",f2_p:"Ndiq garat kryesore evropiane të futbollit dhe ngjarjet më të mëdha sportive ndërkombëtare.",f3_h:"Filma & Seriale",f3_p:"Bibliotekë e gjerë on-demand me filma, seriale dhe gjuhë të ndryshme.",f4_h:"HD · Full HD · 4K",f4_p:"Cilësi figure deri në 4K aty ku ofrohet, në varësi të kanalit, pajisjes dhe internetit.",f5_h:"Opsion me 2 Ekrane",f5_p:"Shiko në një ekran ose zgjidh paketën vjetore me 2 ekrane për dy pajisje njëkohësisht.",f6_h:"12 Orë Provë Falas",f6_p:"Testo shërbimin përpara se të vendosësh për paketën që të përshtatet më së miri.",cov_k:"MBULIM GLOBAL",cov_h:"Mbulimi botëror.",cov_p:"Kategori kanalesh të organizuara sipas shteteve dhe rajoneve. Na pyet në Telegram për listën e saktë.",c1_h:"EVROPA & BALLKANI",c1_p:"Shqipëria, Kosova, Zvicra, Holanda, Belgjika, Skandinavia dhe sportet rajonale.",c2_h:"BRITANIA & IRLANDA",c2_p:"Sport live, argëtim, dokumentarë, lajme dhe kanale kinemaje.",c3_h:"GJERMANIA · AUSTRIA · CH",c3_p:"TV live në gjermanisht, Bundesliga, filma dhe seriale.",c4_h:"FRANCA & ITALIA",c4_p:"Kanale live franceze dhe italiane, kampionatet e futbollit dhe kinema.",c5_h:"TURQIA & NDËRKOMBËTARE",c5_p:"Kanale kombëtare turke, seriale, sport dhe transmetime ndërkombëtare.",c6_h:"SHBA · KANADA · GLOBAL",c6_p:"Argëtim nga Amerika e Veriut, ligat kryesore, lajme dhe kanale botërore.",sp_k:"PËRJETO ÇDO MOMENT",sp_h:"Për dashurinë e lojës.",sp_p:"Transmetime futbolli dhe sporti nga garat më të mëdha në botë. Disponueshmëria varet nga kanali dhe ndeshja.",l1_s:"Netët evropiane",l2_s:"Futbolli anglez",l3_s:"Futbolli spanjoll",l4_s:"Futbolli gjerman",l5_s:"Futbolli italian",l6_s:"Futbolli francez",l7_h:"EUROPA & CONFERENCE",l7_s:"Garat evropiane",l8_h:"SPORT BOTËROR",l8_s:"Më shumë sporte në botë",dev_k:"SHIKO SI TË DUASH",dev_h:"E krijuar për ekranet e tua.",dev_p:"E përshtatshme me aplikacionet kryesore për TV, telefona dhe TV Box.",dev3:"PAJISJE APPLE",pr_k:"PAKETAT E ABONIMIT",pr_h:"Zgjidh paketën tënde.",pr_p:"Fillo me 12 orë provë falas, pastaj zgjidh paketën që të përshtatet.",p1_tag:"FILLESTARE",p1_name:"3 Muaj",p1_per:" / 3 MUAJ",p1_sub:"1 ekran · akses fleksibël",p1_b1:"20,000+ kanale live",p1_b2:"Opsione HD / Full HD / 4K",p1_b3:"Filma, seriale & sport",p1_btn:"Porosit €15 →",p2_tag:"OFERTA MË E MIRË",p2_name:"12 Muaj",p2_old:"€40 çmimi standard",p2_per:" / VIT",p2_sub:"1 ekran · oferta vjetore",p2_b1:"20,000+ kanale botërore",p2_b2:"Cilësi HD / Full HD / 4K",p2_b3:"12 orë provë falas",p2_b4:"Mbështetje për instalim & rinovim",p2_btn:"Përfito €25 →",p3_tag:"2 EKRANE",p3_name:"12 Muaj · 2 Ekrane",p3_per:" / VIT",p3_sub:"2 ekrane në të njëjtën kohë",p3_b1:"Shiko në 2 pajisje njëkohësisht",p3_b2:"20,000+ kanale & VOD",p3_b3:"Mbështetje HD / Full HD / 4K",p3_btn:"Porosit 2 Ekrane →",p4_tag:"AFATGJATË",p4_name:"2 Vjet (24 Muaj)",p4_per:" / 2 VJET",p4_sub:"1 ekran · 24 muaj të plotë",p4_b1:"24 muaj akses pa ndërprerje",p4_b2:"Katalogu i plotë i kanaleve & VOD",p4_b3:"Mbështetje prioritare në Telegram",p4_btn:"Porosit €50 →",pr_foot:"Mënyrat e pagesës: kriptovaluta dhe transfertë bankare përmes Wise.<br>Na kontakto në Telegram për provën falas, instalimin dhe udhëzimet e pagesës.",rev_k:"VLERËSIMET E KLIENTËVE",rev_h:"Besuar nga shikues në mbarë botën.",rev_p:"Përshtypje nga klientët tanë në Evropë dhe më gjerë.",r1_t:"\"Përgjigje e shpejtë në Telegram dhe udhëzime shumë të qarta për Smart TV. E provova 12 orë falas dhe mora paketën vjetore.\"",r2_t:"\"Përzgjedhje shumë e mirë e futbollit evropian dhe kanaleve ndërkombëtare. Rinovimi u bë për pak minuta.\"",r3_t:"\"Përdorim paketën vjetore me 2 ekrane në shtëpi në Fire TV dhe Apple TV. Figurë e pastër dhe staf shumë ndihmues.\"",r4_t:"\"Komunikim korrekt nga fillimi në fund. Më ndihmuan hap pas hapi për ta konfiguruar në Android TV.\"",sup_k:"MBËSHTETJA PËR KLIENTËT",sup_h:"Ndihmë direkte kur të duhet.",sup_p:"Na shkruaj direkt në Telegram për konfigurim, probleme teknike ose rinovim abonimi.",s1_h:"Konfigurim Pajisjesh",s1_p:"Udhëzim hap pas hapi për Smart TV, Android TV, Fire TV, pajisje Apple dhe TV Box.",s2_h:"Asistencë Teknike",s2_p:"Ndihmë e shpejtë për konfigurimin e aplikacionit, rifreskimin e listës dhe zgjidhjen e problemeve.",s3_h:"Rinovim & Ndryshim Pakete",s3_p:"Rinovim i lehtë i abonimit ose kalim në paketën me 2 ekrane para skadimit.",sup_btn:"Shkruaj Mbështetjes në Telegram →",faq_k:"MIRË TA DISH",faq_h:"Pyetjet më të shpeshta.",q1:"Cilat paketa abonimi ofrohen?",a1:"Ofrojmë 3 muaj për €15, 12 muaj (1 ekran) për €25, 12 muaj (2 ekrane) për €45 dhe 2 vjet (24 muaj) për €50. Na kontakto në Telegram për konfirmim para pagesës.",q2:"A mund ta testoj shërbimin më parë?",a2:"Po. Ofrojmë 12 orë provë falas që të kontrollosh kanalet, cilësinë dhe pajisjen tënde përpara abonimit.",q3:"Cilat pajisje mbështeten?",a3:"Smart TV (Samsung, LG, Android TV), Amazon Fire TV, pajisje Apple (iPhone, iPad, Apple TV), telefona/tableta Android, TV Box dhe kompjuterë me aplikacione të përshtatshme.",q4:"Sa shpejtësi interneti nevojitet?",a4:"Për shikim të qëndrueshëm rekomandojmë minimumi 15–20 Mbps për HD/Full HD dhe 30+ Mbps për kanalet 4K, mundësisht me kabllo ose Wi-Fi 5 GHz.",q5:"Si bëhet instalimi?",a5:"Na shkruaj në Telegram modelin e pajisjes tënde. Ne të sugjerojmë aplikacionin e duhur dhe të dërgojmë udhëzime të thjeshta hap pas hapi.",q6:"Cilat mënyra pagese pranohen?",a6:"Pranojmë kriptovaluta dhe transfertë bankare përmes Wise. Na kontakto në Telegram për detajet aktuale.",q7:"Si mund ta rinovoj abonimin?",a7:"Na dërgo mesazh në Telegram para se të skadojë abonimi dhe ta zgjasim aksesin ose ta kalojmë në 2 ekrane apo 2 vjet.",q8:"Cila është politika e rimbursimit?",a8:"Meqë ofrojmë 12 orë provë falas para blerjes, lutemi ta testoni shërbimin fillimisht. Pas aktivizimit, rimbursimi shqyrtohet vetëm nëse një problem teknik i konfirmuar nga ana jonë nuk zgjidhet brenda 48 orësh.",cta_k:"ARGËTIMI YT FILLON KËTU",cta_h:"Gati t'i bashkohesh <span class='gold'>EAGLES IPTV?</span>",cta_p:"Shkruaji ekipit tonë për të kërkuar provën 12-orëshe falas.",cta_btn:"Na kontakto në Telegram →",leg_priv:"Politika e Privatësisë",leg_terms:"Kushtet e Përdorimit",leg_ref:"Politika e Rimbursimit",copy_l:"© 2026 EAGLES IPTV. Të gjitha të drejtat e rezervuara.",copy_r:"Argëtim premium mbarëbotëror.",tg_float:"TELEGRAM →",m_priv_t:"Politika e Privatësisë",m_priv_b:"<p>EAGLES IPTV respekton privatësinë tuaj. Kjo faqe nuk mbledh të dhëna kartash bankare direkt në uebsajt. Të dhënat minimale që ndani në Telegram përdoren vetëm për provën falas, konfigurimin teknik dhe rinovimet.</p><p>Zgjedhja e gjuhës ruhet vetëm në shfletuesin tuaj (localStorage). Ne nuk shesim dhe nuk ndajmë të dhënat e klientëve me palë të treta.</p>",m_terms_t:"Kushtet e Përdorimit",m_terms_b:"<p>Abonimet janë për përdorim personal sipas numrit të ekraneve të përfshira në paketën tuaj (1 ekran ose 2 ekrane). Përdorimi njëkohësisht mbi limitin e paketës mund të shkaktojë ndërprerje.</p><p>Disponueshmëria e kanaleve dhe cilësia varen nga burimet e transmetimit, aplikacioni i përdorur dhe lidhja juaj e internetit. Përdoruesit janë përgjegjës për respektimin e ligjeve lokale në vendin e tyre.</p>",m_ref_t:"Politika e Rimbursimit",m_ref_b:"<p>Inkurajojmë çdo klient të kërkojë provën 12-orëshe falas përpara blerjes për të verifikuar pajisjen, kanalet dhe stabilitetin e internetit.</p><p>Për shkak të natyrës digjitale të abonimeve të aktivizuara, rimbursimi shqyrtohet vetëm në rast të një problemi teknik të konfirmuar nga ana jonë që nuk zgjidhet brenda 48 orësh nga aktivizimi.</p>"},
+tr:{title:"EAGLES IPTV | Dünya Çapında Premium Eğlence",topbar:"✦ ÖZEL TEKLİF <span>•</span> 12 AY €25 <span>•</span> 12 SAAT ÜCRETSİZ DENEME",brand_sub:"PREMİUM EĞLENCE",nav_how:"Nasıl Çalışır",nav_cov:"Kapsama",nav_pricing:"Fiyatlar",nav_rev:"Yorumlar",nav_sup:"Destek",nav_faq:"SSS",nav_cta:"İletişim →",hero_eyebrow:"EĞLENCENİN YENİ SEVİYESİ",hero_h1:"SENİN DÜNYAN.<br><span class='gold'>SENİN EKRANIN.</span><br>SENİN EAGLES'IN.",hero_p:"Dünyanın dört bir yanından eğlenceyi keşfedin. HD, Full HD ve 4K kalite seçenekleriyle canlı TV, büyük spor etkinlikleri, filmler ve dizilerin tadını çıkarın.",hero_btn1:"Paketleri gör <span>→</span>",hero_btn2:"12 saat ücretsiz deneme",hero_note:"<b>20.000+ kanal</b> · Dünya çapında içerik · Yıllık teklif €25",hb_meta:"12 AY · YILLIK TEKLİF",trust1:"Dünya çapında kanal",trust2:"Ultra HD seçeneği",trust3:"Ücretsiz deneme",trust4:"Yıllık teklif",how_k:"KOLAY KURULUM",how_h:"Nasıl çalışır.",how_p:"Ekibimizin doğrudan rehberliğiyle üç basit adımda başlayın.",st1_h:"Telegram'dan Ulaşın",st1_p:"İzlemek istediğiniz cihazı belirterek Telegram üzerinden bize mesaj gönderin.",st2_h:"12 Saat Deneme Alın",st2_p:"Kanal listesini, spor yayınlarını, filmleri ve görüntü kalitesini 12 saat ücretsiz test edin.",st3_h:"Kurulum & Aktivasyon",st3_p:"Hızlı kurulum talimatlarını izleyin, paketinizi seçin ve aboneliğinizi başlatın.",exp_k:"TEK ADRES. SINIRSIZ SEÇENEK.",exp_h:"Sınır tanımayan eğlence.",exp_p:"Canlı televizyondan spora, filmlerden dizilere kadar geniş uluslararası içeriği tek bir yerde keşfedin.",f1_h:"Dünya Çapında Canlı TV",f1_p:"Haber, eğlence, belgesel ve çocuk kategorilerinde dünya genelinden kanallar.",f2_h:"Canlı Spor",f2_p:"Avrupa'nın büyük futbol liglerini ve uluslararası spor etkinliklerini takip edin.",f3_h:"Film & Dizi",f3_p:"Çoklu dil seçenekleriyle geniş isteğe bağlı film ve dizi arşivi.",f4_h:"HD · Full HD · 4K",f4_p:"Yayına, cihaza ve internete bağlı olarak 4K'ya kadar görüntü kalitesi seçenekleri.",f5_h:"Çift Ekran Seçeneği",f5_p:"Tek ekranda izleyin veya aynı anda iki cihaz için yıllık 2 ekran paketini seçin.",f6_h:"12 Saat Ücretsiz Deneme",f6_p:"Size uygun paketi seçmeden önce hizmeti ücretsiz olarak deneyin.",cov_k:"KÜRESEL ERİŞİM",cov_h:"Dünya çapında kapsama.",cov_p:"Ülke ve bölgelere göre düzenlenmiş uluslararası kanal kategorileri. Detaylı liste için Telegram'dan yazın.",c1_h:"AVRUPA & BALKANLAR",c1_p:"Arnavutluk, Kosova, İsviçre, Hollanda, Belçika, İskandinavya ve bölgesel sporlar.",c2_h:"İNGİLTERE & İRLANDA",c2_p:"Canlı spor, eğlence, belgesel, haber ve sinema kategorileri.",c3_h:"ALMANYA · AVUSTURYA · CH",c3_p:"Almanca canlı TV, Bundesliga yayınları, filmler ve diziler.",c4_h:"FRANSA & İTALYA",c4_p:"Fransızca ve İtalyanca canlı kanallar, futbol ligleri ve sinema.",c5_h:"TÜRKİYE & ULUSLARARASI",c5_p:"Ulusal Türk kanalları, diziler, spor ve uluslararası yayınlar.",c6_h:"ABD · KANADA · GLOBAL",c6_p:"Kuzey Amerika eğlence, büyük ligler, haber ve dünya kanalları.",sp_k:"HER ANI HİSSET",sp_h:"Futbol tutkusu için.",sp_p:"Dünyanın önde gelen liglerinden futbol ve spor yayınları. Yayın durumu kanala göre değişebilir.",l1_s:"Avrupa geceleri",l2_s:"İngiltere futbolu",l3_s:"İspanya futbolu",l4_s:"Almanya futbolu",l5_s:"İtalya futbolu",l6_s:"Fransa futbolu",l7_h:"AVRUPA & KONFERANS",l7_s:"Avrupa kupaları",l8_h:"KÜRESEL SPORLAR",l8_s:"Dünyadan daha fazla spor",dev_k:"İSTEDİĞİN GİBİ İZLE",dev_h:"Tüm ekranların için.",dev_p:"TV, telefon ve medya kutularındaki önde gelen oynatıcı uygulamalarıyla uyumludur.",dev3:"APPLE CİHAZLARI",pr_k:"ABONELİK PAKETLERİ",pr_h:"Paketinizi seçin.",pr_p:"12 saat ücretsiz deneme ile başlayın, ardından ihtiyacınıza uygun paketi seçin.",p1_tag:"BAŞLANGIÇ",p1_name:"3 Ay",p1_per:" / 3 AY",p1_sub:"1 ekran · esnek erişim",p1_b1:"20.000+ canlı kanal",p1_b2:"HD / Full HD / 4K seçenekleri",p1_b3:"Film, dizi & spor",p1_btn:"€15 Sipariş Ver →",p2_tag:"EN İYİ TEKLİF",p2_name:"12 Ay",p2_old:"€40 standart fiyat",p2_per:" / YIL",p2_sub:"1 ekran · yıllık teklif",p2_b1:"20.000+ dünya kanalı",p2_b2:"HD / Full HD / 4K kalitesi",p2_b3:"12 saat ücretsiz deneme",p2_b4:"Kurulum & yenileme desteği",p2_btn:"€25 Teklifini Al →",p3_tag:"ÇİFT EKRAN",p3_name:"12 Ay · 2 Ekran",p3_per:" / YIL",p3_sub:"Aynı anda 2 ekran",p3_b1:"Aynı anda 2 cihazda izleme",p3_b2:"20.000+ kanal & VOD",p3_b3:"HD / Full HD / 4K desteği",p3_btn:"2 Ekran Sipariş →",p4_tag:"UZUN SÜRELİ",p4_name:"2 Yıl (24 Ay)",p4_per:" / 2 YIL",p4_sub:"1 ekran · 24 tam ay",p4_b1:"24 ay kesintisiz erişim",p4_b2:"Tam kanal & VOD arşivi",p4_b3:"Öncelikli Telegram desteği",p4_btn:"€50 Sipariş Ver →",pr_foot:"Ödeme seçenekleri: kripto para ve Wise ile banka havalesi.<br>Deneme erişimi, kurulum ve ödeme bilgileri için Telegram'dan ulaşın.",rev_k:"MÜŞTERİ YORUMLARI",rev_h:"Dünya genelinde güvenilen hizmet.",rev_p:"Avrupa ve dünyadan kullanıcı izlenimleri.",r1_t:"\"Telegram'da hızlı yanıt ve Smart TV için net kurulum adımları. Önce 12 saat denedim, sonra yıllık pakete geçtim.\"",r2_t:"\"Avrupa futbolu ve uluslararası kanallarda harika çeşitlilik. Yenileme işlemi birkaç dakika sürdü.\"",r3_t:"\"Evde Fire TV ve Apple TV için 2 ekran yıllık paketi kullanıyoruz. Görüntü net ve destek ekibi ilgili.\"",r4_t:"\"Baştan sona düzgün iletişim. Android TV'ye uygulamayı adım adım kurmama yardımcı oldular.\"",sup_k:"MÜŞTERİ DESTEĞİ",sup_h:"İhtiyacınız olduğunda doğrudan destek.",sup_p:"Kurulum, teknik sorular veya abonelik yenileme için Telegram'dan ekibimize ulaşın.",s1_h:"Cihaz Kurulumu",s1_p:"Smart TV, Android TV, Fire TV, Apple cihazları ve TV Box için adım adım kurulum rehberi.",s2_h:"Teknik Yardım",s2_p:"Oynatıcı ayarları, liste yenileme ve bağlantı sorunlarında hızlı destek.",s3_h:"Yenileme & Yükseltme",s3_p:"Süreniz dolmadan kolay abonelik yenileme veya 2 ekran paketine geçiş.",sup_btn:"Telegram Desteğe Yaz →",faq_k:"BİLMENİZ GEREKENLER",faq_h:"Sıkça sorulan sorular.",q1:"Hangi abonelik paketleri mevcut?",a1:"3 ay €15, 12 ay (1 ekran) €25, 12 ay (2 ekran) €45 ve 2 yıl (24 ay) €50 seçeneklerimiz vardır. Ödeme öncesi Telegram'dan teyit alın.",q2:"Hizmeti önce test edebilir miyim?",a2:"Evet. Abone olmadan önce kanalları, kaliteyi ve cihaz uyumluluğunu test etmeniz için 12 saat ücretsiz deneme sunuyoruz.",q3:"Hangi cihazlar destekleniyor?",a3:"Smart TV (Samsung, LG, Android TV), Amazon Fire TV, Apple cihazları (iPhone, iPad, Apple TV), Android telefon/tablet, TV Box ve uyumlu bilgisayar uygulamaları.",q4:"Önerilen internet hızı nedir?",a4:"Sorunsuz izleme için HD/Full HD yayınlarda en az 15–20 Mbps, 4K yayınlarda ise 30+ Mbps (mümkünse kablo veya güçlü 5 GHz Wi-Fi) önerilir.",q5:"Kurulum nasıl yapılır?",a5:"Telegram'dan cihaz modelinizi yazın. Uyumlu uygulamayı önerip aktivasyon için adım adım talimatları gönderiyoruz.",q6:"Hangi ödeme yöntemleri kabul ediliyor?",a6:"Kripto para ve Wise üzerinden banka havalesi kabul ediyoruz. Güncel ödeme bilgileri için Telegram'dan yazın.",q7:"Aboneliğimi nasıl yenilerim?",a7:"Süreniz bitmeden Telegram'dan bize ulaşın; erişiminizi uzatalım veya 2 ekran / 2 yıllık pakete yükseltelim.",q8:"İade politikanız nedir?",a8:"Satın alma öncesi 12 saat ücretsiz deneme sunduğumuz için lütfen önce test edin. Aktive edilen dijital aboneliklerde iade yalnızca bizden kaynaklanan doğrulanmış teknik bir sorun 48 saat içinde çözülemezse değerlendirilir.",cta_k:"EĞLENCEN BURADA BAŞLIYOR",cta_h:"<span class='gold'>EAGLES IPTV</span>'ye katılmaya hazır mısın?",cta_p:"12 saatlik ücretsiz denemenizi istemek için ekibimize mesaj atın.",cta_btn:"Telegram'dan iletişime geç →",leg_priv:"Gizlilik Politikası",leg_terms:"Kullanım Koşulları",leg_ref:"İade Politikası",copy_l:"© 2026 EAGLES IPTV. Tüm hakları saklıdır.",copy_r:"Dünya çapında premium eğlence.",tg_float:"TELEGRAM →",m_priv_t:"Gizlilik Politikası",m_priv_b:"<p>EAGLES IPTV gizliliğinize saygı duyar. Bu web sitesi üzerinden doğrudan kredi kartı verisi toplanmaz. Telegram üzerinden paylaştığınız temel bilgiler yalnızca deneme erişimi, teknik kurulum ve yenileme için kullanılır.</p><p>Dil tercihiniz yalnızca tarayıcınızda (localStorage) saklanır. Müşteri bilgileri üçüncü taraflarla paylaşılmaz.</p>",m_terms_t:"Kullanım Koşulları",m_terms_b:"<p>Abonelikler, seçtiğiniz paketteki eşzamanlı ekran sayısına (1 ekran veya 2 ekran) göre kişisel kullanım içindir. Limit aşımı yayın kesintisine yol açabilir.</p><p>Kanal durumu ve yayın kalitesi kaynaklara, oynatıcı uygulamasına ve internet bağlantınıza bağlıdır. Kullanıcılar yerel yasalara uymaktan sorumludur.</p>",m_ref_t:"İade Politikası",m_ref_b:"<p>Satın alma öncesinde cihaz uyumluluğunu ve yayın kararlılığını test etmek için 12 saat ücretsiz deneme almanızı öneririz.</p><p>Dijital hizmetin doğası gereği, aktivasyon sonrası iade yalnızca tarafımızdan kaynaklanan ve 48 saat içinde çözülemeyen doğrulanmış teknik sorunlarda incelenir.</p>"},
+de:{title:"EAGLES IPTV | Premium-Unterhaltung weltweit",topbar:"✦ SONDERANGEBOT <span>•</span> 12 MONATE €25 <span>•</span> 12H GRATIS TESTEN",brand_sub:"PREMIUM-UNTERHALTUNG",nav_how:"So geht's",nav_cov:"Länder",nav_pricing:"Preise",nav_rev:"Bewertungen",nav_sup:"Support",nav_faq:"FAQ",nav_cta:"Kontakt →",hero_eyebrow:"DIE NÄCHSTE STUFE DER UNTERHALTUNG",hero_h1:"DEINE WELT.<br><span class='gold'>DEIN BILDSCHIRM.</span><br>DEIN EAGLES.",hero_p:"Entdecke Unterhaltung aus der ganzen Welt. Genieße Live-TV, große Sportevents, Filme und Serien — in HD, Full HD und 4K.",hero_btn1:"Tarife ansehen <span>→</span>",hero_btn2:"12 Stunden gratis testen",hero_note:"<b>20.000+ Sender</b> · Weltweite Auswahl · Jahresangebot €25",hb_meta:"12 MONATE · JAHRESANGEBOT",trust1:"Sender weltweit",trust2:"Ultra-HD-Optionen",trust3:"Gratis testen",trust4:"Jahresangebot",how_k:"EINFACHER START",how_h:"So funktioniert es.",how_p:"Starte in drei einfachen Schritten mit direkter Hilfe von unserem Team.",st1_h:"Kontakt auf Telegram",st1_p:"Schreib uns kurz auf Telegram und nenne das Gerät, auf dem du schauen möchtest.",st2_h:"12-Stunden-Test erhalten",st2_p:"Teste Senderliste, Sportstreams, Filme und Bildqualität 12 Stunden lang kostenlos.",st3_h:"Einrichten & Aktivieren",st3_p:"Folge unserer kurzen Anleitung, wähle deinen Tarif und aktiviere dein Abonnement.",exp_k:"EIN ZIEL. ENDLOSE AUSWAHL.",exp_h:"Unterhaltung ohne Grenzen.",exp_p:"Von Live-TV über Sport bis hin zu Filmen und Serien — eine große internationale Auswahl an einem Ort.",f1_h:"Weltweites Live-TV",f1_p:"Sender aus Ländern weltweit für Nachrichten, Unterhaltung, Dokus und Kinderprogramme.",f2_h:"Live-Sport",f2_p:"Verfolge die größten europäischen Fußballwettbewerbe und internationale Sportevents.",f3_h:"Filme & Serien",f3_p:"Große On-Demand-Bibliothek mit Filmen, Serien und mehrsprachigen Optionen.",f4_h:"HD · Full HD · 4K",f4_p:"Bildqualität bis zu 4K, sofern verfügbar — abhängig von Stream, Gerät und Internet.",f5_h:"Multi-Screen-Option",f5_p:"Schau auf einem Gerät oder wähle den 2-Screen-Jahrestarif für zwei Geräte gleichzeitig.",f6_h:"12-Stunden-Gratis-Test",f6_p:"Teste den Service zuerst, bevor du dich für das passende Paket entscheidest.",cov_k:"GLOBALE REICHWEITE",cov_h:"Weltweite Abdeckung.",cov_p:"Internationale Senderkategorien nach Ländern und Regionen. Frag uns auf Telegram nach bestimmten Sendern.",c1_h:"EUROPA & BALKAN",c1_p:"Albanien, Kosovo, Schweiz, Niederlande, Belgien, Skandinavien & regionaler Sport.",c2_h:"UK & IRLAND",c2_p:"Live-Sport, Unterhaltung, Dokumentationen, Nachrichten und Kino.",c3_h:"DEUTSCHLAND · ÖSTERREICH · CH",c3_p:"Deutschsprachiges Live-TV, Bundesliga-Sport, Filme und Serien.",c4_h:"FRANKREICH & ITALIEN",c4_p:"Französische und italienische Sender, Fußballligen und Kinokanäle.",c5_h:"TÜRKEI & INTERNATIONAL",c5_p:"Türkische Sender, Serien, Sport und internationale Programme.",c6_h:"USA · KANADA · GLOBAL",c6_p:"Nordamerikanische Unterhaltung, große Ligen, News und Weltsender.",sp_k:"SPÜRE JEDEN MOMENT",sp_h:"Aus Liebe zum Spiel.",sp_p:"Fußball- und Sportübertragungen der führenden Wettbewerbe weltweit. Verfügbarkeit je nach Sender.",l1_s:"Europäische Nächte",l2_s:"Englischer Fußball",l3_s:"Spanischer Fußball",l4_s:"Deutscher Fußball",l5_s:"Italienischer Fußball",l6_s:"Französischer Fußball",l7_h:"EUROPA & CONFERENCE",l7_s:"Europäische Wettbewerbe",l8_h:"GLOBALER SPORT",l8_s:"Mehr Sport weltweit",dev_k:"SCHAU AUF DEINE ART",dev_h:"Gemacht für deine Bildschirme.",dev_p:"Kompatibel mit führenden Player-Apps auf TVs, Smartphones und Streaming-Boxen.",dev3:"APPLE-GERÄTE",pr_k:"ABONNEMENT-TARIFE",pr_h:"Wähle deinen Tarif.",pr_p:"Starte mit einem kostenlosen 12-Stunden-Test und wähle dann dein Wunschpaket.",p1_tag:"STARTER",p1_name:"3 Monate",p1_per:" / 3 MON",p1_sub:"1 Bildschirm · flexibel",p1_b1:"20.000+ Live-Sender",p1_b2:"HD / Full HD / 4K Optionen",p1_b3:"Filme, Serien & Sport",p1_btn:"€15 Tarif bestellen →",p2_tag:"BESTES ANGEBOT",p2_name:"12 Monate",p2_old:"€40 regulärer Preis",p2_per:" / JAHR",p2_sub:"1 Bildschirm · Jahresangebot",p2_b1:"20.000+ weltweite Sender",p2_b2:"HD / Full HD / 4K Qualität",p2_b3:"12-Stunden-Gratis-Test inklusive",p2_b4:"Einrichtungs- & Verlängerungs-Support",p2_btn:"€25 Angebot sichern →",p3_tag:"MULTI-SCREEN",p3_name:"12 Monate · 2 Screens",p3_per:" / JAHR",p3_sub:"2 Bildschirme gleichzeitig",p3_b1:"Auf 2 Geräten gleichzeitig schauen",p3_b2:"20.000+ Sender & VOD",p3_b3:"HD / Full HD / 4K Support",p3_btn:"2 Screens bestellen →",p4_tag:"LANGZEIT",p4_name:"2 Jahre (24 Monate)",p4_per:" / 2 JAHRE",p4_sub:"1 Bildschirm · 24 volle Monate",p4_b1:"24 Monate durchgehender Zugang",p4_b2:"Voller Sender- & VOD-Katalog",p4_b3:"Priorisierter Telegram-Support",p4_btn:"€50 Tarif bestellen →",pr_foot:"Zahlungsarten: Kryptowährung und Banküberweisung über Wise.<br>Kontaktiere uns auf Telegram für Testzugang, Einrichtung und Zahlungsdetails.",rev_k:"KUNDENBEWERTUNGEN",rev_h:"Weltweit geschätzt.",rev_p:"Eindrücke zufriedener Kunden aus Europa und weltweit.",r1_t:"\"Schnelle Antwort auf Telegram und klare Einrichtung für meinen Smart TV. Erst 12 Stunden getestet, dann direkt das Jahresabo gewählt.\"",r2_t:"\"Tolle Auswahl an europäischem Fußball und internationalen Sendern. Die Verlängerung dauerte nur wenige Minuten.\"",r3_t:"\"Wir nutzen das 2-Screen-Jahrespaket zu Hause auf Fire TV und Apple TV. Sehr gute Bildqualität und hilfsbereiter Support.\"",r4_t:"\"Gute Kommunikation von Anfang bis Ende. Schritt-für-Schritt-Hilfe für die Einrichtung auf Android TV.\"",sup_k:"KUNDENSUPPORT",sup_h:"Direkte Hilfe, wenn du sie brauchst.",sup_p:"Erreiche unser Team direkt auf Telegram für Einrichtung, technische Fragen oder Verlängerungen.",s1_h:"Geräte-Einrichtung",s1_p:"Schritt-für-Schritt-Anleitung für Smart TV, Android TV, Fire TV, Apple-Geräte und TV-Boxen.",s2_h:"Technische Hilfe",s2_p:"Schnelle Unterstützung bei Player-Konfiguration, Playlist-Aktualisierung und Verbindungsfragen.",s3_h:"Verlängerung & Upgrade",s3_p:"Einfache Verlängerung oder Upgrade auf 2 Bildschirme vor Ablauf deines aktuellen Zeitraums.",sup_btn:"Support auf Telegram schreiben →",faq_k:"WISSENSWERTES",faq_h:"Häufig gestellte Fragen.",q1:"Welche Tarife sind verfügbar?",a1:"Wir bieten 3 Monate für €15, 12 Monate (1 Screen) für €25, 12 Monate (2 Screens) für €45 und 2 Jahre (24 Monate) für €50 an. Bitte vor Zahlung auf Telegram bestätigen.",q2:"Kann ich den Service zuerst testen?",a2:"Ja. Ein kostenloser 12-Stunden-Test steht zur Verfügung, damit du Sender, Qualität und Gerät vorab prüfen kannst.",q3:"Welche Geräte werden unterstützt?",a3:"Smart TVs (Samsung, LG, Android TV), Amazon Fire TV, Apple-Geräte (iPhone, iPad, Apple TV), Android-Geräte, TV-Boxen und Computer mit kompatiblen Player-Apps.",q4:"Welche Internetgeschwindigkeit wird empfohlen?",a4:"Für stabiles Streaming empfehlen wir mindestens 15–20 Mbit/s für HD/Full HD und 30+ Mbit/s für 4K-Streams, idealerweise per LAN oder starkem 5-GHz-WLAN.",q5:"Wie funktioniert die Installation?",a5:"Schreib uns auf Telegram dein Gerätemodell. Wir empfehlen eine passende Player-App und senden eine klare Schritt-für-Schritt-Anleitung.",q6:"Welche Zahlungsmethoden werden akzeptiert?",a6:"Wir akzeptieren Kryptowährung und Banküberweisung über Wise. Schreib uns auf Telegram für aktuelle Zahlungsdaten.",q7:"Wie verlängere ich mein Abonnement?",a7:"Melde dich vor Ablauf auf Telegram bei uns und wir verlängern deinen Zugang oder wechseln auf 2 Screens bzw. 2 Jahre.",q8:"Wie lautet die Rückerstattungsrichtlinie?",a8:"Da wir vor dem Kauf einen kostenlosen 12-Stunden-Test anbieten, teste bitte zuerst die Kompatibilität. Nach Aktivierung wird eine Rückerstattung nur geprüft, wenn ein bestätigtes technisches Problem unsererseits nicht innerhalb von 48 Stunden gelöst werden kann.",cta_k:"DEINE UNTERHALTUNG STARTET HIER",cta_h:"Bereit für <span class='gold'>EAGLES IPTV?</span>",cta_p:"Schreib unserem Team für deinen kostenlosen 12-Stunden-Test.",cta_btn:"Auf Telegram kontaktieren →",leg_priv:"Datenschutz",leg_terms:"Nutzungsbedingungen",leg_ref:"Rückerstattung",copy_l:"© 2026 EAGLES IPTV. Alle Rechte vorbehalten.",copy_r:"Premium-Unterhaltung weltweit.",tg_float:"TELEGRAM →",m_priv_t:"Datenschutzerklärung",m_priv_b:"<p>EAGLES IPTV respektiert deine Privatsphäre. Diese Website erfasst keine Zahlungskartendaten direkt. Informationen, die du über Telegram teilst, werden ausschließlich für Testzugänge, Einrichtung und Verlängerungen verwendet.</p><p>Deine Sprachauswahl wird lokal in deinem Browser (localStorage) gespeichert. Wir geben keine Kundendaten an Dritte weiter.</p>",m_terms_t:"Nutzungsbedingungen",m_terms_b:"<p>Abonnements gelten für die persönliche Nutzung entsprechend der im Tarif enthaltenen Bildschirmzahl (1 oder 2 Bildschirme). Eine gleichzeitige Nutzung über das Limit hinaus kann den Dienst unterbrechen.</p><p>Senderverfügbarkeit und Bildqualität hängen von Quellen, Player-App und Internetverbindung ab. Nutzer sind für die Einhaltung der jeweiligen lokalen Gesetze verantwortlich.</p>",m_ref_t:"Rückerstattungsrichtlinie",m_ref_b:"<p>Wir empfehlen jedem Kunden, vor dem Kauf den kostenlosen 12-Stunden-Test zu nutzen, um Gerät, Sender und Internetstabilität zu prüfen.</p><p>Aufgrund der digitalen Natur aktivierter Abonnements werden Rückerstattungen nur geprüft, wenn ein bestätigtes technisches Problem unsererseits nicht innerhalb von 48 Stunden behoben werden kann.</p>"},
+fr:{title:"EAGLES IPTV | Divertissement Premium Mondial",topbar:"✦ OFFRE SPÉCIALE <span>•</span> 12 MOIS 25 € <span>•</span> ESSAI GRATUIT 12H",brand_sub:"DIVERTISSEMENT PREMIUM",nav_how:"Comment ça marche",nav_cov:"Couverture",nav_pricing:"Tarifs",nav_rev:"Avis",nav_sup:"Support",nav_faq:"FAQ",nav_cta:"Contact →",hero_eyebrow:"LE NIVEAU SUPÉRIEUR DU DIVERTISSEMENT",hero_h1:"VOTRE MONDE.<br><span class='gold'>VOTRE ÉCRAN.</span><br>VOTRE EAGLES.",hero_p:"Découvrez le divertissement du monde entier. Profitez de la TV en direct, des grands événements sportifs, films et séries — en HD, Full HD et 4K.",hero_btn1:"Voir les offres <span>→</span>",hero_btn2:"Essai gratuit 12h",hero_note:"<b>20 000+ chaînes</b> · Sélection mondiale · Offre annuelle 25 €",hb_meta:"12 MOIS · OFFRE ANNUELLE",trust1:"Chaînes mondiales",trust2:"Options Ultra HD",trust3:"Essai gratuit",trust4:"Offre annuelle",how_k:"INSTALLATION SIMPLE",how_h:"Comment ça marche.",how_p:"Démarrez en trois étapes simples avec l'accompagnement direct de notre équipe.",st1_h:"Contactez-nous sur Telegram",st1_p:"Envoyez-nous un message sur Telegram en indiquant l'appareil que vous utilisez.",st2_h:"Recevez l'essai de 12h",st2_p:"Testez gratuitement les chaînes, le sport, les films et la qualité d'image pendant 12 heures.",st3_h:"Configurez & Activez",st3_p:"Suivez nos instructions rapides, choisissez votre formule et activez votre abonnement.",exp_k:"UNE DESTINATION. DES CHOIX INFINIS.",exp_h:"Le divertissement sans frontières.",exp_p:"De la télévision en direct aux sports, films et séries, profitez d'une vaste sélection internationale au même endroit.",f1_h:"TV en Direct Mondiale",f1_p:"Chaînes de nombreux pays couvrant actualités, divertissement, documentaires et jeunesse.",f2_h:"Sports en Direct",f2_p:"Suivez les plus grandes compétitions européennes de football et événements sportifs mondiaux.",f3_h:"Films & Séries",f3_p:"Vaste catalogue à la demande avec films, séries et options multilingues.",f4_h:"HD · Full HD · 4K",f4_p:"Qualité jusqu'en 4K selon la disponibilité des flux, votre appareil et votre connexion.",f5_h:"Option 2 Écrans",f5_p:"Regardez sur un écran ou choisissez notre formule annuelle 2 écrans en simultané.",f6_h:"Essai Gratuit de 12 Heures",f6_p:"Testez le service avant de choisir la formule qui vous convient le mieux.",cov_k:"PORTÉE MONDIALE",cov_h:"Couverture internationale.",cov_p:"Catégories de chaînes classées par pays et régions. Demandez-nous sur Telegram pour les chaînes spécifiques.",c1_h:"EUROPE & BALKANS",c1_p:"Albanie, Kosovo, Suisse, Pays-Bas, Belgique, Scandinavie et sports régionaux.",c2_h:"ROYAUME-UNI & IRLANDE",c2_p:"Sports en direct, divertissement, documentaires, infos et cinéma.",c3_h:"ALLEMAGNE · AUTRICHE · CH",c3_p:"TV germanophone en direct, Bundesliga, films et séries.",c4_h:"FRANCE & ITALIE",c4_p:"Chaînes françaises et italiennes en direct, championnats de foot et cinéma.",c5_h:"TURQUIE & INTERNATIONAL",c5_p:"Chaînes nationales turques, séries, sports et chaînes internationales.",c6_h:"USA · CANADA · MONDE",c6_p:"Divertissement nord-américain, grandes ligues, actualités et chaînes mondiales.",sp_k:"VIVEZ CHAQUE INSTANT",sp_h:"Pour l'amour du jeu.",sp_p:"Couverture football et sports des plus grandes compétitions mondiales. Disponibilité variable selon les chaînes.",l1_s:"Soirées européennes",l2_s:"Football anglais",l3_s:"Football espagnol",l4_s:"Football allemand",l5_s:"Football italien",l6_s:"Football français",l7_h:"EUROPA & CONFÉRENCE",l7_s:"Compétitions européennes",l8_h:"SPORTS MONDIAUX",l8_s:"Plus de sports dans le monde",dev_k:"REGARDEZ À VOTRE FAÇON",dev_h:"Conçu pour tous vos écrans.",dev_p:"Compatible avec les principaux lecteurs sur TV, smartphones et box streaming.",dev3:"APPAREILS APPLE",pr_k:"NOS ABONNEMENTS",pr_h:"Choisissez votre formule.",pr_p:"Commencez par un essai gratuit de 12 heures, puis sélectionnez l'offre adaptée.",p1_tag:"DÉCOUVERTE",p1_name:"3 Mois",p1_per:" / 3 MOIS",p1_sub:"1 écran · accès flexible",p1_b1:"20 000+ chaînes en direct",p1_b2:"Options HD / Full HD / 4K",p1_b3:"Films, séries & sports",p1_btn:"Commander 15 € →",p2_tag:"MEILLEURE OFFRE",p2_name:"12 Mois",p2_old:"40 € tarif standard",p2_per:" / AN",p2_sub:"1 écran · offre annuelle",p2_b1:"20 000+ chaînes mondiales",p2_b2:"Qualité HD / Full HD / 4K",p2_b3:"Essai gratuit 12h inclus",p2_b4:"Support installation & renouvellement",p2_btn:"Profiter de l'offre 25 € →",p3_tag:"MULTI-ÉCRANS",p3_name:"12 Mois · 2 Écrans",p3_per:" / AN",p3_sub:"2 écrans simultanément",p3_b1:"Regardez sur 2 appareils en même temps",p3_b2:"20 000+ chaînes & VOD",p3_b3:"Support HD / Full HD / 4K",p3_btn:"Commander 2 Écrans →",p4_tag:"LONGUE DURÉE",p4_name:"2 Ans (24 Mois)",p4_per:" / 2 ANS",p4_sub:"1 écran · 24 mois complets",p4_b1:"24 mois d'accès continu",p4_b2:"Catalogue complet chaînes & VOD",p4_b3:"Support Telegram prioritaire",p4_btn:"Commander 50 € →",pr_foot:"Paiements : cryptomonnaie et virement bancaire via Wise.<br>Contactez-nous sur Telegram pour l'essai, l'installation et les instructions.",rev_k:"AVIS CLIENTS",rev_h:"Apprécié dans le monde entier.",rev_p:"Retours de nos utilisateurs en Europe et au-delà.",r1_t:"\"Réponse rapide sur Telegram et instructions très claires pour ma Smart TV. J'ai testé 12h avant de prendre l'offre annuelle.\"",r2_t:"\"Excellente sélection de football européen et de chaînes internationales. Renouvellement fait en quelques minutes.\"",r3_t:"\"Nous utilisons le pack annuel 2 écrans sur Fire TV et Apple TV. Image fluide et support très réactif.\"",r4_t:"\"Bonne communication du début à la fin. Ils m'ont guidé étape par étape sur Android TV.\"",sup_k:"SUPPORT CLIENT",sup_h:"Une aide directe quand vous en avez besoin.",sup_p:"Contactez notre équipe sur Telegram pour la configuration, l'aide technique ou le renouvellement.",s1_h:"Configuration d'Appareils",s1_p:"Guide étape par étape pour Smart TV, Android TV, Fire TV, appareils Apple et TV Box.",s2_h:"Assistance Technique",s2_p:"Aide rapide pour le lecteur, la mise à jour de la liste et les réglages de connexion.",s3_h:"Renouvellements & Upgrades",s3_p:"Prolongation facile ou passage vers l'offre 2 écrans avant l'expiration de votre abonnement.",sup_btn:"Écrire au Support sur Telegram →",faq_k:"À SAVOIR",faq_h:"Questions fréquentes.",q1:"Quelles formules d'abonnement sont disponibles ?",a1:"Nous proposons 3 mois à 15 €, 12 mois (1 écran) à 25 €, 12 mois (2 écrans) à 45 € et 2 ans (24 mois) à 50 €. Contactez-nous sur Telegram pour confirmer.",q2:"Puis-je tester le service avant ?",a2:"Oui. Un essai gratuit de 12 heures est disponible pour vérifier les chaînes, la qualité et votre appareil.",q3:"Quels appareils sont compatibles ?",a3:"Smart TV (Samsung, LG, Android TV), Amazon Fire TV, appareils Apple (iPhone, iPad, Apple TV), Android, TV Box et ordinateurs via applications compatibles.",q4:"Quelle vitesse internet est recommandée ?",a4:"Nous recommandons au moins 15–20 Mbps pour la HD/Full HD et 30+ Mbps pour la 4K, idéalement par câble Ethernet ou Wi-Fi 5 GHz.",q5:"Comment se déroule l'installation ?",a5:"Envoyez-nous le modèle de votre appareil sur Telegram. Nous vous indiquons l'application compatible et les étapes simples d'activation.",q6:"Quels moyens de paiement sont acceptés ?",a6:"Nous acceptons les cryptomonnaies et le virement bancaire via Wise. Contactez-nous sur Telegram pour les instructions.",q7:"Comment renouveler mon abonnement ?",a7:"Écrivez-nous sur Telegram avant la fin de votre période pour prolonger ou passer à 2 écrans / 2 ans.",q8:"Quelle est votre politique de remboursement ?",a8:"Un essai gratuit de 12 heures étant offert avant l'achat, veuillez tester le service au préalable. Après activation, un remboursement n'est étudié qu'en cas de problème technique avéré non résolu sous 48 heures.",cta_k:"VOTRE DIVERTISSEMENT COMMENCE ICI",cta_h:"Prêt à rejoindre <span class='gold'>EAGLES IPTV ?</span>",cta_p:"Écrivez à notre équipe pour demander votre essai gratuit de 12 heures.",cta_btn:"Nous contacter sur Telegram →",leg_priv:"Confidentialité",leg_terms:"Conditions",leg_ref:"Remboursement",copy_l:"© 2026 EAGLES IPTV. Tous droits réservés.",copy_r:"Divertissement premium mondial.",tg_float:"TELEGRAM →",m_priv_t:"Politique de Confidentialité",m_priv_b:"<p>EAGLES IPTV respecte votre vie privée. Aucune donnée de carte bancaire n'est collectée sur ce site. Les informations partagées sur Telegram servent uniquement à l'essai, à l'installation et au renouvellement.</p><p>Votre choix de langue est enregistré localement dans votre navigateur (localStorage). Nous ne partageons aucune donnée avec des tiers.</p>",m_terms_t:"Conditions d'Utilisation",m_terms_b:"<p>Les abonnements sont destinés à un usage personnel selon le nombre d'écrans simultanés inclus (1 ou 2 écrans). Tout dépassement peut interrompre le flux.</p><p>La disponibilité des chaînes et la qualité dépendent des sources, de l'application utilisée et de votre connexion internet. Les utilisateurs doivent respecter les lois locales.</p>",m_ref_t:"Politique de Remboursement",m_ref_b:"<p>Nous recommandons à chaque client de demander l'essai gratuit de 12 heures avant tout achat afin de vérifier la compatibilité et la stabilité.</p><p>En raison du caractère numérique du service activé, un remboursement n'est envisagé que si un problème technique avéré de notre côté ne peut être résolu sous 48 heures.</p>"},
+it:{title:"EAGLES IPTV | Intrattenimento Premium Mondiale",topbar:"✦ OFFERTA SPECIALE <span>•</span> 12 MESI €25 <span>•</span> PROVA GRATUITA 12 ORE",brand_sub:"INTRATTENIMENTO PREMIUM",nav_how:"Come Funziona",nav_cov:"Copertura",nav_pricing:"Prezzi",nav_rev:"Recensioni",nav_sup:"Supporto",nav_faq:"FAQ",nav_cta:"Contatti →",hero_eyebrow:"IL NUOVO LIVELLO DI INTRATTENIMENTO",hero_h1:"IL TUO MONDO.<br><span class='gold'>IL TUO SCHERMO.</span><br>IL TUO EAGLES.",hero_p:"Scopri l'intrattenimento da tutto il mondo. Goditi TV in diretta, grandi eventi sportivi, film e serie — in qualità HD, Full HD e 4K.",hero_btn1:"Vedi i piani <span>→</span>",hero_btn2:"Prova gratuita 12 ore",hero_note:"<b>20.000+ canali</b> · Selezione mondiale · Offerta annuale €25",hb_meta:"12 MESI · OFFERTA ANNUALE",trust1:"Canali nel mondo",trust2:"Opzioni Ultra HD",trust3:"Prova gratuita",trust4:"Offerta annuale",how_k:"CONFIGURAZIONE SEMPLICE",how_h:"Come funziona.",how_p:"Inizia in tre semplici passaggi con l'assistenza diretta del nostro team.",st1_h:"Contattaci su Telegram",st1_p:"Inviaci un breve messaggio su Telegram indicando il dispositivo che utilizzi.",st2_h:"Ricevi la Prova 12 Ore",st2_p:"Testa gratuitamente canali, sport, film e qualità video per 12 ore.",st3_h:"Configura & Attiva",st3_p:"Segui le nostre istruzioni rapide, scegli il piano e attiva il tuo abbonamento.",exp_k:"UN'UNICA DESTINAZIONE. SCELTE INFINITE.",exp_h:"Intrattenimento senza confini.",exp_p:"Dalla TV in diretta allo sport, film e serie: un'ampia selezione internazionale in un unico posto.",f1_h:"TV in Diretta Mondiale",f1_p:"Canali da paesi di tutto il mondo tra notizie, intrattenimento, documentari e programmi per bambini.",f2_h:"Sport dal Vivo",f2_p:"Segui le principali competizioni calcistiche europee e gli eventi sportivi internazionali.",f3_h:"Film & Serie TV",f3_p:"Ampio catalogo on-demand con film, serie e opzioni multilingua.",f4_h:"HD · Full HD · 4K",f4_p:"Qualità fino al 4K ove disponibile, in base al flusso, al dispositivo e alla connessione.",f5_h:"Opzione 2 Schermi",f5_p:"Guarda su uno schermo o scegli il piano annuale 2 schermi per due dispositivi contemporaneamente.",f6_h:"Prova Gratuita 12 Ore",f6_p:"Prova prima il servizio per scegliere con tranquillità il piano più adatto a te.",cov_k:"COPERTURA GLOBALE",cov_h:"Copertura mondiale.",cov_p:"Categorie di canali organizzate per paese e regione. Scrivici su Telegram per disponibilità specifiche.",c1_h:"EUROPA & BALCANI",c1_p:"Albania, Kosovo, Svizzera, Paesi Bassi, Belgio, Scandinavia e sport regionali.",c2_h:"REGNO UNITO & IRLANDA",c2_p:"Sport dal vivo, intrattenimento, documentari, news e cinema.",c3_h:"GERMANIA · AUSTRIA · CH",c3_p:"TV in tedesco, Bundesliga, film e serie TV.",c4_h:"FRANCIA & ITALIA",c4_p:"Canali francesi e italiani in diretta, campionati di calcio e cinema.",c5_h:"TURCHIA & INTERNAZIONALE",c5_p:"Canali nazionali turchi, serie TV, sport e flussi internazionali.",c6_h:"USA · CANADA · MONDO",c6_p:"Intrattenimento nordamericano, grandi leghe, news e canali mondiali.",sp_k:"VIVI OGNI MOMENTO",sp_h:"Per l'amore del gioco.",sp_p:"Copertura di calcio e sport dalle migliori competizioni mondiali. La disponibilità varia per canale.",l1_s:"Notti europee",l2_s:"Calcio inglese",l3_s:"Calcio spagnolo",l4_s:"Calcio tedesco",l5_s:"Calcio italiano",l6_s:"Calcio francese",l7_h:"EUROPA & CONFERENCE",l7_s:"Competizioni europee",l8_h:"SPORT MONDIALI",l8_s:"Altri sport dal mondo",dev_k:"GUARDA COME VUOI",dev_h:"Creato per i tuoi schermi.",dev_p:"Compatibile con le principali app player su TV, smartphone e box streaming.",dev3:"DISPOSITIVI APPLE",pr_k:"PIANI DI ABBONAMENTO",pr_h:"Scegli il tuo piano.",pr_p:"Inizia con una prova gratuita di 12 ore, poi scegli il pacchetto adatto alle tue esigenze.",p1_tag:"BASE",p1_name:"3 Mesi",p1_per:" / 3 MESI",p1_sub:"1 schermo · accesso flessibile",p1_b1:"20.000+ canali live",p1_b2:"Opzioni HD / Full HD / 4K",p1_b3:"Film, serie & sport",p1_btn:"Ordina €15 →",p2_tag:"MIGLIOR OFFERTA",p2_name:"12 Mesi",p2_old:"€40 prezzo standard",p2_per:" / ANNO",p2_sub:"1 schermo · offerta annuale",p2_b1:"20.000+ canali mondiali",p2_b2:"Qualità HD / Full HD / 4K",p2_b3:"Prova gratuita 12 ore inclusa",p2_b4:"Supporto setup & rinnovo",p2_btn:"Richiedi €25 →",p3_tag:"MULTI-SCHERMO",p3_name:"12 Mesi · 2 Schermi",p3_per:" / ANNO",p3_sub:"2 schermi contemporaneamente",p3_b1:"Guarda su 2 dispositivi insieme",p3_b2:"20.000+ canali & VOD",p3_b3:"Supporto HD / Full HD / 4K",p3_btn:"Ordina 2 Schermi →",p4_tag:"LUNGO TERMINE",p4_name:"2 Anni (24 Mesi)",p4_per:" / 2 ANNI",p4_sub:"1 schermo · 24 mesi completi",p4_b1:"24 mesi di accesso continuo",p4_b2:"Catalogo completo canali & VOD",p4_b3:"Supporto Telegram prioritario",p4_btn:"Ordina €50 →",pr_foot:"Pagamenti: criptovalute e bonifico bancario tramite Wise.<br>Contattaci su Telegram per prova, configurazione e istruzioni di pagamento.",rev_k:"RECENSIONI CLIENTI",rev_h:"Scelto da spettatori in tutto il mondo.",rev_p:"Impressioni di clienti in Europa e nel mondo.",r1_t:"\"Risposta veloce su Telegram e istruzioni chiare per la mia Smart TV. Ho provato le 12 ore gratuite e poi ho preso l'annuale.\"",r2_t:"\"Ottima scelta di calcio europeo e canali internazionali. Il rinnovo è stato rapido e semplice.\"",r3_t:"\"Usiamo il piano annuale 2 schermi a casa su Fire TV e Apple TV. Qualità fluida e assistenza sempre disponibile.\"",r4_t:"\"Comunicazione ottima dall'inizio alla fine. Mi hanno guidato passo passo su Android TV.\"",sup_k:"SUPPORTO CLIENTI",sup_h:"Aiuto diretto quando serve.",sup_p:"Scrivi al nostro team su Telegram per configurazione, supporto tecnico o rinnovi.",s1_h:"Configurazione Dispositivi",s1_p:"Guida passo passo per Smart TV, Android TV, Fire TV, dispositivi Apple e TV Box.",s2_h:"Assistenza Tecnica",s2_p:"Aiuto rapido per impostazione app, aggiornamento lista e verifica connessione.",s3_h:"Rinnovi & Upgrade",s3_p:"Rinnovo facile o passaggio al piano 2 schermi prima della scadenza.",sup_btn:"Scrivi al Supporto su Telegram →",faq_k:"DA SAPERE",faq_h:"Domande frequenti.",q1:"Quali piani di abbonamento sono disponibili?",a1:"Offriamo 3 mesi a €15, 12 mesi (1 schermo) a €25, 12 mesi (2 schermi) a €45 e 2 anni (24 mesi) a €50. Contattaci su Telegram per confermare prima del pagamento.",q2:"Posso testare il servizio prima?",a2:"Sì. Offriamo una prova gratuita di 12 ore per verificare canali, qualità e compatibilità del dispositivo.",q3:"Quali dispositivi sono supportati?",a3:"Smart TV (Samsung, LG, Android TV), Amazon Fire TV, dispositivi Apple (iPhone, iPad, Apple TV), Android, TV Box e computer con app compatibili.",q4:"Quale velocità internet è consigliata?",a4:"Consigliamo almeno 15–20 Mbps per HD/Full HD e 30+ Mbps per il 4K, preferibilmente via cavo Ethernet o Wi-Fi 5 GHz.",q5:"Come funziona l'installazione?",a5:"Scrivici su Telegram il modello del tuo dispositivo. Ti consigliamo un'app compatibile e inviamo istruzioni chiare passo passo.",q6:"Quali metodi di pagamento accettate?",a6:"Accettiamo criptovalute e bonifico bancario tramite Wise. Contattaci su Telegram per i dettagli.",q7:"Come rinnovo l'abbonamento?",a7:"Scrivici su Telegram prima della scadenza per prolungare l'accesso o passare a 2 schermi o 2 anni.",q8:"Qual è la politica di rimborso?",a8:"Poiché offriamo una prova gratuita di 12 ore prima dell'acquisto, ti invitiamo a testare prima il servizio. Dopo l'attivazione, il rimborso è valutato solo in caso di problema tecnico verificato non risolto entro 48 ore.",cta_k:"IL TUO INTRATTENIMENTO INIZIA QUI",cta_h:"Pronto a unirti a <span class='gold'>EAGLES IPTV?</span>",cta_p:"Scrivi al nostro team per richiedere la prova gratuita di 12 ore.",cta_btn:"Contattaci su Telegram →",leg_priv:"Privacy Policy",leg_terms:"Termini di Servizio",leg_ref:"Rimborsi",copy_l:"© 2026 EAGLES IPTV. Tutti i diritti riservati.",copy_r:"Intrattenimento premium mondiale.",tg_float:"TELEGRAM →",m_priv_t:"Privacy Policy",m_priv_b:"<p>EAGLES IPTV rispetta la tua privacy. Questo sito non raccoglie dati di carte di pagamento. Le informazioni condivise su Telegram sono usate solo per la prova, la configurazione e il rinnovo.</p><p>La lingua scelta viene salvata localmente nel browser (localStorage). Non condividiamo i dati dei clienti con terze parti.</p>",m_terms_t:"Termini di Servizio",m_terms_b:"<p>Gli abbonamenti sono destinati a uso personale nel limite degli schermi simultanei inclusi nel piano scelto (1 o 2 schermi). Il superamento del limite può interrompere la visione.</p><p>La disponibilità dei canali e la qualità dipendono dalle sorgenti, dall'app usata e dalla connessione internet. Gli utenti sono responsabili del rispetto delle leggi locali.</p>",m_ref_t:"Politica di Rimborso",m_ref_b:"<p>Invitiamo ogni cliente a richiedere la prova gratuita di 12 ore prima dell'acquisto per verificare dispositivo, canali e stabilità della rete.</p><p>Data la natura digitale del servizio attivato, eventuali rimborsi sono valutati solo in presenza di un problema tecnico verificato da parte nostra non risolto entro 48 ore.</p>"}
+};
+let curLang="en";
+function setLang(l){curLang=T[l]?l:"en";const d=T[curLang];document.documentElement.lang=curLang;document.title=d.title;document.querySelectorAll("[data-t]").forEach(e=>{if(d[e.dataset.t])e.textContent=d[e.dataset.t]});document.querySelectorAll("[data-h]").forEach(e=>{if(d[e.dataset.h])e.innerHTML=d[e.dataset.h]});document.getElementById("langSwitcher").value=curLang;try{localStorage.setItem("eagles_lang",curLang)}catch(x){}}
+document.getElementById("langSwitcher").addEventListener("change",e=>setLang(e.target.value));
+(function(){let s="en";try{s=localStorage.getItem("eagles_lang")||"en"}catch(x){}setLang(s)})();
+function toggleMenu(){document.getElementById("mobileMenu").classList.toggle("open")}
+function closeMenu(){document.getElementById("mobileMenu").classList.remove("open")}
+document.addEventListener("click",e=>{const m=document.getElementById("mobileMenu"),h=document.getElementById("siteHeader");if(m.classList.contains("open")&&!h.contains(e.target))closeMenu()});
+function openModal(k){const d=T[curLang]||T.en;document.getElementById("modalTitle").textContent=d["m_"+k+"_t"];document.getElementById("modalBody").innerHTML=d["m_"+k+"_b"];document.getElementById("legalModal").classList.add("open")}
+function closeModal(){document.getElementById("legalModal").classList.remove("open")}
+document.getElementById("legalModal").addEventListener("click",e=>{if(e.target.id==="legalModal")closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeMenu();closeModal()}});
+</script>
 </body>
 </html>
