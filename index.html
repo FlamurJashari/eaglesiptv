@@ -118,9 +118,42 @@ footer{padding:38px 0 28px;background:#070809}.footer-row{display:flex;align-ite
 .toolkit select,.toolkit input,#trialForm select{display:block;color-scheme:dark;width:100%;min-width:0;padding:13px;border:1px solid #514631;border-radius:10px;background:#101115;color:white;font-size:16px;margin-top:6px}
 #pictures{display:flex;overflow:auto;gap:16px}#pictures img{max-width:85%;object-fit:contain}
 .ended #chatQuick button:nth-child(2){display:none}.ended .trustgrid{grid-template-columns:repeat(3,1fr)}
+[hidden],.ended :is(.topbar,.hero-badge,.trust:last-child,.hero-note,.cd-wrap,.p-save,.p-old,[data-t=pr_k],[data-t=pr_p],[data-t=cta_p]),.chat-dot{display:none!important}
+.controls,.help{margin:22px auto 38px;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;color:#eee;text-align:center}
+.help{max-width:680px;line-height:1.65}
+.controls label{display:flex;align-items:center;gap:12px}
+.controls :is(input,select){background:#141619;color:#fff;border:1px solid #665435;border-radius:10px;padding:12px;font-size:16px;min-width:0;max-width:100%}
+.controls input{width:350px}.controls a,.controls output{color:#ebcd8c}
+.hero-actions button{order:-1}.hero-note{display:none}
+.skip{position:fixed;left:-999px;z-index:9999}.skip:focus{left:10px;top:10px;background:#fff;color:#111;padding:16px}
+:focus-visible{outline:3px solid #ffdc93!important;outline-offset:3px}
+.dock{display:none}.modal-box p{color:#ccc;line-height:1.6;margin-bottom:10px}
+.app-pill{cursor:pointer}.app-pill:hover{border-color:var(--gold)}
+.price-grid .p-card{min-width:0;overflow-wrap:anywhere}
+.p-card.featured{order:-1}.p-card:nth-child(4),.p-card:nth-child(5){order:-1}
+@media(max-width:760px){
+.dock{position:fixed;bottom:0;inset-inline:0;display:flex;background:#0d0f12f7;z-index:95;align-items:center;justify-content:space-evenly;padding:7px 4px calc(7px + env(safe-area-inset-bottom));border-top:1px solid #584829}
+.dock>*{font-size:12px;color:#fff;text-align:center;flex:1;overflow-wrap:anywhere;padding:11px 2px}
+.dock button{background:#e8c785;color:#100e09;font-weight:700;flex:1.4;border:0;border-radius:8px}
+.chat-fab{bottom:calc(80px + env(safe-area-inset-bottom))}.chat-box{bottom:calc(132px + env(safe-area-inset-bottom));max-height:calc(100dvh - 150px - env(safe-area-inset-bottom));overflow:auto}
+footer{padding-bottom:130px}.hero{padding:40px 0;min-height:530px}.hero h1{font-size:clamp(33px,10.2vw,58px);overflow-wrap:anywhere}
+.hero-actions .btn{width:100%;min-height:46px}.nav-cta{display:none}
+.controls{gap:10px}.controls label{flex-direction:column;flex:1}.controls select{width:100%}.controls button{width:100%}
+section{padding:44px 0}.p-card{flex:1 1 100%}.p-card .btn{white-space:normal}
+#chatInput{font-size:16px}.ended .trustgrid{grid-template-columns:1fr 1fr 1fr}
+.topbar{letter-spacing:0;font-size:11px;flex-wrap:wrap}.map-labels{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html{scroll-padding-block:90px 112px;scroll-behavior:auto}section{scroll-margin-top:0!important}.modal-bg{z-index:1500!important}
+#matches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px;max-height:310px;overflow:auto;margin-bottom:18px}#matches a{border:1px solid #483d2b;padding:12px;color:#f5dfa1;border-radius:12px}
+#pictures img{width:340px;max-width:72vw;border-radius:15px}video{width:100%;margin-top:20px}#extras{padding:12px;border:1px solid #514631;border-radius:12px;overflow-wrap:anywhere}
+#extras button,#trialForm button,#chatForm button{margin-top:9px}#chatForm small,#trialForm small{display:block;color:#ccc;margin-top:6px}
+@media(max-width:760px){.chat-fab{display:none}.dock button:last-child{background:transparent;color:white;flex:1}}
 </style>
-</head>
-<body>
+<link rel="manifest" href="/app.webmanifest"><link rel="preload" as="image" href="https://eaglesiptv.com.ng/hero-bg.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"EAGLES IPTV","url":"https://eaglesiptv.com.ng/"}</script>
+<link rel="alternate" hreflang="sq" href="https://eaglesiptv.com.ng/sq/"><link rel="alternate" hreflang="en" href="https://eaglesiptv.com.ng/en/"><link rel="alternate" hreflang="de" href="https://eaglesiptv.com.ng/de/"><link rel="alternate" hreflang="fr" href="https://eaglesiptv.com.ng/fr/"><link rel="alternate" hreflang="it" href="https://eaglesiptv.com.ng/it/"><link rel="alternate" hreflang="tr" href="https://eaglesiptv.com.ng/tr/"><link rel="alternate" hreflang="x-default" href="https://eaglesiptv.com.ng/"></head>
+<body><a href="#home" class="skip" data-v="9"></a><nav class="dock"><a href="#pricing" data-t="nav_pricing"></a><button onclick="openTrialModal()" data-t="hero_btn2"></button><a href="#account" data-word="0"></a><button onclick="document.getElementById('chatToggle').click()" data-v="7"></button></nav>
 <div class="topbar"><span data-t="tb_txt">✦ OFFER ENDS DEC 31 · 12 MONTHS €25</span><span class="tb-timer" id="tbCd">00d 00h 00m 00s</span></div>
 <header id="siteHeader"><div class="wrap nav">
   <a class="brand" href="#home"><img src="https://eaglesiptv.com.ng/eagles-logo.PNG" onerror="this.onerror=null;this.src='https://eaglesiptv.com.ng/eagles-logo.png'" width="50" height="50" decoding="async" alt="EAGLES IPTV Logo"><span><strong>EAGLES IPTV</strong><small data-t="brand_sub">PREMIUM ENTERTAINMENT</small></span></a>
@@ -136,12 +169,23 @@ footer{padding:38px 0 28px;background:#070809}.footer-row{display:flex;align-ite
   <div class="eyebrow" data-t="hero_eyebrow">THE NEXT LEVEL OF ENTERTAINMENT</div>
   <h1 data-h="hero_h1">YOUR WORLD.<br><span class="gold">YOUR SCREEN.</span><br>YOUR EAGLES.</h1>
   <p data-t="hero_p">Discover entertainment from around the world. Enjoy live television, major sporting events, movies and series — with HD, Full HD and 4K quality options.</p>
-  <div class="hero-actions"><a class="btn" href="#pricing" data-h="hero_btn1">View plans <span>→</span></a><button type="button" class="btn btn-outline" onclick="openTrialModal()" data-t="hero_btn2">12-hour free trial</button></div>
+  <div class="hero-actions"><a class="btn btn-outline" href="#pricing" data-h="hero_btn1">View plans <span>→</span></a><button type="button" class="btn" onclick="openTrialModal()" data-t="hero_btn2">12-hour free trial</button></div>
   <div class="hero-note" data-h="hero_note"><b>channels</b> · Worldwide selection · Offer until Dec 31</div>
 </div></div>
 <aside class="hero-badge"><img src="https://eaglesiptv.com.ng/eagles-logo.PNG" onerror="this.onerror=null;this.src='https://eaglesiptv.com.ng/eagles-logo.png'" width="84" height="84" loading="lazy" decoding="async" alt="EAGLES IPTV Crest"><div class="hb-brand">EAGLES IPTV</div><div class="hb-sub" data-t="brand_sub">PREMIUM ENTERTAINMENT</div><div class="hb-line"></div><div class="hb-price">€25</div><div class="hb-meta" data-t="hb_meta">12 MONTHS · UNTIL DEC 31</div></aside>
 </section>
 <div class="trustbar"><div class="wrap trustgrid"><div class="trust"><strong>LIVE</strong><span data-t="trust1">Channels worldwide</span></div><div class="trust"><strong>4K</strong><span data-t="trust2">Ultra HD options</span></div><div class="trust"><strong>12H</strong><span data-t="trust3">Free trial</span></div><div class="trust"><strong>€25</strong><span data-t="trust4">Annual offer</span></div></div></div>
+<section class="pricing" id="pricing"><div class="wrap"><div class="section-head"><div class="kicker" data-t="pr_k">LIMITED OFFER UNTIL DEC 31</div><h2 data-t="pr_h">Choose your plan.</h2><p data-t="pr_p">Start with a 12-hour free trial, then lock in the year-end discount before December 31.</p></div>
+<div class="cd-wrap"><div class="cd-title" data-t="cd_title">OFFER ENDS DECEMBER 31</div><div class="cd-grid" id="cdGrid"><div class="cd-unit"><b id="cdD">00</b><span data-t="cd_d">Days</span></div><div class="cd-unit"><b id="cdH">00</b><span data-t="cd_h">Hours</span></div><div class="cd-unit"><b id="cdM">00</b><span data-t="cd_m">Minutes</span></div><div class="cd-unit"><b id="cdS">00</b><span data-t="cd_s">Seconds</span></div></div><div class="cd-expired" id="cdExpired" data-t="cd_end">Year-end countdown finished — contact us on Telegram for current offers.</div></div>
+<div class="controls"><label><span data-word="7"></span><select id="count"><option value="0" data-v="0"></option><option>1</option><option>2</option></select></label><label><span data-v="1"></span><select id="months"><option value="0" data-v="0"></option><option>3</option><option>6</option><option>12</option><option>24</option></select></label><button id="resetPrice" data-v="10" class="btn btn-outline"></button></div><div id="campaign" class="help" hidden></div><div class="price-grid">
+  <div class="p-card"><div class="p-top"><span class="p-tag" data-t="p1_tag">3 MONTHS</span><span class="p-save">-17%</span></div><h3 class="p-name" data-t="p1_name">3 Months · 1 Screen</h3><div class="p-old">€18</div><div class="p-val">€15<small data-t="p1_per"> / 3 MO</small></div><div class="p-sub" data-t="p1_sub">€5.00/mo · flexible access</div><div class="p-div"></div><ul class="p-list"><li data-t="p1_b1">live channels</li><li data-t="p1_b2">HD / Full HD / 4K options</li><li data-t="p1_b3">Sports, movies &amp; series</li></ul><a class="btn btn-outline" data-tg="p1" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener" data-t="p1_btn">Order €15 Plan →</a></div>
+  <div class="p-card"><div class="p-top"><span class="p-tag" data-t="p2_tag">6 MONTHS</span><span class="p-save">-20%</span></div><h3 class="p-name" data-t="p2_name">6 Months · 1 Screen</h3><div class="p-old">€25</div><div class="p-val">€20<small data-t="p2_per"> / 6 MO</small></div><div class="p-sub" data-t="p2_sub">€3.33/mo · half-year plan</div><div class="p-div"></div><ul class="p-list"><li data-t="p2_b1">live channels</li><li data-t="p2_b2">HD / Full HD / 4K options</li><li data-t="p2_b3">Sports, movies &amp; series</li></ul><a class="btn btn-outline" data-tg="p2" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener" data-t="p2_btn">Order €20 Plan →</a></div>
+  <div class="p-card featured"><div class="p-top"><span class="p-tag" data-t="p3_tag">BEST OFFER</span><span class="p-save">-37.5%</span></div><h3 class="p-name" data-t="p3_name">12 Months · 1 Screen</h3><div class="p-old">€40</div><div class="p-val">€25<small data-t="p3_per"> / YEAR</small></div><div class="p-sub" data-t="p3_sub">€2.08/mo · save €15</div><div class="p-div"></div><ul class="p-list"><li data-t="p3_b1">worldwide channels</li><li data-t="p3_b2">HD / Full HD / 4K quality</li><li data-t="p3_b3">12-hour free trial included</li><li data-t="p3_b4">Setup &amp; renewal support</li></ul><a class="btn" data-tg="p3" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener" data-t="p3_btn">Claim €25 Offer →</a></div>
+  <div class="p-card"><div class="p-top"><span class="p-tag" data-t="p4_tag">2 SCREENS</span><span class="p-save">-44%</span></div><h3 class="p-name" data-t="p4_name">12 Months · 2 Screens</h3><div class="p-old">€80</div><div class="p-val">€45<small data-t="p4_per"> / YEAR</small></div><div class="p-sub" data-t="p4_sub">€1.88/screen/mo · save €35</div><div class="p-div"></div><ul class="p-list"><li data-t="p4_b1">Watch on 2 devices simultaneously</li><li data-t="p4_b2">channels &amp; VOD</li><li data-t="p4_b3">HD / Full HD / 4K support</li></ul><a class="btn btn-outline" data-tg="p4" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener" data-t="p4_btn">Order 2 Screens →</a></div>
+  <div class="p-card"><div class="p-top"><span class="p-tag" data-t="p5_tag">2 YEARS</span><span class="p-save">-44%</span></div><h3 class="p-name" data-t="p5_name">24 Months · 1 Screen</h3><div class="p-old">€80</div><div class="p-val">€45<small data-t="p5_per"> / 2 YRS</small></div><div class="p-sub" data-t="p5_sub">€1.88/mo · save €35</div><div class="p-div"></div><ul class="p-list"><li data-t="p5_b1">24 months uninterrupted access</li><li data-t="p5_b2">Full channel &amp; VOD catalog</li><li data-t="p5_b3">Priority Telegram support</li></ul><a class="btn btn-outline" data-tg="p5" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener" data-t="p5_btn">Order €45 Plan →</a></div>
+</div>
+<div class="price-foot" data-h="pr_foot">Payment options: cryptocurrency and bank transfer via Wise.<br>Contact us on Telegram for trial access, setup guidance and payment instructions.</div>
+</div></section>
 <section id="how"><div class="wrap"><div class="section-head"><div class="kicker" data-t="how_k">SIMPLE SETUP</div><h2 data-t="how_h">How it works.</h2><p data-t="how_p">Get started in three simple steps with direct guidance from our team.</p></div>
 <div class="steps-grid">
   <div class="step-card"><span class="step-num">01</span><h3 data-t="st1_h">Choose Your Player</h3><p data-t="st1_p">Request the 12-hour free trial with your IBO Player or Smart IPTV details.</p></div>
@@ -158,7 +202,7 @@ footer{padding:38px 0 28px;background:#070809}.footer-row{display:flex;align-ite
   <article class="feature"><div class="ico">◷</div><h3 data-t="f6_h">12-Hour Free Trial</h3><p data-t="f6_p">Try the service first before choosing the subscription plan that fits you best.</p></article>
 </div></div></section>
 <section class="coverage" id="coverage"><div class="wrap"><div class="section-head"><div class="kicker" data-t="cov_k">GLOBAL REACH</div><h2 data-t="cov_h">Worldwide coverage.</h2><p data-t="cov_p">International channel categories organized by country and region. Ask us on Telegram for specific channel availability.</p></div>
-<div class="map-box">
+<div class="controls"><input id="lookup" type="search" maxlength="64"><output id="found" aria-live="polite"></output><a id="ask" target="_blank" rel="noopener" data-v="4"></a></div><div id="matches"></div><div class="map-box">
   <div class="map-stage" id="worldMapWrap">
     <canvas id="worldMapCanvas" aria-label="Worldwide server coverage map"></canvas>
   </div>
@@ -194,35 +238,20 @@ footer{padding:38px 0 28px;background:#070809}.footer-row{display:flex;align-ite
 <div class="apps-box">
   <div class="apps-lbl" data-t="apps_lbl">RECOMMENDED PLAYER APPS</div>
   <div class="apps-pills">
-    <button type="button" class="app-pill main" onclick="openTrialModal('ibo')">✦ IBO Player / IBO Pro</button>
-    <button type="button" class="app-pill main" onclick="openTrialModal('smartiptv')">✦ Smart IPTV (iptv.app)</button>
-    <span class="app-pill">TiviMate</span>
-    <span class="app-pill">IPTV Smarters</span>
-    <span class="app-pill">Hot IPTV</span>
+<button type="button" class="app-pill" onclick="openTrialModal('IBO Player')">IBO Player</button><button type="button" class="app-pill" onclick="openTrialModal('IBO Player Pro')">IBO Player Pro</button><button type="button" class="app-pill" onclick="openTrialModal('IBO Pro Player')">IBO Pro Player</button><button type="button" class="app-pill" onclick="openTrialModal('Smart IPTV')">Smart IPTV</button><button type="button" class="app-pill" onclick="openTrialModal('TiviMate')">TiviMate</button><button type="button" class="app-pill" onclick="openTrialModal('IPTV Smarters')">IPTV Smarters</button><button type="button" class="app-pill" onclick="openTrialModal('Hot IPTV')">Hot IPTV</button><button type="button" class="app-pill" onclick="openTrialModal('VLC')">VLC</button>
   </div>
 </div>
 </div></section>
-<section class="pricing" id="pricing"><div class="wrap"><div class="section-head"><div class="kicker" data-t="pr_k">LIMITED OFFER UNTIL DEC 31</div><h2 data-t="pr_h">Choose your plan.</h2><p data-t="pr_p">Start with a 12-hour free trial, then lock in the year-end discount before December 31.</p></div>
-<div class="cd-wrap"><div class="cd-title" data-t="cd_title">OFFER ENDS DECEMBER 31</div><div class="cd-grid" id="cdGrid"><div class="cd-unit"><b id="cdD">00</b><span data-t="cd_d">Days</span></div><div class="cd-unit"><b id="cdH">00</b><span data-t="cd_h">Hours</span></div><div class="cd-unit"><b id="cdM">00</b><span data-t="cd_m">Minutes</span></div><div class="cd-unit"><b id="cdS">00</b><span data-t="cd_s">Seconds</span></div></div><div class="cd-expired" id="cdExpired" data-t="cd_end">Year-end countdown finished — contact us on Telegram for current offers.</div></div>
-<div class="price-grid">
-  <div class="p-card"><div class="p-top"><span class="p-tag" data-t="p1_tag">3 MONTHS</span><span class="p-save">-17%</span></div><h3 class="p-name" data-t="p1_name">3 Months · 1 Screen</h3><div class="p-old">€18</div><div class="p-val">€15<small data-t="p1_per"> / 3 MO</small></div><div class="p-sub" data-t="p1_sub">€5.00/mo · flexible access</div><div class="p-div"></div><ul class="p-list"><li data-t="p1_b1">live channels</li><li data-t="p1_b2">HD / Full HD / 4K options</li><li data-t="p1_b3">Sports, movies &amp; series</li></ul><a class="btn btn-outline" data-tg="p1" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener" data-t="p1_btn">Order €15 Plan →</a></div>
-  <div class="p-card"><div class="p-top"><span class="p-tag" data-t="p2_tag">6 MONTHS</span><span class="p-save">-20%</span></div><h3 class="p-name" data-t="p2_name">6 Months · 1 Screen</h3><div class="p-old">€25</div><div class="p-val">€20<small data-t="p2_per"> / 6 MO</small></div><div class="p-sub" data-t="p2_sub">€3.33/mo · half-year plan</div><div class="p-div"></div><ul class="p-list"><li data-t="p2_b1">live channels</li><li data-t="p2_b2">HD / Full HD / 4K options</li><li data-t="p2_b3">Sports, movies &amp; series</li></ul><a class="btn btn-outline" data-tg="p2" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener" data-t="p2_btn">Order €20 Plan →</a></div>
-  <div class="p-card featured"><div class="p-top"><span class="p-tag" data-t="p3_tag">BEST OFFER</span><span class="p-save">-37.5%</span></div><h3 class="p-name" data-t="p3_name">12 Months · 1 Screen</h3><div class="p-old">€40</div><div class="p-val">€25<small data-t="p3_per"> / YEAR</small></div><div class="p-sub" data-t="p3_sub">€2.08/mo · save €15</div><div class="p-div"></div><ul class="p-list"><li data-t="p3_b1">worldwide channels</li><li data-t="p3_b2">HD / Full HD / 4K quality</li><li data-t="p3_b3">12-hour free trial included</li><li data-t="p3_b4">Setup &amp; renewal support</li></ul><a class="btn" data-tg="p3" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener" data-t="p3_btn">Claim €25 Offer →</a></div>
-  <div class="p-card"><div class="p-top"><span class="p-tag" data-t="p4_tag">2 SCREENS</span><span class="p-save">-44%</span></div><h3 class="p-name" data-t="p4_name">12 Months · 2 Screens</h3><div class="p-old">€80</div><div class="p-val">€45<small data-t="p4_per"> / YEAR</small></div><div class="p-sub" data-t="p4_sub">€1.88/screen/mo · save €35</div><div class="p-div"></div><ul class="p-list"><li data-t="p4_b1">Watch on 2 devices simultaneously</li><li data-t="p4_b2">channels &amp; VOD</li><li data-t="p4_b3">HD / Full HD / 4K support</li></ul><a class="btn btn-outline" data-tg="p4" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener" data-t="p4_btn">Order 2 Screens →</a></div>
-  <div class="p-card"><div class="p-top"><span class="p-tag" data-t="p5_tag">2 YEARS</span><span class="p-save">-44%</span></div><h3 class="p-name" data-t="p5_name">24 Months · 1 Screen</h3><div class="p-old">€80</div><div class="p-val">€45<small data-t="p5_per"> / 2 YRS</small></div><div class="p-sub" data-t="p5_sub">€1.88/mo · save €35</div><div class="p-div"></div><ul class="p-list"><li data-t="p5_b1">24 months uninterrupted access</li><li data-t="p5_b2">Full channel &amp; VOD catalog</li><li data-t="p5_b3">Priority Telegram support</li></ul><a class="btn btn-outline" data-tg="p5" href="https://t.me/iptvcheckeralb" target="_blank" rel="noopener" data-t="p5_btn">Order €45 Plan →</a></div>
-</div>
-<div class="price-foot" data-h="pr_foot">Payment options: cryptocurrency and bank transfer via Wise.<br>Contact us on Telegram for trial access, setup guidance and payment instructions.</div>
-</div></section>
 <section id="account"><div class="wrap toolkit">
 <div><div class="kicker">EAGLES IPTV · 01</div><h2 data-word="0"></h2><p data-word="5"></p>
-<form id="planForm"><label><span data-word="6"></span><input type="date" id="expires" required></label><label><span data-word="7"></span><select id="screens"><option>1</option><option>2</option></select></label>
+<div hidden id="extras"></div><form id="planForm"><label><span data-word="6"></span><input type="date" id="expires" required></label><label><span data-word="7"></span><select id="screens"><option>1</option><option>2</option></select></label>
 <button class="btn" data-word="8"></button><button type="button" class="btn btn-outline" id="clearPlan" data-word="9"></button></form>
-<output id="remaining" aria-live="polite"></output><a id="renewPlan" target="_blank" rel="noopener" data-word="11"></a> ↗</div>
-<div><div class="kicker">EAGLES IPTV · 02</div><h2 data-t="s1_h">Setup</h2><label><span data-word="1"></span><select id="guideDevice"></select></label><ol id="instructions"></ol>
-<button class="btn" onclick="openTrialModal()" data-t="hero_btn2"></button></div></div></section>
+<button class="btn btn-outline" id="calendar" data-v="11"></button><output id="remaining" aria-live="polite"></output><a id="renewPlan" target="_blank" rel="noopener" data-word="11"></a> ↗</div>
+<div><div class="kicker">EAGLES IPTV · 02</div><h2 data-t="s1_h">Setup</h2><label><span data-word="1"></span><select id="guideDevice"></select></label><ol id="instructions"></ol><p data-v="8"></p>
+<button class="btn" onclick="openTrialModal('guide')" data-t="hero_btn2"></button></div></div></section>
 <section hidden id="shots"><div class="wrap"><h2 data-word="17"></h2><div id="pictures"></div></div></section>
 <section class="support" id="support"><div class="wrap"><div class="section-head"><div class="kicker" data-t="sup_k">CUSTOMER SUPPORT</div><h2 data-t="sup_h">Direct help when you need it.</h2><p data-t="sup_p">Reach our team directly on Telegram for setup, technical questions or subscription renewals.</p></div>
-<div class="sup-grid">
+<p class="help" data-v="14"></p><div class="sup-grid">
   <div class="sup-card"><h3 data-t="s1_h">Device Setup</h3><p data-t="s1_p">Step-by-step installation guidance for Smart TV, Android TV, Fire TV, Apple devices and TV Boxes.</p></div>
   <div class="sup-card"><h3 data-t="s2_h">Technical Help</h3><p data-t="s2_p">Quick assistance with player configuration, playlist refresh and connection troubleshooting.</p></div>
   <div class="sup-card"><h3 data-t="s3_h">Renewals &amp; Upgrades</h3><p data-t="s3_p">Easy subscription renewal or upgrade to 2 screens before your current period ends.</p></div>
@@ -254,9 +283,8 @@ footer{padding:38px 0 28px;background:#070809}.footer-row{display:flex;align-ite
     <p class="tf-sub" data-t="tm_sub">Enter your details and choose your player app to activate your free 12-hour test.</p>
 
     <form id="trialForm">
-<label><span data-word="1"></span><select id="trialDevice"></select></label>
-<label>App<select id="trialApp"><option value="" data-word="3"></option><option>IBO Player / IBO Pro</option><option>Smart IPTV</option><option>TiviMate</option><option>IPTV Smarters</option><option>M3U</option><option>Xtream Codes</option></select></label>
-<button class="btn" data-word="4"></button></form>
+<label><span data-word="1"></span><select required id="trialDevice"></select></label>
+<label>App<select required id="trialApp"></select></label><p data-v="8"></p><p data-v="5"></p><button class="btn" data-word="4"></button></form>
   </div>
 </div>
 
@@ -280,7 +308,6 @@ footer{padding:38px 0 28px;background:#070809}.footer-row{display:flex;align-ite
   <div class="chat-body" id="chatBody"></div>
   <div class="chat-quick" id="chatQuick"></div>
   <form class="chat-form" id="chatForm">
-    <input id="chatContact" type="text" maxlength="80" required placeholder="Your @Telegram, WhatsApp or Email">
     <textarea id="chatInput" rows="2" maxlength="500" required placeholder="Write your message..."></textarea>
     <button class="chat-send" id="chatSendBtn" type="submit">Send Message →</button>
   </form>
@@ -289,13 +316,6 @@ footer{padding:38px 0 28px;background:#070809}.footer-row{display:flex;align-ite
 
 <script>
 const TG_USER = "iptvcheckeralb";
-/* === NDRYSHO VETEM KETU PER BOTIN NE TELEGRAM === */
-const CHAT_CONFIG = {
-  proxyUrl: "",                    // Nese ke PHP hosting, shkruaj: "send.php"
-  botToken: "VENDOS_BOT_TOKEN_KETU",
-  chatId: "VENDOS_CHAT_ID_KETU"
-};
-
 const T={
 en:{
   title:"EAGLES IPTV | Premium Worldwide Entertainment",tb_txt:"✦ OFFER ENDS DEC 31 · 12 MONTHS €25",u_d:"d",u_h:"h",u_m:"m",u_s:"s",cd_title:"OFFER ENDS DECEMBER 31",cd_d:"Days",cd_h:"Hours",cd_m:"Minutes",cd_s:"Seconds",cd_end:"Year-end countdown finished — contact us on Telegram for current offers.",brand_sub:"PREMIUM ENTERTAINMENT",nav_how:"How It Works",nav_cov:"Coverage",nav_pricing:"Pricing",nav_rev:"Reviews",nav_sup:"Support",nav_faq:"FAQ",nav_cta:"Contact →",hero_eyebrow:"THE NEXT LEVEL OF ENTERTAINMENT",hero_h1:"YOUR WORLD.<br><span class='gold'>YOUR SCREEN.</span><br>YOUR EAGLES.",hero_p:"Discover entertainment from around the world. Enjoy live television, major sporting events, movies and series — with HD, Full HD and 4K quality options.",hero_btn1:"View plans <span>→</span>",hero_btn2:"12-hour free trial",hero_note:"<b>channels</b> · Worldwide selection · Offer until Dec 31",hb_meta:"12 MONTHS · UNTIL DEC 31",trust1:"Channels worldwide",trust2:"Ultra HD options",trust3:"Free trial",trust4:"Annual offer",how_k:"SIMPLE SETUP",how_h:"How it works.",how_p:"Get started in three simple steps with direct guidance from our team.",st1_h:"Choose Your Player",st1_p:"Request the 12-hour free trial with your IBO Player or Smart IPTV details.",st2_h:"Get the 12-Hour Trial",st2_p:"Test the channel list, sports streams, movies and picture quality for 12 hours free.",st3_h:"Set Up & Activate",st3_p:"Follow our quick setup instructions, choose your plan and activate your subscription.",exp_k:"ONE DESTINATION. ENDLESS CHOICES.",exp_h:"Entertainment without borders.",exp_p:"From live television to sports, movies and series, explore a broad international selection in one place.",f1_h:"Worldwide Live TV",f1_p:"Channels from countries and regions around the world across news, entertainment and kids categories.",f2_h:"Live Sports",f2_p:"Follow major European football competitions and international sporting events.",f3_h:"Movies & Series",f3_p:"Large on-demand library featuring movies, series and multi-language options.",f4_h:"HD · Full HD · 4K",f4_p:"Picture quality options up to 4K where available, depending on stream, device and internet.",f5_h:"Multi-Screen Option",f5_p:"Watch on one screen or choose our 2-screen annual plan for two devices at the same time.",f6_h:"12-Hour Free Trial",f6_p:"Try the service first before choosing the subscription plan that fits you best.",cov_k:"GLOBAL REACH",cov_h:"Worldwide coverage.",cov_p:"International channel categories organized by country and region. Ask us on Telegram for specific channel availability.",c1_h:"EUROPE & BALKANS",c1_p:"Albania, Kosovo, Switzerland, Netherlands, Belgium, Scandinavia & regional sports.",c2_h:"UK & IRELAND",c2_p:"Live sports, entertainment, documentaries, news and cinema categories.",c3_h:"GERMANY · AUSTRIA · CH",c3_p:"German-language live TV, Bundesliga sports coverage, movies and series.",c4_h:"FRANCE & ITALY",c4_p:"French and Italian live channels, football leagues and cinema channels.",c5_h:"TURKEY & INTERNATIONAL",c5_p:"Turkish national channels, drama series, sports and international feeds.",c6_h:"USA · CANADA · GLOBAL",c6_p:"North American entertainment, major leagues, news and worldwide channels.",sp_k:"FEEL EVERY MOMENT",sp_h:"For the love of the game.",sp_p:"Football and sports coverage from leading competitions around the world. Availability can vary by channel and event.",l1_s:"European nights",l2_s:"English football",l3_s:"Spanish football",l4_s:"German football",l5_s:"Italian football",l6_s:"French football",l7_h:"EUROPA & CONFERENCE",l7_s:"European competitions",l8_h:"GLOBAL SPORTS",l8_s:"More sports worldwide",dev_k:"WATCH YOUR WAY",dev_h:"Made for your screens.",dev_p:"Compatible with leading player apps across TVs, phones and streaming boxes.",dev3:"APPLE DEVICES",apps_lbl:"RECOMMENDED PLAYER APPS",pr_k:"LIMITED OFFER UNTIL DEC 31",pr_h:"Choose your plan.",pr_p:"Start with a 12-hour free trial, then lock in the year-end discount before December 31.",p1_tag:"3 MONTHS",p1_name:"3 Months · 1 Screen",p1_per:" / 3 MO",p1_sub:"€5.00/mo · flexible access",p1_b1:"live channels",p1_b2:"HD / Full HD / 4K options",p1_b3:"Sports, movies & series",p1_btn:"Order €15 Plan →",p2_tag:"6 MONTHS",p2_name:"6 Months · 1 Screen",p2_per:" / 6 MO",p2_sub:"€3.33/mo · half-year plan",p2_b1:"live channels",p2_b2:"HD / Full HD / 4K options",p2_b3:"Sports, movies & series",p2_btn:"Order €20 Plan →",p3_tag:"BEST OFFER",p3_name:"12 Months · 1 Screen",p3_per:" / YEAR",p3_sub:"€2.08/mo · save €15",p3_b1:"worldwide channels",p3_b2:"HD / Full HD / 4K quality",p3_b3:"12-hour free trial included",p3_b4:"Setup & renewal support",p3_btn:"Claim €25 Offer →",p4_tag:"2 SCREENS",p4_name:"12 Months · 2 Screens",p4_per:" / YEAR",p4_sub:"€1.88/screen/mo · save €35",p4_b1:"Watch on 2 devices simultaneously",p4_b2:"channels & VOD",p4_b3:"HD / Full HD / 4K support",p4_btn:"Order 2 Screens →",p5_tag:"2 YEARS",p5_name:"24 Months · 1 Screen",p5_per:" / 2 YRS",p5_sub:"€1.88/mo · save €35",p5_b1:"24 months uninterrupted access",p5_b2:"Full channel & VOD catalog",p5_b3:"Priority Telegram support",p5_btn:"Order €45 Plan →",pr_foot:"Payment options: cryptocurrency and bank transfer via Wise.<br>Contact us on Telegram for trial access, setup guidance and payment instructions.",rev_k:"CUSTOMER FEEDBACK",rev_h:"Trusted by viewers worldwide.",rev_p:"Verified client impressions across Europe and beyond.",r1_t:"\"Fast reply on Telegram and clear setup instructions for my Smart TV. Tested the 12-hour trial first and switched to the annual plan.\"",r1_c:"Germany",r2_t:"\"Great selection of European football and international channels. Renewal was simple and took just a few minutes.\"",r2_c:"United Kingdom",r3_t:"\"We use the 2-screen annual package at home on Fire TV and Apple TV. Smooth picture quality and helpful support.\"",r3_c:"Italy",r4_t:"\"Good communication from start to finish. They guided me step by step to install the player on Android TV.\"",r4_c:"Switzerland",sup_k:"CUSTOMER SUPPORT",sup_h:"Direct help when you need it.",sup_p:"Reach our team directly on Telegram for setup, technical questions or subscription renewals.",s1_h:"Device Setup",s1_p:"Step-by-step installation guidance for Smart TV, Android TV, Fire TV, Apple devices and TV Boxes.",s2_h:"Technical Help",s2_p:"Quick assistance with player configuration, playlist refresh and connection troubleshooting.",s3_h:"Renewals & Upgrades",s3_p:"Easy subscription renewal or upgrade to 2 screens before your current period ends.",sup_btn:"Message Support on Telegram →",faq_k:"NEED TO KNOW",faq_h:"Frequently asked questions.",q1:"What subscription plans are available?",a1:"Until December 31 we offer: 3 months €15 (standard €18), 6 months €20 (standard €25), 12 months 1 screen €25 (standard €40), 12 months 2 screens €45 (standard €80), and 24 months 1 screen €45 (standard €80).",q2:"Can I test the service first?",a2:"Yes. A 12-hour free trial is available so you can check channels, quality and device compatibility before subscribing.",q3:"Which devices are supported?",a3:"Smart TVs (Samsung, LG, Android TV), Amazon Fire TV, Apple devices (iPhone, iPad, Apple TV), Android phones/tablets, TV Boxes and computers using compatible player apps.",q4:"What internet speed is recommended?",a4:"For stable viewing we recommend at least 15–20 Mbps for HD/Full HD and 30+ Mbps for 4K streams, ideally via Ethernet or strong 5 GHz Wi-Fi.",q5:"How does installation work?",a5:"Request the 12-hour free trial with your IBO Player or Smart IPTV details, or message us on Telegram with your device model for step-by-step setup.",q6:"Which payment methods are accepted?",a6:"We accept cryptocurrency and bank transfer via Wise. Contact us on Telegram for current payment details.",q7:"How do I renew my subscription?",a7:"Message us on Telegram before your subscription expires and we will extend your access or upgrade you to a 2-screen or 24-month plan.",q8:"What is your refund policy?",a8:"Because we provide a 12-hour free trial before purchase, please test compatibility and quality first. Once activated, refunds are considered only if a verified technical issue cannot be resolved within 48 hours.",cta_k:"YOUR ENTERTAINMENT STARTS HERE",cta_h:"Ready to join <span class='gold'>EAGLES IPTV?</span>",cta_p:"Request your 12-hour free trial before the December 31 offer ends.",cta_btn:"Contact us on Telegram →",leg_priv:"Privacy Policy",leg_terms:"Terms of Service",leg_ref:"Refund Policy",copy_l:"© 2026 EAGLES IPTV. All rights reserved.",copy_r:"Premium worldwide entertainment.",m_priv_t:"Privacy Policy",m_priv_b:"<p>EAGLES IPTV respects your privacy. This website does not collect personal payment card data directly on the site. Only minimal contact information you share via Telegram is used to deliver trial access, technical setup and subscription renewals.</p><p>Your language preference is stored locally in your browser (localStorage). We do not sell or share client contact details with third parties.</p>",m_terms_t:"Terms of Service",m_terms_b:"<p>Subscriptions are intended for personal use on the number of simultaneous screens included in your selected plan (1 screen or 2 screens). Sharing access beyond your plan limit may interrupt service.</p><p>Channel availability and stream quality depend on broadcast sources, compatible player apps and your internet connection. Customers are responsible for complying with local laws in their jurisdiction.</p>",m_ref_t:"Refund Policy",m_ref_b:"<p>We encourage every customer to request the 12-hour free trial before purchasing to confirm device compatibility, channel availability and internet stability.</p><p>Due to the digital nature of activated subscriptions, refunds are only reviewed if a verified service issue on our side cannot be resolved by support within 48 hours of activation.</p>",
@@ -344,41 +364,13 @@ let lastSent=0;
 const END=new Date("2027-01-01T00:00:00+01:00").getTime();
 const pad=n=>String(n).padStart(2,"0");
 
-function hasBotConfigured(){
-  return Boolean(
-    CHAT_CONFIG.proxyUrl ||
-    (CHAT_CONFIG.botToken && !CHAT_CONFIG.botToken.includes("VENDOS_") && CHAT_CONFIG.chatId && !CHAT_CONFIG.chatId.includes("VENDOS_"))
-  );
-}
-
-async function sendToTelegramBot(text, meta={}){
-  if(CHAT_CONFIG.proxyUrl){
-    const res=await fetch(CHAT_CONFIG.proxyUrl,{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({text,...meta,lang:curLang})
-    });
-    if(!res.ok) throw new Error("Proxy failed");
-    return true;
-  }
-  const res=await fetch(`https://api.telegram.org/bot${CHAT_CONFIG.botToken}/sendMessage`,{
-    method:"POST",
-    headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({chat_id:CHAT_CONFIG.chatId,text})
-  });
-  if(!res.ok) throw new Error("Bot failed");
-  return true;
-}
-
 function tick(){
   const diff=Math.max(0,END-Date.now());
   const tb=document.getElementById("tbCd");
   const grid=document.getElementById("cdGrid");
   const exp=document.getElementById("cdExpired");
   if(diff<=0){
-    tb.style.display="none";
-    grid.style.display="none";
-    exp.style.display="block";endOffer();
+    if(!expired)prices();
     return;
   }
   const d=Math.floor(diff/864e5),h=Math.floor(diff/36e5%24),m=Math.floor(diff/6e4%60),s=Math.floor(diff/1e3%60);
@@ -422,9 +414,12 @@ const devices=[
 const el=id=>document.getElementById(id);
 const words=()=>labels[curLang].split('|');
 const tgLink=msg=>'https://t.me/'+TG_USER+'?text='+encodeURIComponent(msg);
+devices.push(['Windows','Microsoft Store','VLC'],['Mac','App Store','VLC'],['—','—','—']);
+el('trialDevice').add(new Option('',''));
 for(const id of ['guideDevice','trialDevice']) devices.forEach(([name],i)=>el(id).add(new Option(name,i)));
 function guide(){
  const w=words(),[name,shop,...apps]=devices[el('guideDevice').value];
+ if(el('guideDevice').value==='9'){el('instructions').replaceChildren(Object.assign(document.createElement('li'),{textContent:words()[2]}));return}
  el('instructions').replaceChildren(...[w[12]+' · '+shop,w[13]+' · '+apps.join(' / '),w[14]].map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
 }
 function displayPlan(){
@@ -450,20 +445,108 @@ try{const [d,n]=JSON.parse(localStorage.getItem('eagles-reminder')||'[]');if(d){
 el('trialForm').onsubmit=e=>{
  e.preventDefault();
  const app=el('trialApp').value;
- window.open(tgLink([words()[15],devices[el('trialDevice').value][0],app||words()[3]].join(' · ')),'_blank','noopener,noreferrer');
+ window.open(tgLink([words()[15],el('trialDevice').selectedOptions[0].textContent,el('trialApp').selectedOptions[0].textContent].join(' · ')),'_blank','noopener,noreferrer');
 };
 const gallery=[]; // Add approved, redacted images as {src,alt}
 for(const {src,alt} of gallery){
  const img=new Image();img.alt=alt;img.onload=()=>{el('shots').hidden=false;el('pictures').append(img)};img.src=src;
 }
-function endOffer(){
- document.body.classList.add('ended');
- for(const selector of ['.topbar','.hero-badge','.trust:last-child','.hero-note','.price-grid','.cd-title','[data-t="pr_k"]','[data-t="pr_p"]','[data-t="cta_p"]']){
- document.querySelectorAll(selector).forEach(n=>n.style.display='none')}
- document.querySelector('[data-t="a1"]').textContent=T[curLang].cd_end;
- document.querySelectorAll('.price-grid a').forEach(a=>a.removeAttribute('href'));
+const copy={
+sq:'Të gjitha|Muaj|Zgjidh pajisjen|Kërko shtet, ligë ose kategori|Nuk gjete çfarë kërkon? Pyet në Telegram|Konfirmo dërgimin në Telegram. Mos shkruaj fjalëkalime apo kode private.|Çmimi për muaj|Kërko ndihmë|Aplikacioni mund të ketë tarifë më vete.|Kalo te përmbajtja|Shiko të gjitha paketat|Ruaj në kalendar|Kërko kanal|Zgjidh aplikacionin|Kontrollo datën e abonimit. Rifillo aplikacionin dhe rifresko listën. Nëse problemi vazhdon, trego pajisjen dhe gabimin.|Pyet për një kanal|Vazhdo në Telegram',
+en:'All|Months|Choose a device|Search country, league or category|Can’t find it? Ask on Telegram|Press Send in Telegram. Leave out passwords and private codes.|Monthly equivalent|Get help|The player may charge a separate fee.|Skip to content|Show all plans|Add to calendar|Find a channel|Choose a player|Check expiry, restart the app and refresh the list. If it persists, tell us your device and the error.|Ask about a channel|Continue in Telegram',
+de:'Alle|Monate|Gerät wählen|Land, Liga oder Kategorie suchen|Nicht gefunden? Auf Telegram fragen|In Telegram auf Senden tippen. Keine Passwörter oder privaten Codes eingeben.|Pro Monat|Hilfe|Die App kann zusätzliche Gebühren erheben.|Zum Inhalt|Alle Tarife|Zum Kalender hinzufügen|Sender suchen|App wählen|Laufzeit prüfen, App neu starten und Liste aktualisieren. Bei Problemen Gerät und Fehler melden.|Nach einem Sender fragen|Weiter zu Telegram',
+it:'Tutti|Mesi|Scegli dispositivo|Cerca paese, lega o categoria|Non trovi? Chiedi su Telegram|Conferma su Telegram. Non inserire password o codici privati.|Al mese|Assistenza|Il player potrebbe avere un costo separato.|Vai al contenuto|Tutti i piani|Aggiungi al calendario|Cerca canale|Scegli app|Verifica scadenza, riavvia e aggiorna la lista. Se persiste indica dispositivo ed errore.|Chiedi di un canale|Continua su Telegram',
+fr:'Tous|Mois|Choisir un appareil|Pays, ligue ou catégorie|Introuvable ? Demander sur Telegram|Confirmez sur Telegram. Aucun mot de passe ni code privé.|Par mois|Aide|Le lecteur peut être payant séparément.|Aller au contenu|Tous les forfaits|Ajouter au calendrier|Chercher une chaîne|Choisir une application|Vérifiez la date, relancez et actualisez la liste. Si besoin, indiquez appareil et erreur.|Demander une chaîne|Ouvrir Telegram',
+tr:'Tümü|Ay|Cihaz seçin|Ülke, lig veya kategori ara|Bulamadınız mı? Telegram’da sorun|Telegram’da göndermeyi onaylayın. Şifre veya özel kod yazmayın.|Aylık|Yardım|Uygulama ayrıca ücretli olabilir.|İçeriğe geç|Tüm paketler|Takvime ekle|Kanal ara|Uygulama seçin|Süreyi kontrol edin, uygulamayı yeniden açıp listeyi yenileyin. Sorun sürerse cihazı ve hatayı bildirin.|Kanal hakkında sor|Telegram’a geç'
+};
+const v=i=>copy[curLang].split('|')[i], all=s=>[...document.querySelectorAll(s)];
+const plans=[[3,1,15,18],[6,1,20,25],[12,1,25,40],[12,2,45,80],[24,1,45,80]];
+let expired=false;
+function prices(){
+ expired=Date.now()>=END;
+ document.body.classList.toggle('ended',expired);
+ const faq=[];
+ all('.p-card').forEach((card,i)=>{
+  const [m,n,sale,base]=plans[i],price=expired?base:sale;
+  const title=card.querySelector('h3').textContent;
+  const cost=price.toLocaleString(curLang,{style:'currency',currency:'EUR',maximumFractionDigits:0,minimumFractionDigits:0});
+  const label=title+' · '+cost;
+  faq.push(label);
+  card.querySelector('.p-val').firstChild.nodeValue=cost;
+  card.querySelector('.p-sub').textContent=v(6)+' · '+(price/m).toLocaleString(curLang,{style:'currency',currency:'EUR'});
+  const a=card.querySelector('a');
+  a.textContent=cost+' · Telegram ↗';
+  a.href=tgLink('EAGLES IPTV · '+label);
+  if(expired)card.querySelector('.p-tag').textContent=m+' '+v(1);
+ });
+ document.querySelector('[data-t="a1"]').textContent=faq.join('  /  ');
+ filterPlans();
 }
-
+function filterPlans(){
+ const n=Number(el('count').value), m=Number(el('months').value);
+ el('months').disabled=n===2;
+ if(n===2)el('months').value='12';
+ all('.p-card').forEach((card,i)=>{
+ const [term,num]=plans[i];
+ card.hidden=!!((n&&num!==n)||(n!==2&&m&&term!==m));
+ });
+}
+el('count').onchange=()=>{el('months').value='0';filterPlans()};
+el('months').onchange=filterPlans;
+el('resetPrice').onclick=()=>{el('months').value=el('count').value='0';filterPlans()};
+const players=['IBO Player','IBO Player Pro','IBO Pro Player','Smart IPTV','TiviMate','IPTV Smarters','Hot IPTV','VLC'];
+const appMap=[[0,1,2,3,5,6],[0,1,2,3,5,6],[0,1,2,4,5,6,7],[0,1,2,4,5,6,7],[0,2,5,7],[0,2,5,7],[0,1,2,4,5,6,7],[5,7],[5,7],[0,1,2,3,4,5,6,7]];
+function appOptions(pre=''){
+ const d=el('trialDevice').value;
+ el('trialApp').replaceChildren(new Option(v(13),''),...players.flatMap((p,i)=>d===''||appMap[d].includes(i)?[new Option(p,p)]:[]),new Option(words()[3],'?'));
+ if([...el('trialApp').options].some(o=>o.value===pre))el('trialApp').value=pre;
+}
+el('trialDevice').onchange=()=>appOptions(el('trialApp').value);
+const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+function findCategory(){
+ let q=clean(el('lookup').value);
+ const keys=['albania shqiperi kosove kosova kosovo shqiptare netherlands belgium','britani angli england ireland','gjermani zvicer austri deutschland schweiz','france itali italy italia','turqi turkey turkiye','usa amerikë shba canada'];
+ for(const group of ['.cov-card','.league']){
+ all(group).forEach((node,i)=>node.hidden=!clean(node.textContent+' '+(group==='.cov-card'?keys[i]:'')).includes(q));
+ }
+ el('ask').href=tgLink(v(15)+' · '+el('lookup').value.trim());
+ el('found').textContent=all('.cov-card:not([hidden]),.league:not([hidden])').length+' / '+all('.cov-card,.league').length;
+}
+el('lookup').oninput=findCategory;
+function refreshUI(){
+ all('[data-v]').forEach(n=>n.textContent=v(+n.dataset.v));
+ el('lookup').placeholder=v(3);el('lookup').ariaLabel=v(3);
+ el('chatToggle').ariaLabel=v(7);
+ el('chatSub').textContent=v(16);el('chatFabTxt').textContent=v(7);
+ el('chatBody').replaceChildren();addChatBubble(v(5),'bot');
+ el('chatSendBtn').textContent=v(16);el('chatInput').ariaLabel=v(7);
+ el('trialDevice').options[0].text=v(2);
+ el('trialDevice').options[devices.length].text=words()[3];
+ appOptions();prices();findCategory();
+}
+el('calendar').onclick=()=>{
+ let date=el('expires').value.replaceAll('-','');
+ if(!date)return el('expires').reportValidity();
+ let text=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Eagles//Calendar//EN','BEGIN:VEVENT','UID:'+date+'@eaglesiptv.com.ng','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z','DTSTART;VALUE=DATE:'+date,'SUMMARY:EAGLES IPTV · '+words()[6],'END:VEVENT','END:VCALENDAR',''].join('\r\n');
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/calendar'}));a.download='EAGLES.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+// Extra campaigns override the standard prices only in the selected time window.
+let activeSchedule=null;
+function applySchedule(){
+ if(!activeSchedule)return;
+ const {from,until,amounts}=activeSchedule;
+ const enabled=Date.now()>=Date.parse(from)&&Date.now()<Date.parse(until);
+ plans.forEach((row,i)=>row[3]=enabled?amounts[i]:[18,25,40,80,80][i]);
+ prices();
+ el('campaign').hidden=!enabled;
+ el('campaign').textContent='✦ '+new Date(from).toLocaleDateString(curLang)+' — '+new Date(Date.parse(until)-1).toLocaleDateString(curLang);
+}
+if(location.protocol.startsWith('http')){
+ fetch('/campaign.json',{cache:'no-store'}).then(r=>r.json()).then(a=>{
+ if(!a||Date.parse(a.from)<END||!(Date.parse(a.until)>Date.parse(a.from))||!Array.isArray(a.amounts)||a.amounts.length!==5||!a.amounts.every(n=>Number.isSafeInteger(n)&&n>=1&&n<=999))return;
+ activeSchedule=a;applySchedule();setInterval(applySchedule,30000);
+ }).catch(()=>{});
+}
 /* === SIDE CHAT WIDGET === */
 const chatBox=document.getElementById("chatBox");
 const chatBody=document.getElementById("chatBody");
@@ -484,7 +567,7 @@ function updateChatLang(){
   const c=CT[curLang]||CT.en;
   document.getElementById("chatFabTxt").textContent=c.fab;
   document.getElementById("chatSub").textContent=c.sub;
-  chatContact.placeholder=c.phC;
+  
   chatInput.placeholder=c.phM;
   chatSendBtn.textContent=c.btn;
   document.getElementById("chatDirect").textContent=c.direct;
@@ -502,7 +585,7 @@ function updateChatLang(){
     b.onclick=()=>{
       if(idx===0){chatBox.classList.remove("open");openTrialModal();return;}
       chatInput.value=txt;
-      chatContact.focus();
+      chatInput.focus();
     };
     chatQuick.appendChild(b);
   });
@@ -518,12 +601,12 @@ function setLang(l){
   document.getElementById("langSwitcher").value=curLang;
   updateTgLinks();
   refreshTools();
-  updateChatLang();
-  tick();
+  updateChatLang();refreshUI();
+  tick();applySchedule();
   try{localStorage.setItem("eagles_lang",curLang)}catch(x){}
 }
 
-document.getElementById("langSwitcher").addEventListener("change",e=>setLang(e.target.value));
+document.getElementById("langSwitcher").addEventListener("change",e=>{setLang(e.target.value);if(location.protocol.startsWith("http")&&location.pathname.match(/^\/(en|de|tr|it|fr)?\/?(sq\/)?$/))history.replaceState(null,"","/"+curLang+"/"+location.hash)});
 
 (function(){
   let s=null;
@@ -532,7 +615,7 @@ document.getElementById("langSwitcher").addEventListener("change",e=>setLang(e.t
     const nav=(navigator.language||"en").slice(0,2).toLowerCase();
     s=T[nav]?nav:"en";
   }
-  setLang(s);
+  setLang(location.pathname.match(/^\/(sq|en|de|tr|it|fr)\//)?.[1]||s);
   setInterval(tick,1000);
 })();
 
@@ -547,6 +630,7 @@ function openModal(k){
   const d=T[curLang]||T.en;
   document.getElementById("modalTitle").textContent=d["m_"+k+"_t"];
   document.getElementById("modalBody").innerHTML=d["m_"+k+"_b"];
+  if(k==="priv"){const p=document.createElement("p");p.textContent=words()[5]+" "+v(5);el("modalBody").append(p)}
   document.getElementById("legalModal").classList.add("open");
   syncBodyLock();
 }
@@ -558,8 +642,8 @@ document.getElementById("legalModal").addEventListener("click",e=>{if(e.target.i
 
 /* === 12-HOUR FREE TRIAL MODAL (IBO PLAYER vs SMART IPTV) === */
 function openTrialModal(presetPlayer){
- el('trialDevice').value=el('guideDevice').value;
- el('trialApp').selectedIndex=presetPlayer==='ibo'?1:presetPlayer==='smartiptv'?2:0;
+ el('trialDevice').value=presetPlayer==='guide'?el('guideDevice').value:'';
+ appOptions(presetPlayer==='ibo'?'IBO Player':presetPlayer==='smartiptv'?'Smart IPTV':presetPlayer);
   document.getElementById("trialModal").classList.add("open");
   syncBodyLock();
 }
@@ -574,31 +658,8 @@ document.getElementById("chatToggle").addEventListener("click",()=>chatBox.class
 document.getElementById("chatClose").addEventListener("click",()=>chatBox.classList.remove("open"));
 document.getElementById("chatForm").addEventListener("submit",async e=>{
   e.preventDefault();
-  const c=CT[curLang]||CT.en;
-  const contact=chatContact.value.trim();
-  const msg=chatInput.value.trim();
-  if(!contact||!msg||Date.now()-lastSent<4000) return;
-
-  addChatBubble(msg,"usr");
-  chatInput.value="";
-  const payload=`📩 EAGLES IPTV Live Chat\n🌐 Lang: ${curLang.toUpperCase()}\n👤 Contact: ${contact}\n💬 Message: ${msg}`;
-
-  if(!hasBotConfigured()){
-    window.open(`https://t.me/${TG_USER}?text=${encodeURIComponent(payload)}`,"_blank","noopener");
-    return;
-  }
-  chatSendBtn.disabled=true;
-  chatSendBtn.textContent=c.sending;
-  try{
-    await sendToTelegramBot(payload,{type:"live_chat",contact,message:msg});
-    lastSent=Date.now();
-    addChatBubble(c.ok,"bot");
-  }catch(err){
-    addChatBubble(c.err,"bot");
-  }finally{
-    chatSendBtn.disabled=false;
-    chatSendBtn.textContent=c.btn;
-  }
+  const message=chatInput.value.trim();
+  if(message) window.open(tgLink(message),'_blank','noopener,noreferrer');
 });
 
 document.addEventListener("keydown",e=>{
@@ -733,6 +794,7 @@ document.addEventListener("keydown",e=>{
     return [u*u*p0[0]+2*u*t*cp[0]+t*t*p1[0],u*u*p0[1]+2*u*t*cp[1]+t*t*p1[1]];
   }
 
+  let playing=false, frame;
   function drawFrame(ts){
     const sec=ts*0.001;
     ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -780,7 +842,7 @@ document.addEventListener("keydown",e=>{
       ctx.fill();
     });
 
-    requestAnimationFrame(drawFrame);
+    if(playing)frame=requestAnimationFrame(drawFrame);
   }
 
   async function loadLand(){
@@ -793,7 +855,7 @@ document.addEventListener("keydown",e=>{
         const r=await fetch(u);
         if(r.ok){
           landPolys=decodeTopo(await r.json());
-          buildStaticMap();
+          buildStaticMap();animate();
           return;
         }
       }catch(e){}
@@ -801,14 +863,109 @@ document.addEventListener("keydown",e=>{
   }
 
   buildStaticMap();
-  requestAnimationFrame(drawFrame);
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  let onscreen=false;
+  function animate(){cancelAnimationFrame(frame);playing=onscreen&&!document.hidden&&!reduce.matches;drawFrame(0)}
+  if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{onscreen=e.isIntersecting;animate()}).observe(wrap);
+  document.addEventListener('visibilitychange',animate);reduce.addEventListener?.('change',animate);animate();
   loadLand();
 
   let rTimer;
   window.addEventListener("resize",()=>{
     clearTimeout(rTimer);
-    rTimer=setTimeout(buildStaticMap,150);
+    rTimer=setTimeout(()=>{buildStaticMap();animate()},150);
   });
+})();
+</script>
+<script>
+if(location.protocol==='https:'&&location.hostname==='eaglesiptv.com.ng'&&'serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(()=>{});
+let previous;
+document.querySelectorAll('.modal-bg').forEach(node=>{
+ new MutationObserver(()=>{
+ if(node.classList.contains('open')){previous=document.activeElement;node.querySelector('button').focus()}else if(node.contains(document.activeElement)||document.activeElement===document.body)previous?.focus()
+ }).observe(node,{attributes:true,attributeFilter:['class']});
+ node.addEventListener('keydown',e=>{
+ if(e.key!=='Tab')return;
+ let controls=node.querySelectorAll('button,select,a[href]');
+ let first=controls[0],last=controls[controls.length-1];
+ if(e.shiftKey&&document.activeElement===first){last.focus();e.preventDefault()}
+ if(!e.shiftKey&&document.activeElement===last){first.focus();e.preventDefault()}
+ })
+})
+</script><script>
+(()=>{
+const api='', by=id=>document.getElementById(id);
+const locale=()=>document.documentElement.lang;
+const line=(arr)=>arr[['sq','en','de','fr','it','tr'].indexOf(locale())]||arr[1];
+const box=by('extras');
+function item(tag,parent,txt){const a=document.createElement(tag);a.textContent=txt;parent.append(a);return a}
+const note=()=>line(['Provo përsëri','Retry','Erneut versuchen','Réessayer','Riprova','Tekrar dene']);
+let catalogue=[];
+function render(){
+ const result=by('matches');result.replaceChildren();
+ const term=clean(by('lookup').value);
+ if(!term)return;
+ const list=catalogue.filter(o=>clean(o.name+' '+o.grp).includes(term));
+ for(const o of list.slice(0,40)){
+ const a=item('a',result,o.name+' · '+o.grp);a.href=tgLink(v(15)+' · '+o.name);a.target='_blank';a.rel='noopener';
+ }
+ if(list.length>40)item('p',result,'40 / '+list.length)
+}
+by('lookup').addEventListener('input',render);
+if(location.protocol.startsWith('http')){
+ fetch('/channels.json').then(r=>r.json()).then(rows=>{catalogue=rows;render()}).catch(()=>{});
+ fetch('/media.json').then(r=>r.json()).then(({shots,video})=>{
+ for(const f of shots){
+ if(!/^[a-z0-9_-]+\.(jpg|png|webp)$/i.test(f))continue;
+ const a=item('a',by('pictures'),'');a.href='/media/'+f;a.target='_blank';a.rel='noopener';
+ const img=item('img',a,'');img.alt=f.split('.')[0].replaceAll('-',' ');img.loading='lazy';img.src=a.href;
+ by('shots').hidden=false;
+ }
+ if(video==='intro.mp4'){
+ const vid=item('video',by('shots').querySelector('.wrap'),'');vid.controls=true;vid.preload='none';vid.src='/media/intro.mp4';vid.playsInline=true;by('shots').hidden=false
+ }
+ }).catch(()=>{});
+}
+if(!api)return;
+let token=sessionStorage.getItem('eagles_support')||'',busy=false;
+async function send(action,data={}){
+ if(!token&&action!=='open'){token=(await send('open')).token;sessionStorage.setItem('eagles_support',token)}
+ const r=await fetch(api+action,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({...data,lang:locale()}),signal:AbortSignal.timeout(8000)});
+ if(!r.ok){if(r.status===401&&action!=='link'){token='';sessionStorage.removeItem('eagles_support')}throw Error()}
+ return r.json()
+}
+box.hidden=false;
+const code=item('input',box,'');code.type='password';code.placeholder='EAGLES ID · OTP';code.autocomplete='one-time-code';code.ariaLabel='EAGLES OTP';
+const enter=item('button',box,'EAGLES ID →');enter.className='btn';
+const exit=item('button',box,'×');exit.ariaLabel='Logout';exit.className='btn btn-outline';
+const details=item('output',box,'');
+enter.onclick=async()=>{
+ try{await send('link',{code:code.value});code.value='';const r=await send('account');
+ details.textContent=words()[6]+' · '+r.expires+' / '+words()[7]+' · '+r.screens+' / '+new Date(r.updated*1000).toLocaleDateString(locale());
+ for(const p of r.payments)item('p',details,p.paid+' · €'+(p.cents/100).toFixed(2));
+ }catch{details.textContent=note()}
+};
+exit.onclick=async()=>{details.textContent='';code.value='';try{if(token)await send('close')}finally{token='';sessionStorage.removeItem('eagles_support');by('chatBody').replaceChildren()}};
+const history=item('div',box,'');history.style.maxHeight='230px';history.style.overflow='auto';
+async function read(){
+ if(!token||document.hidden)return;
+ const old=token;
+ try{const r=await send('inbox');if(old!==token||!token)return;history.replaceChildren();for(const m of r.messages)item('p',history,(m.side==='team'?'🦅 ':'→ ')+m.body);history.scrollTop=history.scrollHeight}catch{}
+}
+setInterval(read,20000);read();
+for(const [id,action] of [['trialForm','trial'],['chatForm','message']]){
+ const form=by(id);
+ const button=item('button',form,'EAGLES · '+line(['Dërgo këtu','Send here','Hier senden','Envoyer ici','Invia qui','Buradan gönder']));button.className='btn btn-outline';button.type='button';
+ const out=item('output',form,'');out.setAttribute('aria-live','polite');
+ item('small',form,line(['Kërkesa dhe përgjigjja ruhen deri 24 orë. Lexoji te Abonimi im në këtë skedë.','Requests and replies last up to 24h. Read in My Plan in this tab.','Bis 24h unter Mein Abo in diesem Tab.','Consultez Mon abonnement dans cet onglet pendant 24h maximum.','Fino a 24 ore in Il mio piano in questa scheda.','Bu sekmede aboneliğim bölümünde en fazla 24 saat.']));
+ button.onclick=async()=>{
+ if(!form.reportValidity()||busy)return;
+ busy=true;button.disabled=true;out.textContent='…';
+ const body=action==='trial'?[words()[15],by('trialDevice').selectedOptions[0].text,by('trialApp').selectedOptions[0].text].join(' · '):by('chatInput').value;
+ try{const r=await send(action,{body});out.textContent='✓ '+r.ticket+' · '+words()[0];if(action==='message')by('chatInput').value='';await read()}
+ catch{out.textContent=note()+' / Telegram'}finally{busy=false;button.disabled=false}
+ }
+}
 })();
 </script>
 </body>
