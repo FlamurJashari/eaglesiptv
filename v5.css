@@ -1,0 +1,44 @@
+#siteHeader{background:linear-gradient(#08090bfa,#08090bd9);border:0}
+.brand small{display:none}.brand strong{color:#f4d791}.brand img{width:56px}
+.topbar{min-height:32px;padding:5px;font-size:11px}
+.cinema{background:linear-gradient(0deg,#08090b,transparent 30%),linear-gradient(90deg,#08090bbf,transparent 72%),url(/stadium.webp) center 31%/cover;display:flex;align-items:center;min-height:clamp(500px,45vw,780px);padding:40px 0 100px}
+.edition{font:800 13px Manrope,sans-serif;letter-spacing:4px;color:#f6da95;display:flex;align-items:center;gap:8px}
+.edition i{width:7px;height:7px;border-radius:50%;background:#ff413e;margin-left:12px;box-shadow:0 0 12px #f33532}
+.cinema h1{font:900 clamp(46px,6vw,94px)/1.04 Manrope,Arial,sans-serif;letter-spacing:-.055em;margin:19px 0 32px;color:#fff}
+.cinema em{font-style:normal;color:#f7d488}
+.cinema .hero-actions{display:flex;flex-flow:row nowrap;gap:10px;justify-content:start;margin:0}
+.cinema .btn,.detail5 .btn{letter-spacing:0;text-transform:none;font-size:16px;padding:14px 24px;width:auto;min-height:49px;border-radius:7px;border:0;background:#f8f7f2;color:#111}
+.cinema .try5{background:#ffffff26;color:white;backdrop-filter:blur(12px)}
+#discover{margin-top:-67px;position:relative;padding:0 0 36px}
+.caption5{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.caption5 h2,.detail5 h2{font:800 clamp(20px,2vw,28px) Manrope,sans-serif;letter-spacing:-.03em;margin:0 auto 0 0}
+.caption5 button,.exit5{background:#17191f;color:white;border:1px solid #ffffff42;width:38px;height:38px;border-radius:50%;font:25px/1 Arial}
+.caption5 button:disabled{opacity:.35}
+.rail,.league-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:14px}
+.rail::-webkit-scrollbar{display:none}
+.film{flex:0 0 18.6%;min-width:161px;aspect-ratio:4/5;border:none;position:relative;overflow:hidden;border-radius:9px;background:#151516;color:white;scroll-snap-align:start;padding:0}
+.film img,.film:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.film:after{content:'';background:linear-gradient(transparent 45%,#030305eb)}
+.film span{position:absolute;bottom:7%;left:6%;right:6%;z-index:1;font:800 clamp(16px,1.4vw,21px) Manrope,sans-serif;text-align:left;overflow-wrap:anywhere}
+.film:hover img{transform:scale(1.07)}.film:focus-visible{outline:3px solid var(--gold);outline-offset:-4px}
+.flags5{font-size:25px;margin-bottom:10px}
+.sports{background:linear-gradient(90deg,#090a0ce8,#090a0c77),url(/stadium.webp) center 38%/cover}
+.league-grid .league{scroll-snap-align:start;flex:0 0 245px;background:#101216dc}
+#screen5{background:#14151a;color:#fff;max-width:min(94vw,790px);width:100%;max-height:90dvh;padding:0;border:none;border-radius:14px;margin:auto}
+#screen5::backdrop{background:#000c}body:has(#screen5[open]){overflow:hidden}
+.exit5{position:absolute;right:12px;top:12px;z-index:2}
+#screen5 video,#screen5 img{display:block;width:100%;object-fit:cover;max-height:52dvh}
+#screen5 video{aspect-ratio:16/9;object-fit:contain;background:black}
+.detail5{padding:22px}.detail5 p{line-height:1.55;margin:10px 0 16px}.detail5 .btn{background:#efcd80}
+@media(max-width:700px){
+.cinema{min-height:clamp(420px,112vw,595px);align-items:end;padding:0 0 20px;background:linear-gradient(0deg,#08090b 1%,#08090bd6 19%,transparent 65%),url(/stadium.webp) 93% top/auto 93% no-repeat}
+.cinema h1{font-size:clamp(34px,10.2vw,60px);margin:9px 0 18px;text-shadow:0 2px 15px #000b}
+.edition{font-size:10px;letter-spacing:2px}.cinema .btn{padding:9px 6px;font-size:clamp(12px,3.4vw,15px);flex:auto;white-space:normal;line-height:1.2;min-height:45px}
+#discover{margin-top:0;padding:0 0 22px}.film{flex-basis:40%;min-width:0}.rail{gap:9px}.film span{font-size:clamp(13px,3.7vw,17px)}
+.caption5 button{width:34px;height:34px;flex-shrink:0}.caption5 h2{font-size:18px}.caption5{gap:5px;margin-bottom:9px}
+.topbar{font-size:10px;gap:3px}.brand img{width:46px}.brand strong{font-size:14px}
+}
+.cinema h1{text-transform:none;line-height:1.1}
+@media(min-width:701px){.cinema .hero-actions .btn{flex:0 1 auto}.cinema{background-position:center 15%}}
+@media(max-width:700px){.cinema{align-items:flex-end;background-image:linear-gradient(0deg,#08090b 3%,#08090be6 22%,transparent 60%),url(/stadium.webp)}.edition{text-shadow:0 1px 5px #000}.cinema .wrap{padding-bottom:6px}}
+.cinema>.wrap{margin:0 auto}.cinema .hero-actions{display:flex!important;flex-direction:row!important}@media(min-width:701px){.cinema .hero-actions .btn{width:fit-content!important;flex:none!important}.cinema .hero-actions{width:fit-content}}
